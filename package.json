@@ -1,5 +1,6 @@
 {
   "name": "sampul",
+  "description": "Gift packets of test stock tokens on Base Sepolia: shared as a link, sealed until a set moment, kept as a keepsake once opened.",
   "private": true,
   "type": "module",
   "license": "MIT",

@@ -30,3 +30,4 @@ One dated line per build step (newest last).
 - **9 Dec 2026** — The README now explains Sampul end to end in English and Malay, with screenshots from the live site and an
   honest comparison with three other stock-gifting projects. Added a read-only Bankr skill for asking about packets, and the
   submission form text. Fixed: asking for a packet that does not exist now answers "not found" instead of a server error.
+- **9 Dec 2026** — Added a security policy and a changelog, and a one-line project description for the repository page.

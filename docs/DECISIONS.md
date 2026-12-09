@@ -249,3 +249,19 @@ One record per decision. A later record that replaces an earlier one says `Repla
   description itself through `gilap meta --tulis`). No ✗.
 - **Demo video split out (S7v):** the video is its own slice so the written material and the repo registration land first.
 - Way back: `git revert` of the S7 commits; the 404 change is one `try/catch` in `apps/api/src/packets.ts`.
+
+## D14 — gilap community files and repo description (S7 fix, 9 Dec 2026)
+
+Menindih: D13 (bullet "gilap warnings accepted").
+
+- The S7 review refused the "warnings accepted" note: the plan requires `gilap readme --profil kod` at ⚠0 before the repo
+  is registered, and `SECURITY.md` and `CHANGELOG.md` are inside this project's file scope. Both are now in the repo
+  (`SECURITY.md` = scope, private reporting, safe testing on anvil or Base Sepolia; `CHANGELOG.md` = dated summary that
+  points to BUILD-LOG and DECISIONS, no invented version numbers).
+- Repo description comes from `package.json` `description` (gilap meta reads manifests first; the README's first sentence is
+  a numbers line, not a definition) and is written with `gilap meta --repo aimanmalib/sampul --tulis`.
+- `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `.github/` templates are outside `skop.txt`; the builder does not edit the
+  scope file. A scope job is raised for the planner; until it lands the `komuniti` warning stays and S7 is not marked done.
+- The repo was registered with `repo-lain` before ⚠0 (D13). It is left registered: removing it is not one of the hackathon
+  commands this project may run, and the planner decides with the scope job.
+- Way back: `git revert` of this commit.
