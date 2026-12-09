@@ -8,3 +8,6 @@ One dated line per build step (newest last).
   config now refuses to start if the relayer is not excluded from the public usage counts.
 - **9 Dec 2026** — Packet contracts written: a packet holds equal shares of a test stock token, can be sealed until a set moment,
   and leaves a keepsake token with each person who opens it. 42 contract tests pass with every line of the contracts covered.
+- **9 Dec 2026** — Server written: gasless relay for creating and opening packets (the user signs, the project pays the test-net
+  gas), packet pages, keepsake art and metadata, and usage numbers counted from the chain with the project's own wallets left out.
+  66 unit tests and 7 tests on a local chain against the real contract pass.

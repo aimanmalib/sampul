@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Heavy repository gate (runs on Depot CI, see .depot/workflows/gerbang.yml). Offline: no RPC or other network calls from tests.
 # Order: lint, typecheck, unit tests (api + repo config/i18n/public text), web build (once the app has a page), Foundry
-# (build, test, line coverage of contracts/src against config/app.json gate.contractLineCoverageMinPct).
+# (build, test, line coverage of contracts/src against config/app.json gate.contractLineCoverageMinPct), then the server's
+# relay/stats tests on a local anvil against the compiled contract.
 # Each test runner fails on zero collected tests (vitest default; forge must report at least one passing test).
 set -euo pipefail
 
@@ -42,5 +43,10 @@ command -v forge >/dev/null || { echo "forge not found" >&2; exit 1; }
     echo "no contracts in src/ yet: coverage check skipped"
   fi
 )
+
+# Relay, stats and art against the compiled contract on a local anvil (needs the forge build above).
+step "chain (api on anvil)"
+command -v anvil >/dev/null || { echo "anvil not found" >&2; exit 1; }
+pnpm --filter api test:anvil
 
 echo; echo "gerbang-ujian: PASS"

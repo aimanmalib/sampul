@@ -75,3 +75,34 @@ One record per decision. A later record that replaces an earlier one says `Repla
 - **Tests:** 42 Forge tests (unit, revert cases, four fuzz properties, EIP-712 digest checked against `vm.eip712HashStruct`, deploy
   script against the real config); line coverage of `contracts/src` 119 of 119.
 - Way back: a new deployment with a new address in `config/sepolia.json`; old packets stay readable on the old address.
+
+## D5 — Server: relay, reads, stats and art (9 Dec 2026)
+
+- **Plain `node:http` + viem, no framework and no database.** One small server (`apps/api`) answers `/api/health`, `/api/config`
+  (public config for the web app: limits, designs, test stocks with their addresses), `/api/stats`, `/api/packet/:id`,
+  `/meta/:id` (ERC-721 metadata, the contract's `tokenURI`), `/art/:id.svg`, `POST /api/relay/create|claim`, and the built web
+  app with a fallback to `index.html` for client routes. HTML is sent `no-cache, no-transform`; hashed assets are immutable.
+- **Chain is the only store (KP3).** An in-memory index reads `PacketCreated` / `PacketOpened` / `PacketReclaimed` logs from
+  `config/sepolia.json deployBlock` in chunks of `chain.getLogsChunkBlocks`, at most once per `statsCacheSeconds` (stats) or
+  `packetCacheSeconds` (packet pages); live packet state comes from `packet(id)`. The block number is read uncached (viem caches
+  it for a few seconds by default, which hid new events; regression test in `chain-index.test.ts`).
+- **Honest counts.** `/api/stats` counts distinct sender and recipient wallets, packets and openings; a packet created by any wallet in
+  `config/project-wallets.json` is a demo packet, and its openings, and any opening by a project wallet, are left out and shown
+  separately under `demo`. The excluded wallets are listed in every answer.
+- **Relay.** Requests are checked against `config/app.json limits` (slots, amount per slot in whole tokens, packet total, greeting
+  bytes and hash, seal and expiry window, signature deadline) and the deployed test shares before any RPC call; then the user's
+  EIP-712 signature is checked with `verifyTypedData` (plain keys and deployed smart wallets), the call is simulated, and it is
+  sent from the relayer through one serial nonce queue with the ERC-8021 builder-code suffix. Contract refusals come back as
+  snake_case codes (`already_opened`, `still_sealed`, …) for the language files. Per-IP and per-wallet hourly limits come from
+  `config/app.json relay`; behind the host proxy (`SAMPUL_TRUST_PROXY=1`) the client IP is the Cloudflare header, then `X-Real-IP`.
+- **Before deployment.** Without `config/sepolia.json` the chain routes answer 503 `not_deployed`; without
+  `SAMPUL_RELAYER_KEY_FILE` the relay answers 503 `relay_off`. The site and config routes keep working. The key file is read once at
+  start, checked against `config/app.json relayer`, and never logged.
+- **Art.** One parametrised SVG (envelope, flap closed for a packet and folded back for a keepsake, seal, amount, test-share symbol,
+  design name) coloured from `config/designs.json`; all text is escaped and the SVG is sent with `default-src 'none'`.
+- **Build.** The server is compiled with `tsc` (`pnpm --filter api build`, `node dist/main.js`). `tsx` was tried and dropped: its
+  `esbuild` install script is refused by the lockfile build policy on CI.
+- **Tests:** 66 offline unit tests (input rules read from config, stats, chunked log reading, art, routes, static path traversal, key
+  file) and 7 chain tests on a local anvil against the compiled contract (relay create with builder suffix, claim, named contract
+  errors, forged creator signature, packet read, art and metadata for packets and keepsakes, demo packet excluded from stats).
+- Way back: the server holds no state, so a redeploy of the previous image restores it (`deploy/deploy.sh --rollback`, S6).
