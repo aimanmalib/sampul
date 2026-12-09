@@ -4,7 +4,7 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 RUN npm install -g pnpm@12.9.1 --no-audit --no-fund
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
 COPY contracts/package.json contracts/
