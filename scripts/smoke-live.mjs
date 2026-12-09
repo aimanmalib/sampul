@@ -27,7 +27,8 @@ for (const run of runs) {
     });
     page.on("pageerror", (e) => problems.push(`pageerror: ${e.message.slice(0, 200)}`));
     for (const p of pages) {
-      const res = await page.goto(base + p, { waitUntil: "networkidle" });
+      const res = await page.goto(base + p, { waitUntil: "load", timeout: 45000 });
+      await page.waitForTimeout(2500); // the home page and the album poll live data, so the network never goes idle
       if (!res || res.status() !== 200) problems.push(`${p}: HTTP ${res?.status()}`);
       await page.evaluate(() => window.scrollBy(0, 2000));
       await page.waitForTimeout(400);

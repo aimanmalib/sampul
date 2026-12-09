@@ -201,3 +201,22 @@ One record per decision. A later record that replaces an earlier one says `Repla
   broken. A static gradient (`.phone-screen::after`, theme `--bg`, no animation, no blur) now ends the screen softly over
   its lower 30 %. Scaling the page further was rejected: the packet would shrink below a readable size at 320 px.
 - Way back: revert this commit.
+
+## D11 — Live deploy: one container, CSP from config, rollback holder, uptime watch (S6, 9 Dec 2026)
+
+- **One image, one container `sampul-app`** (`Dockerfile`: node 22 alpine, multi-stage, user `node`). The build stage
+  installs only `api` and `web` (`pnpm install --filter`): the contract toolchain (forge-std from GitHub) is not needed to
+  serve the site. Images are built from a clean `git archive` of HEAD through `BUILD_CMD` (the host's remote builder).
+- **The relayer key is mounted read-only** at `/run/sampul/relayer.json` from the file named in `deploy/hos.env`; it is
+  never copied into the image, printed or logged. No key file = the relay answers 503 `relay_off`, the site still runs.
+- **Content-Security-Policy lives in `config/app.json csp`**, sent on HTML answers only; every `rpc[]` origin is added to
+  `connect-src` at start (`apps/api/src/csp.ts`), so changing an RPC needs no code change. `frame-src` / `frame-ancestors
+  'self'` keep the live packet inside the home page's phone frame working; `font-src` allows `data:` because the web build
+  inlines small font files — the first live run of `scripts/smoke-live.mjs` caught the browser refusing them.
+- **Host name from `config/app.json url`**, not from `hos.env` (one place). The proxy route is a file in the proxy's
+  dynamic folder (`deploy/traefik.yaml.tmpl`), with HTML compressed by the proxy because the CDN is told `no-transform`.
+- **Rollback:** the image the replaced container ran is kept in a stopped `sampul-undur` container (`--network none`);
+  `deploy.sh --rollback` runs it again. Only this project's images are removed, keeping the current and previous tags.
+- **Uptime:** `deploy/uptime.sh` every 5 minutes (cron `# SAMPUL-UPTIME`): two failed checks in a row = one warning,
+  recovery = one note, each at most once per UTC day.
+- Way back: `deploy/deploy.sh --rollback`; to take the site off, remove the route file and the container.

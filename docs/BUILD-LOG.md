@@ -22,3 +22,6 @@ One dated line per build step (newest last).
   `/stats` page shows how the count is made and which project wallets are left out. Link previews get a pixel kampung card.
 - **9 Dec 2026** — Review fixes: the stats page now names the project's own wallets in Malay or English to match the page,
   and the phone frame on the home page ends in a soft fade instead of cutting the packet's title at the edge.
+- **9 Dec 2026** — Sampul is live at https://sampul.sasateguh.com on Base Sepolia, with the gas relay on. A second labelled
+  demo packet was made through the live site. The page now sends a content security policy, and a browser check of the
+  live site in iPhone and desktop sizes, light and dark, runs clean.
