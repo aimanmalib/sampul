@@ -1,7 +1,8 @@
 // HTTP routes of the Sampul server. Chain-backed routes answer 503 "not_deployed" until config/sepolia.json exists, and the
 // relay answers 503 "relay_off" when no relayer key file is configured; the rest of the site keeps working.
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
-import type { PublicClient } from "viem";
+import { getAddress, isAddress, type PublicClient } from "viem";
+import { albumOf } from "./album.js";
 import { metadata, packetSvg } from "./art.js";
 import type { ChainIndex } from "./chain-index.js";
 import type { Config, Localised } from "./config.js";
@@ -41,6 +42,7 @@ export function publicConfig(deps: AppDeps) {
     chainId: app.chainId,
     chainName: app.chainName,
     explorer: app.explorer,
+    rpc: app.rpc[0] ?? null,
     limits: app.limits,
     decimals: stocks.decimals,
     packet: d?.packet ?? null,
@@ -99,6 +101,13 @@ export function createApp(deps: AppDeps): Server {
       const view = await needChain().packets.get(idParam(m[1]));
       if (!view) throw new HttpError(404, "not_found", "no such packet");
       return sendJson(res, 200, view, chainCfg.packetCacheSeconds);
+    }
+    m = /^\/api\/wallet\/([^/]+)$/.exec(path);
+    if (method === "GET" && m) {
+      if (!m[1] || !isAddress(m[1], { strict: false })) throw new HttpError(400, "bad_request", "not an address");
+      const chain = needChain();
+      await chain.index.sync(chainCfg.packetCacheSeconds);
+      return sendJson(res, 200, albumOf(chain.index, getAddress(m[1]), chain.packets, deps.config.stocks.decimals), chainCfg.packetCacheSeconds);
     }
     m = /^\/(meta|art)\/([^/]+?)(\.json|\.svg)?$/.exec(path);
     if (method === "GET" && m && (m[3] === undefined || (m[1] === "meta") === (m[3] === ".json"))) {

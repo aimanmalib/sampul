@@ -15,3 +15,5 @@ One dated line per build step (newest last).
   Sourcify. First packet relayed through the real server as a labelled demo from the project wallet, counted apart from users.
 - **9 Dec 2026** — Three look directions for the web app drawn as static pages with real data (a dark night countdown, a
   light paper table, a pixel kampung where windows light up as packets open). One will be picked before the app is built.
+- **9 Dec 2026** — The web app works end to end against a test chain: make a packet, share the link, open it from another
+  wallet, see it kept in the album. The pixel kampung on each packet page lights one window per share as people open it.

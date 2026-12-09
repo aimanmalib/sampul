@@ -76,7 +76,7 @@ describe("server with a chain", () => {
     deployment,
     relayer: null,
     index: { syncedTo: 41n, created: [], opened: [], reclaimed: [], sync: async () => undefined },
-    packets: { get: async () => null, token: async () => null },
+    packets: { get: async () => null, token: async () => null, shareInfo: () => ({ ticker: null, symbol: null }), isProjectWallet: () => false },
   } as unknown as Chain;
   let s: Awaited<ReturnType<typeof serve>>;
   beforeAll(async () => {
@@ -94,6 +94,12 @@ describe("server with a chain", () => {
     expect(body.packets).toBe(0);
     expect(body.excluded.length).toBe(config.projectWallets.length);
     expect(body.syncedTo).toBe("41");
+  });
+  it("answers a wallet album and refuses a malformed address", async () => {
+    const r = await fetch(`${s.base}/api/wallet/0x${"ab".repeat(20)}`);
+    expect(r.status).toBe(200);
+    expect(await r.json()).toMatchObject({ sent: [], kept: [] });
+    expect((await fetch(`${s.base}/api/wallet/0x12`)).status).toBe(400);
   });
   it("answers 404 for unknown packets and tokens", async () => {
     expect((await fetch(`${s.base}/api/packet/9`)).status).toBe(404);

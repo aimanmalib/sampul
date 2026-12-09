@@ -1,8 +1,7 @@
 # Sampul — design brief
 
-Read this before touching any UI file. Status: **look direction pending the owner's pick** between three static mockups in
-`docs/rupa/` (A, B, C). Until a letter is chosen, the shared rules below hold; the chosen direction's section then becomes the
-committed world and the other two sections are moved to `docs/arkib/`.
+Read this before touching any UI file. Status: **direction C (Kampung Piksel) is the committed world** — see the last
+section. The shared rules below hold on every screen.
 
 ## What the page must do
 
@@ -43,17 +42,23 @@ never for buttons, links or headings.
 - The disclaimer (testnet, test tokens with no value, no rights in any company, not advice, no affiliation) sits on every page.
 - Check every screen on WebKit iPhone 13 and at 320 px: `scrollWidth <= clientWidth`, including menus opened after scrolling.
 
-## The three directions (mockups, 9 Dec 2026)
+## Committed world: C · Kampung Piksel (chosen 9 Dec 2026, D8)
 
-- **A · Malam Meterai** (`docs/rupa/arah-a-malam.html`) — dark night before Raya. Pixel pelita rows flicker under a huge
-  ticking countdown; the sealed packet sits in a phone frame. The shared second is the hero.
-- **B · Meja Sampul** (`docs/rupa/arah-b-meja.html`) — light, paper-and-table. Festive packets drift on a canvas behind the
-  real create form (browser frame) and an opened keepsake (phone frame); a timeline follows one packet's life.
-- **C · Kampung Piksel** (`docs/rupa/arah-c-album.html`) — a pixel kampung at dusk where packets fall and each window lights
-  as it opens; below it, the album (phone + browser) is the product proof.
+Mockup: `docs/rupa/arah-c-album.html`. A pixel kampung at dusk (canvas, 4–5 px world pixels, no smoothing): night sky in five
+flat bands, stars, a crescent, houses on stilts with two windows each. Packets fall and a window lights where one lands.
+The other two directions are archived in `docs/arkib/DESIGN-arah-9dis.md`.
 
-Measured 9 Dec 2026: all three pass `rupa citarasa semak` with no findings, and have no horizontal overflow at 1440, iPhone 13
-and 320 px (WebKit). Choice sheet: `~/portal/uploads/hackathon-stocks-sampul-arah-{A,B,C}.png`.
+How the world carries into the app (S4):
 
-**Recommended: C**, because the album is the one thing the competing gift apps in this track do not show, and the lit-window
-world carries the "opened together" mechanism without words. Silence from the owner = C.
+- **Home `/`** — the ambient kampung (packets keep falling) above the night title block. S5 adds the wall, stats and questions.
+- **Packet `/p/:id`** — the kampung strip becomes data: one window per share of this packet, lit for every opening read
+  from the chain; a new opening arrives as a falling packet in the packet's own colour. Below it, Operate mode on the
+  cream ground: the packet (sealed with the red seal, closed, or open with the share card standing out), the greeting,
+  then one state at a time — countdown in Geist Mono, the open button, or the "now in your wallet" note.
+- **Make `/buat`** — Operate: the live packet preview beside the form (sticky on desktop, a small row on phones), design
+  picker drawn as the six real packets, native inputs. Done screen = the sealed packet + the link box + WhatsApp / copy.
+- **Album `/w/:address`** — keepsakes as open packets with the share card showing, newest first; sent packets as rows.
+- Opening motion: the card rises out of the packet and the flap settles (transform + opacity, 1.1 s ease-out); reduced
+  motion shows the end state. The canvas draws one still frame under reduced motion.
+- Header and footer are night (`#0b1010`), flat; the page ground is cream. The accent (`#ff2f00`) is used for the one
+  filled button, the seal and the countdown label.

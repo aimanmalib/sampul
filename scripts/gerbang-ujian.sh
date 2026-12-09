@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Heavy repository gate (runs on Depot CI, see .depot/workflows/gerbang.yml). Offline: no RPC or other network calls from tests.
-# Order: lint, typecheck, unit tests (api + repo config/i18n/public text), web build (once the app has a page), Foundry
+# Order: lint, typecheck, unit tests (api + repo config/i18n/public text/web signing), web build, browser e2e, Foundry
 # (build, test, line coverage of contracts/src against config/app.json gate.contractLineCoverageMinPct), then the server's
 # relay/stats tests on a local anvil against the compiled contract.
 # Each test runner fails on zero collected tests (vitest default; forge must report at least one passing test).
@@ -18,11 +18,11 @@ step typecheck;    pnpm typecheck
 step "unit (api)"; pnpm --filter api test
 step "unit (repo)"; pnpm test
 
-if [ -f apps/web/index.html ]; then
-  step "web build"; pnpm --filter web build
-else
-  step "web build"; echo "apps/web has no page yet: build skipped"
-fi
+step "web build"; pnpm --filter web build
+
+# Browser tests of the built app (WebKit iPhone 13, WebKit 320 px, Chromium 1440) against a fake API that checks every
+# signature; playwright exits non-zero when it collects no tests.
+step "web e2e"; pnpm exec playwright test --reporter=line
 
 step foundry
 command -v forge >/dev/null || { echo "forge not found" >&2; exit 1; }

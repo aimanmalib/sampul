@@ -139,3 +139,29 @@ One record per decision. A later record that replaces an earlier one says `Repla
   "opened together" world). `docs/DESIGN.md` holds the shared rules now and the chosen world after the pick.
 - `eslint.config.js` lints `docs/rupa/**/*.js` as browser scripts (narrow file glob, no rule switched off).
 - Way back: the mockups are inert files under `docs/`; deleting `docs/rupa/` removes them with no effect on the app.
+
+## D8 — Web app in direction C: make, open, album (S4, 9 Dec 2026)
+
+- **Direction C (Kampung Piksel) is the committed world.** The pick came by the default rule on 9 Dec (C, recorded in the
+  hackathon taste board); the owner may still change the letter before hand-in. `docs/DESIGN.md` now holds C only; the other
+  two directions are in `docs/arkib/DESIGN-arah-9dis.md`.
+- **Stack:** Vite 8 + React 19, `@wagmi/core` + `@wagmi/connectors` (window.ethereum, EIP-6963 wallets, Coinbase Wallet SDK),
+  viem; Figtree and Geist Mono self-hosted through `@fontsource`. A small history router (`/`, `/buat`, `/p/:id`, `/w/:addr`)
+  — no router package for four routes. The server serves `apps/web/dist`.
+- **The wallet only signs.** The page asks for EIP-712 signatures (Create, Open) and the server relays them; there is no
+  transaction from the user's wallet and no gas prompt. Wrong network = switch before signing (the domain carries chainId).
+- **Link key.** Made in the browser with `generatePrivateKey`; only its address goes on chain as `claimSigner`. The key rides in
+  the URL fragment `#k=` (never sent to a server) and signs `Claim{packetId, recipient}` on the opener's device. The done
+  screen says plainly that the link is the key and is stored nowhere.
+- **One type definition for both sides.** The web app imports the server's response types and EIP-712 definitions
+  (type-only, erased at build) instead of re-declaring them.
+- **New read: `GET /api/wallet/:address`** — the album from the event index (sent packets with their opening count, keepsakes
+  newest first, demo packets flagged); `/api/config` now also returns the first RPC URL for the wallet's chain entry.
+- **The kampung is data on `/p/:id`:** one window per share, lit per opening read from the chain. Canvas only (no CSS
+  filters, WebKit-safe); reduced motion draws one still frame.
+- **Browser tests** (`e2e/`, Playwright 1.65.1, run in the Depot gate): WebKit iPhone 13, WebKit 320 px and Chromium 1440 drive
+  the built app against a fake API that verifies every signature with the contract's EIP-712 definitions (creator over
+  Create, link key over Claim, recipient over Open), with an injected test wallet. Flow: make → open from a second wallet
+  with the shared link → keepsake in the album; a sealed packet counts down and offers no open button; no horizontal
+  overflow on any screen, including after scrolling and in English.
+- Way back: the app is static files; reverting this commit removes it and the server keeps answering the API.
