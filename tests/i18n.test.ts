@@ -50,3 +50,12 @@ describe("t()", () => {
     expect(isLang("fr")).toBe(false);
   });
 });
+
+describe("project wallet roles", () => {
+  // /stats shows each excluded wallet by its role through the language files, never the config's English note.
+  const wallets: { role: string }[] = JSON.parse(readFileSync(new URL("../config/project-wallets.json", import.meta.url), "utf8")).wallets;
+  it("every role in config/project-wallets.json has text in both languages", () => {
+    expect(wallets.length).toBeGreaterThan(0);
+    for (const w of wallets) for (const lang of LANGS) expect(t(lang, `stats.role.${w.role}`), `${lang}:${w.role}`).not.toBe(`stats.role.${w.role}`);
+  });
+});

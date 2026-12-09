@@ -20,3 +20,5 @@ One dated line per build step (newest last).
 - **9 Dec 2026** — The home page is complete: a live count read from the chain, how a packet travels with the demo packet
   running inside a phone frame, the six designs, a wall of the latest openings and plain answers to common questions. A
   `/stats` page shows how the count is made and which project wallets are left out. Link previews get a pixel kampung card.
+- **9 Dec 2026** — Review fixes: the stats page now names the project's own wallets in Malay or English to match the page,
+  and the phone frame on the home page ends in a soft fade instead of cutting the packet's title at the edge.

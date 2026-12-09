@@ -210,7 +210,9 @@ img, svg, canvas { max-width: 100%; }
 .steps li p { color: var(--mute); max-width: 48ch; margin-top: 4px; }
 .phone-wrap { display: grid; justify-items: center; gap: 14px; }
 .phone { --pw: 300px; width: calc(var(--pw) + 20px); padding: 10px; overflow: hidden; border-radius: 46px; background: var(--night); box-shadow: 0 24px 48px -20px rgba(11, 16, 16, 0.45); }
-.phone-screen { width: var(--pw); height: calc(var(--pw) * 2.1641); overflow: hidden; border-radius: 30px; background: var(--bg); }
+.phone-screen { width: var(--pw); height: calc(var(--pw) * 2.1641); position: relative; overflow: hidden; border-radius: 30px; background: var(--bg); }
+/* The live packet runs past the screen: a static fade (no animation, no blur) ends it softly instead of slicing a heading at the bezel. */
+.phone-screen::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(to bottom, transparent, var(--bg) 78%); pointer-events: none; }
 .phone iframe { display: block; width: 390px; height: 844px; border: 0; transform: scale(0.7692); transform-origin: 0 0; pointer-events: none; background: var(--bg); }
 .phone-wrap figcaption { font-size: 15px; }
 @media (max-width: 900px) {

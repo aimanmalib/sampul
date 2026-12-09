@@ -187,6 +187,11 @@
     "recount": "Baca peristiwa PacketCreated dan PacketOpened kontrak di bawah dari blok pemasangan, kemudian tolak dompet di atas.",
     "contract": "Kontrak",
     "deployBlock": "Blok pemasangan",
-    "syncedTo": "Dibaca hingga blok"
+    "syncedTo": "Dibaca hingga blok",
+    "role": {
+      "relayer": "Relayer Sampul: membayar gas, memasang kontrak dan menghantar sampul demo berlabel",
+      "deployer": "Pemasang kontrak",
+      "demo": "Penghantar sampul demo"
+    }
   }
 }

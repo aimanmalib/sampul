@@ -1,5 +1,5 @@
 {
-  "_note": "Wallets controlled by the project (relayer, deployer, demo). Every count in /api/stats leaves them out and lists them.",
+  "_note": "Wallets controlled by the project (relayer, deployer, demo). Every count in /api/stats leaves them out and lists them. `role` picks the visitor-facing text (stats.role.<role> in apps/web/src/i18n/{ms,en}.json); `label` is an internal note.",
   "wallets": [
     {
       "address": "0xd727d5a7ddb28102D02482feC332FD1e760afb6F",

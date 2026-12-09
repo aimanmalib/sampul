@@ -190,3 +190,14 @@ One record per decision. A later record that replaces an earlier one says `Repla
   designs, wall order, a question opens, English, `/stats` numbers, the empty wall; no sideways overflow before and after
   scrolling. Test timeout raised to 120 s: the home page loads the app a second time inside the frame.
 - Way back: revert this commit; `/api/wall` and the home sections go, the S4 pages are untouched.
+
+## D10 — Review fixes on S5: wallet roles in both languages, phone frame fade (S5r, 9 Dec 2026)
+
+- **`/stats` names each excluded wallet by `role`**, through `stats.role.<role>` in `ms.json` / `en.json`. The config's
+  `label` stays as an internal English note and is never shown. `tests/i18n.test.ts` fails when a role in
+  `config/project-wallets.json` has no text in either language; `e2e/home.spec.ts` checks the Malay and English role text
+  on `/stats` and that the English note does not appear in Malay.
+- **Phone frame:** the live packet page is taller than the screen, so its title fell exactly on the bezel and looked
+  broken. A static gradient (`.phone-screen::after`, theme `--bg`, no animation, no blur) now ends the screen softly over
+  its lower 30 %. Scaling the page further was rejected: the packet would shrink below a readable size at 320 px.
+- Way back: revert this commit.

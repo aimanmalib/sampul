@@ -34,7 +34,7 @@ export function Stats() {
       <ul className="facts">
         {stats.excluded.map((w) => (
           <li key={w.address}>
-            <span>{w.label}</span>
+            <span>{t(`stats.role.${w.role}`)}</span>
             <a className="mono" href={`${ex}/address/${w.address}`} rel="noopener" target="_blank">
               {w.address}
             </a>

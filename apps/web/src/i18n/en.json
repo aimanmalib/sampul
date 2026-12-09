@@ -187,6 +187,11 @@
     "recount": "Read the contract's PacketCreated and PacketOpened events below from the deploy block, then leave out the wallets above.",
     "contract": "Contract",
     "deployBlock": "Deploy block",
-    "syncedTo": "Read up to block"
+    "syncedTo": "Read up to block",
+    "role": {
+      "relayer": "Sampul relayer: pays gas, deploys the contract and sends the labelled demo packets",
+      "deployer": "Contract deployer",
+      "demo": "Demo packet sender"
+    }
   }
 }
