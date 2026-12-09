@@ -9,7 +9,8 @@
     "album": "Album",
     "stats": "Statistik",
     "language": "English",
-    "menu": "Menu"
+    "menu": "Menu",
+    "more": "Pautan lain"
   },
   "common": {
     "connectWallet": "Sambung dompet",
@@ -63,7 +64,59 @@
     "title": "Setiap tingkap menyala serentak.",
     "lede": "Meterai sampul token saham ujian hingga pagi Raya. Bila detiknya tiba, semua yang anda hantar membukanya, dan menyimpannya.",
     "seeAlbum": "Lihat album",
-    "worldLabel": "Sampul jatuh ke tingkap rumah kampung; setiap tingkap menyala bila sampulnya dibuka"
+    "worldLabel": "Sampul jatuh ke tingkap rumah kampung; setiap tingkap menyala bila sampulnya dibuka",
+    "statsLabel": "Kiraan dari rantai",
+    "statPackets": "sampul dihantar",
+    "statOpenings": "bahagian dibuka",
+    "statWallets": "dompet berbeza",
+    "statsHow": "Cara ia dikira",
+    "statsDemo": "Sampul demo projek tidak dikira.",
+    "stepsTitle": "Satu pautan, satu detik, satu album",
+    "step1": "Meterai",
+    "step1Text": "Pilih reka bentuk, isi token saham ujian dan tetapkan detik ia boleh dibuka. Anda menandatangani; Sampul membayar gas.",
+    "step2": "Buka bersama",
+    "step2Text": "Kongsi pautan dalam kumpulan keluarga. Tepat pada detiknya, setiap orang membuka bahagian yang sama.",
+    "step3": "Simpan",
+    "step3Text": "Sampul yang dibuka kekal sebagai kenangan dalam album dompet anda, tahun demi tahun.",
+    "phoneLabel": "Sampul #{id} (demo) di Base Sepolia, paparan langsung",
+    "phoneLink": "Lihat sampul #{id}",
+    "designsTitle": "Enam reka bentuk perayaan",
+    "designsLede": "Setiap sampul membawa warna perayaannya, termasuk dalam album selepas dibuka.",
+    "wallTitle": "Baru dibuka",
+    "wallLede": "{n} pembukaan terakhir di rantai, terbaru dahulu.",
+    "wallEmpty": "Belum ada sampul dibuka lagi. Yang pertama akan muncul di sini.",
+    "wallItem": "Sampul #{id}",
+    "faqTitle": "Soalan lazim",
+    "faq": {
+      "1": {
+        "q": "Apa yang ada dalam sampul?",
+        "a": "Token saham UJIAN di Base Sepolia, rangkaian ujian Base. Token ini tiada nilai, tidak boleh dijual dan tidak memberi apa-apa hak dalam syarikat yang namanya dipakai."
+      },
+      "2": {
+        "q": "Kenapa dimeterai?",
+        "a": "Supaya satu keluarga atau komuniti membukanya bersama: pagi Raya, malam Tahun Baru Cina, saat lilin ditiup. Sebelum detik itu, tiada sesiapa boleh membukanya, termasuk pengirim."
+      },
+      "3": {
+        "q": "Adakah setiap orang dapat jumlah yang sama?",
+        "a": "Ya. Setiap bahagian sama rata, tiada bahagian bertuah. Satu dompet hanya boleh membuka satu bahagian bagi setiap sampul."
+      },
+      "4": {
+        "q": "Perlukah saya membayar gas?",
+        "a": "Tidak. Anda menandatangani dengan dompet sendiri dan Sampul menghantar transaksinya. Rantai tetap merekod alamat dompet anda sebagai pengirim atau penerima."
+      },
+      "5": {
+        "q": "Siapa boleh membaca ucapan saya?",
+        "a": "Sesiapa sahaja. Ucapan disimpan dalam peristiwa kontrak di rantai, jadi jangan tulis apa-apa yang peribadi."
+      },
+      "6": {
+        "q": "Bagaimana dengan bahagian yang tidak dibuka?",
+        "a": "Selepas sampul luput, bahagian yang tinggal pulang kepada pengirim. Pengirim juga boleh mengambilnya semula selagi belum ada sesiapa membuka."
+      },
+      "7": {
+        "q": "Bagaimana kiraan pengguna dibuat?",
+        "a": "Terus dari log kontrak di Base Sepolia, tanpa pangkalan data. Dompet projek dan sampul demo ditolak, dan senarainya dipapar di halaman statistik."
+      }
+    }
   },
   "create": {
     "title": "Buat sampul",
@@ -119,5 +172,21 @@
     "rejected": "Tandatangan dibatalkan dalam dompet.",
     "wrong_chain": "Tukar dompet ke Base Sepolia dan cuba lagi.",
     "chain_error": "Rantaian tidak dapat dicapai. Cuba sebentar lagi."
+  },
+  "stats": {
+    "title": "Statistik",
+    "lede": "Semua angka dibaca dari log kontrak SampulPacket di Base Sepolia. Tiada pangkalan data dan tiada analitik.",
+    "senders": "dompet menghantar sampul",
+    "recipients": "dompet membuka sampul",
+    "wallets": "dompet berbeza keseluruhan",
+    "packets": "sampul",
+    "openings": "bahagian dibuka",
+    "demo": "Tidak dikira: {packets} sampul demo dan {openings} pembukaan oleh dompet projek.",
+    "excludedTitle": "Dompet projek yang ditolak",
+    "recountTitle": "Kira semula sendiri",
+    "recount": "Baca peristiwa PacketCreated dan PacketOpened kontrak di bawah dari blok pemasangan, kemudian tolak dompet di atas.",
+    "contract": "Kontrak",
+    "deployBlock": "Blok pemasangan",
+    "syncedTo": "Dibaca hingga blok"
   }
 }

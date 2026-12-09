@@ -165,3 +165,28 @@ One record per decision. A later record that replaces an earlier one says `Repla
   with the shared link → keepsake in the album; a sealed packet counts down and offers no open button; no horizontal
   overflow on any screen, including after scrolling and in English.
 - Way back: the app is static files; reverting this commit removes it and the server keeps answering the API.
+
+## D9 — Home page, wall, stats page, link preview (S5, 9 Dec 2026)
+
+- **Home `/` = Persuade, in world C.** Under the kampung and title: the live count (packets sent, shares opened, distinct
+  wallets) straight from `/api/stats`, hidden when the chain cannot be read rather than showing an unmeasured zero; how a
+  packet travels drawn with the real packet art (sealed → ready → open with its share card); the six festive designs; the
+  wall; the questions (native `<details>`); the disclaimer stays in the footer of every page.
+- **Product in a phone frame = the live demo packet.** The frame holds an `<iframe>` of `/p/<home.showcasePacketId>` (the demo
+  packet sent by the project wallet, labelled demo on its own page) — real data, not a picture. `config/app.json home`
+  holds the id (`null` hides the frame) and `wallSize`. S6 must allow `frame-ancestors 'self'` in its CSP.
+- **New read: `GET /api/wall`** — the newest openings (at most `home.wallSize`), each with the packet, opener, design,
+  amount and a demo flag (demo packet or project-wallet opener). Demo openings are labelled on the wall, never counted.
+  `/api/config` also returns `deployBlock` and the `home` settings.
+- **`/stats`** — the five counts, the demo items left out, every excluded project wallet with an explorer link, and what a
+  reader needs to recount (contract, deploy block, last block read). Linked from the home count and the footer, not the
+  header (four items do not fit the 320 px header).
+- **Link preview without a browser.** `scripts/og-card.mjs` draws the 1200×630 card and the 180×180 home-screen icon in the
+  kampung's own pixels with a small PNG encoder over `node:zlib` (no Playwright, no image tools; 8 KB). A test checks the
+  committed files are byte-equal to the generator and under 300 KB. `index.html` meta (title, description, absolute
+  `og:image`) is filled at build from `config/app.json url` and `ms.json meta`, so no URL or text is written in HTML.
+  `robots.txt` allows every crawler, so WhatsApp/Facebook/X previews work.
+- **Browser tests:** `e2e/home.spec.ts` (WebKit iPhone 13, WebKit 320, Chromium 1440): count, steps, phone frame source,
+  designs, wall order, a question opens, English, `/stats` numbers, the empty wall; no sideways overflow before and after
+  scrolling. Test timeout raised to 120 s: the home page loads the app a second time inside the frame.
+- Way back: revert this commit; `/api/wall` and the home sections go, the S4 pages are untouched.

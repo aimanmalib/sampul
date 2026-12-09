@@ -17,3 +17,6 @@ One dated line per build step (newest last).
   light paper table, a pixel kampung where windows light up as packets open). One will be picked before the app is built.
 - **9 Dec 2026** — The web app works end to end against a test chain: make a packet, share the link, open it from another
   wallet, see it kept in the album. The pixel kampung on each packet page lights one window per share as people open it.
+- **9 Dec 2026** — The home page is complete: a live count read from the chain, how a packet travels with the demo packet
+  running inside a phone frame, the six designs, a wall of the latest openings and plain answers to common questions. A
+  `/stats` page shows how the count is made and which project wallets are left out. Link previews get a pixel kampung card.

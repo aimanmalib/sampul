@@ -33,6 +33,10 @@ export function Shell({ children }: { children: ReactNode }) {
       <footer className="foot">
         <div className="wrap">
           <p>{t("disclaimer.full")}</p>
+          <nav aria-label={t("nav.more")} className="foot-nav">
+            <Link to="/stats">{t("nav.stats")}</Link>
+            <Link to="/buat">{t("nav.create")}</Link>
+          </nav>
         </div>
       </footer>
     </>

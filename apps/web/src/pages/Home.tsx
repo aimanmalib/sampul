@@ -1,5 +1,10 @@
-// / — the world first (S4 keeps it short; the full home page with the wall, stats and questions comes in S5).
+// / — Persuade: the kampung world and title, the live chain count, how a packet travels (with the real demo packet in a
+// phone frame), the six designs, the wall of recent openings and the questions. The disclaimer sits in the footer.
 import { Link, useApp } from "../app.js";
+import { Designs, Steps } from "../home/Story.js";
+import { Faq } from "../home/Faq.js";
+import { StatsLine } from "../home/StatsLine.js";
+import { Wall } from "../home/Wall.js";
 import { Kampung } from "../ui/Kampung.js";
 
 export function Home() {
@@ -24,7 +29,12 @@ export function Home() {
             </div>
           </div>
         </div>
+        <StatsLine />
       </section>
+      <Steps />
+      <Designs />
+      <Wall />
+      <Faq />
     </>
   );
 }

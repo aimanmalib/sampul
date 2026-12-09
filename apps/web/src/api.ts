@@ -6,6 +6,10 @@ import type { Address, Hex } from "viem";
 export type { Design } from "../../api/src/config.js";
 export type { PacketView } from "../../api/src/packets.js";
 export type { Album } from "../../api/src/album.js";
+export type { Stats } from "../../api/src/stats.js";
+export type { WallEntry } from "../../api/src/wall.js";
+import type { Stats } from "../../api/src/stats.js";
+import type { WallEntry } from "../../api/src/wall.js";
 import type { Album } from "../../api/src/album.js";
 import type { PacketView } from "../../api/src/packets.js";
 import type { publicConfig } from "../../api/src/server.js";
@@ -48,6 +52,8 @@ export const api = {
   config: () => call<PublicConfig>("/api/config"),
   packet: (id: string) => call<PacketView>(`/api/packet/${encodeURIComponent(id)}`),
   album: (address: string) => call<Album>(`/api/wallet/${encodeURIComponent(address)}`),
+  stats: () => call<Stats & { syncedTo: string }>("/api/stats"),
+  wall: () => call<{ openings: WallEntry[] }>("/api/wall"),
   relayCreate: (body: unknown) => post<RelayResult>("/api/relay/create", body),
   relayClaim: (body: unknown) => post<RelayResult>("/api/relay/claim", body),
 };

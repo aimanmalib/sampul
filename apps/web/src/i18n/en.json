@@ -9,7 +9,8 @@
     "album": "Album",
     "stats": "Stats",
     "language": "Bahasa Melayu",
-    "menu": "Menu"
+    "menu": "Menu",
+    "more": "More links"
   },
   "common": {
     "connectWallet": "Connect wallet",
@@ -63,7 +64,59 @@
     "title": "Every window lights up at once.",
     "lede": "Seal a packet of test share tokens until Raya morning. When the second comes, everyone you sent it to opens theirs, and keeps it.",
     "seeAlbum": "See an album",
-    "worldLabel": "Packets fall into the windows of kampung houses; each window lights when its packet is opened"
+    "worldLabel": "Packets fall into the windows of kampung houses; each window lights when its packet is opened",
+    "statsLabel": "Counted from the chain",
+    "statPackets": "packets sent",
+    "statOpenings": "shares opened",
+    "statWallets": "distinct wallets",
+    "statsHow": "How it is counted",
+    "statsDemo": "The project's demo packets are not counted.",
+    "stepsTitle": "One link, one moment, one album",
+    "step1": "Seal",
+    "step1Text": "Pick a design, fill it with test share tokens and set the moment it can be opened. You sign; Sampul pays the gas.",
+    "step2": "Open together",
+    "step2Text": "Share the link in the family group. At that second, everyone opens an equal share.",
+    "step3": "Keep",
+    "step3Text": "An opened packet stays as a keepsake in your wallet's album, year after year.",
+    "phoneLabel": "Packet #{id} (demo) on Base Sepolia, live view",
+    "phoneLink": "See packet #{id}",
+    "designsTitle": "Six festive designs",
+    "designsLede": "Every packet carries its festival's colours, in the album too once it is opened.",
+    "wallTitle": "Just opened",
+    "wallLede": "The last {n} openings on chain, newest first.",
+    "wallEmpty": "No packet has been opened yet. The first one will show here.",
+    "wallItem": "Packet #{id}",
+    "faqTitle": "Questions",
+    "faq": {
+      "1": {
+        "q": "What is inside a packet?",
+        "a": "TEST stock tokens on Base Sepolia, Base's test network. They have no value, cannot be sold and give no rights in the companies whose names they use."
+      },
+      "2": {
+        "q": "Why seal it?",
+        "a": "So a family or a group opens it together: Raya morning, Chinese New Year's Eve, the moment the candles go out. Before that second nobody can open it, the sender included."
+      },
+      "3": {
+        "q": "Does everyone get the same amount?",
+        "a": "Yes. Every share is equal; there is no lucky split. One wallet can open one share of each packet."
+      },
+      "4": {
+        "q": "Do I pay gas?",
+        "a": "No. You sign with your own wallet and Sampul sends the transaction. The chain still records your wallet as the sender or the receiver."
+      },
+      "5": {
+        "q": "Who can read my greeting?",
+        "a": "Anyone. Greetings are stored in contract events on chain, so do not write anything private."
+      },
+      "6": {
+        "q": "What happens to shares nobody opens?",
+        "a": "When the packet expires, what is left goes back to the sender. The sender can also take it back any time before the first opening."
+      },
+      "7": {
+        "q": "How are users counted?",
+        "a": "Straight from the contract's logs on Base Sepolia, with no database. Project wallets and demo packets are left out, and the stats page lists them."
+      }
+    }
   },
   "create": {
     "title": "Make a packet",
@@ -119,5 +172,21 @@
     "rejected": "The signature was cancelled in the wallet.",
     "wrong_chain": "Switch the wallet to Base Sepolia and try again.",
     "chain_error": "The chain could not be reached. Try again shortly."
+  },
+  "stats": {
+    "title": "Stats",
+    "lede": "Every number is read from the SampulPacket contract's logs on Base Sepolia. No database and no analytics.",
+    "senders": "wallets sent a packet",
+    "recipients": "wallets opened a packet",
+    "wallets": "distinct wallets in all",
+    "packets": "packets",
+    "openings": "shares opened",
+    "demo": "Not counted: {packets} demo packets and {openings} openings by project wallets.",
+    "excludedTitle": "Project wallets left out",
+    "recountTitle": "Count it yourself",
+    "recount": "Read the contract's PacketCreated and PacketOpened events below from the deploy block, then leave out the wallets above.",
+    "contract": "Contract",
+    "deployBlock": "Deploy block",
+    "syncedTo": "Read up to block"
   }
 }

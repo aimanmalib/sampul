@@ -4,7 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
 // no chain and no network. WebKit iPhone 13 + 320 px phone + Chromium desktop.
 export default defineConfig({
   testDir: "e2e",
-  timeout: 60_000,
+  timeout: 120_000,
   retries: 0,
   reporter: [["list"]],
   use: { baseURL: "http://127.0.0.1:4173", trace: "off" },

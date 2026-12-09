@@ -28,6 +28,7 @@ const app = {
   relay: { perIpPerHour: 5, perWalletPerHour: 2 },
   chain: { getLogsChunkBlocks: 10000, packetCacheSeconds: 15, statsCacheSeconds: 60 },
   gate: { contractLineCoverageMinPct: 95 },
+  home: { wallSize: 12, showcasePacketId: "1" },
 };
 const stock = { ticker: "ABCc", symbol: "tABCc", name: "Test ABCc (testnet, no value)", company: "Abc" };
 const design = {
@@ -45,6 +46,10 @@ describe("parseApp", () => {
     const c = parseApp(app);
     expect(c.url).toBe("https://example.test");
     expect(c.relayer).toBeNull();
+    expect(c.home).toEqual({ wallSize: 12, showcasePacketId: "1" });
+  });
+  it("accepts no showcase packet", () => {
+    expect(parseApp({ ...app, home: { wallSize: 3, showcasePacketId: null } }).home.showcasePacketId).toBeNull();
   });
   it("accepts a relayer address and a builder code of the right shape", () => {
     const c = parseApp({ ...app, relayer: wallet.address, builderCode: "bc_ab12cd34" });
@@ -60,6 +65,8 @@ describe("parseApp", () => {
     ["a default expiry outside the range", { limits: { ...app.limits, expiryDefaultDays: 61 } }],
     ["a slot amount above the packet cap", { limits: { ...app.limits, maxAmountPerSlot: "1001" } }],
     ["a non-integer amount", { limits: { ...app.limits, maxPerPacket: "1.5" } }],
+    ["an empty wall", { home: { ...app.home, wallSize: 0 } }],
+    ["a showcase packet id that is not a number", { home: { ...app.home, showcasePacketId: "abc" } }],
   ])("rejects %s", (_why, patch) => {
     expect(() => parseApp({ ...clone(app), ...patch })).toThrow(ConfigError);
   });

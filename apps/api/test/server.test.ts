@@ -43,7 +43,7 @@ describe("server without a deployment", () => {
     expect(JSON.stringify(body)).not.toMatch(/private|builderCode|relayer/i);
   });
   it("answers 503 not_deployed on chain routes and the relay", async () => {
-    for (const p of ["/api/stats", "/api/packet/1", "/meta/1", "/art/1.svg"]) {
+    for (const p of ["/api/stats", "/api/wall", "/api/packet/1", "/meta/1", "/art/1.svg"]) {
       const r = await fetch(`${s.base}${p}`);
       expect([p, r.status, ((await r.json()) as { error: string }).error]).toEqual([p, 503, "not_deployed"]);
     }
@@ -100,6 +100,16 @@ describe("server with a chain", () => {
     expect(r.status).toBe(200);
     expect(await r.json()).toMatchObject({ sent: [], kept: [] });
     expect((await fetch(`${s.base}/api/wallet/0x12`)).status).toBe(400);
+  });
+  it("answers the wall of recent openings", async () => {
+    const r = await fetch(`${s.base}/api/wall`);
+    expect(r.status).toBe(200);
+    expect(await r.json()).toEqual({ openings: [] });
+  });
+  it("publishes the deploy block and the home settings", () => {
+    const pc = publicConfig({ config, chain: stubChain, webDist: null, trustProxy: false, testnetNote: note });
+    expect(pc.deployBlock).toBe(Number(deployment.deployBlock));
+    expect(pc.home).toEqual(config.app.home);
   });
   it("answers 404 for unknown packets and tokens", async () => {
     expect((await fetch(`${s.base}/api/packet/9`)).status).toBe(404);

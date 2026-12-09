@@ -12,6 +12,7 @@ const read = (f: string) => JSON.parse(readFileSync(new URL(`../config/${f}`, im
 const app = read("app.json");
 const stocksFile = read("stocks.json");
 const designsFile = read("designs.json");
+const projectWallets = read("project-wallets.json");
 const addr = (n: number): Address => getAddress(`0x${n.toString(16).padStart(40, "0")}`);
 const PACKET = addr(0xabc);
 const CHAIN = app.chainId as number;
@@ -27,6 +28,8 @@ export const config = {
   limits: app.limits,
   decimals: stocksFile.decimals,
   packet: PACKET,
+  deployBlock: 100,
+  home: app.home,
   relay: true,
   stocks: stocksFile.stocks.map((s: object, i: number) => ({ ...s, address: addr(0x1000 + i) })),
   designs: designsFile.designs,
@@ -98,6 +101,39 @@ export class FakeChain {
     };
   }
 
+  /** Same counting rule as the server: every fake packet is a real user's (no project wallets here). */
+  stats() {
+    const all = [...this.packets.values()];
+    const senders = new Set(all.map((p) => String(p.terms.creator).toLowerCase()));
+    const recipients = new Set(all.flatMap((p) => p.opens.map((o) => o.recipient.toLowerCase())));
+    return {
+      senders: senders.size,
+      recipients: recipients.size,
+      wallets: new Set([...senders, ...recipients]).size,
+      packets: all.length,
+      openings: all.reduce((n, p) => n + p.opens.length, 0),
+      demo: { packets: 0, openings: 0 },
+      excluded: projectWallets.wallets,
+      syncedTo: "123456",
+    };
+  }
+
+  wall() {
+    const opens = [...this.packets.entries()].flatMap(([id, p]) =>
+      p.opens.map((o) => ({
+        packetId: id,
+        keepsakeId: o.keepsakeId,
+        recipient: o.recipient,
+        demo: false,
+        design: Number(p.terms.design),
+        symbol: this.view(id)!.share.symbol,
+        amount: this.view(id)!.amountPerSlotDisplay,
+        tx: o.tx,
+      })),
+    );
+    return { openings: opens.sort((a, b) => Number(b.keepsakeId) - Number(a.keepsakeId)).slice(0, app.home.wallSize) };
+  }
+
   private async create(body: { terms: Record<string, string | number>; message: string; signature: Hex }) {
     const t = body.terms;
     const message = Object.fromEntries(
@@ -137,6 +173,8 @@ export class FakeChain {
     const path = new URL(req.url()).pathname;
     const json = (status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
     if (path === "/api/config") return json(200, config);
+    if (path === "/api/stats") return json(200, this.stats());
+    if (path === "/api/wall") return json(200, this.wall());
     let m = /^\/api\/packet\/(\d+)$/.exec(path);
     if (m) {
       const v = this.view(m[1]!);

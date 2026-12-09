@@ -13,6 +13,7 @@ import { RateLimiter } from "./ratelimit.js";
 import type { Relayer } from "./relay.js";
 import { InputError, parseClaim, parseCreate } from "./relay-input.js";
 import { computeStats } from "./stats.js";
+import { wallOf } from "./wall.js";
 
 export interface Chain {
   pub: PublicClient;
@@ -46,6 +47,8 @@ export function publicConfig(deps: AppDeps) {
     limits: app.limits,
     decimals: stocks.decimals,
     packet: d?.packet ?? null,
+    deployBlock: d ? Number(d.deployBlock) : null,
+    home: deps.config.app.home,
     relay: deps.chain?.relayer != null,
     stocks: stocks.stocks.map((s) => ({ ...s, address: d?.shares[s.ticker] ?? null })),
     designs,
@@ -95,6 +98,12 @@ export function createApp(deps: AppDeps): Server {
       const chain = needChain();
       await chain.index.sync(chainCfg.statsCacheSeconds);
       return sendJson(res, 200, { ...computeStats(chain.index, deps.config.projectWallets), syncedTo: chain.index.syncedTo }, chainCfg.statsCacheSeconds);
+    }
+    if (method === "GET" && path === "/api/wall") {
+      const chain = needChain();
+      await chain.index.sync(chainCfg.packetCacheSeconds);
+      const wall = wallOf(chain.index, deps.config.app.home.wallSize, chain.packets, deps.config.stocks.decimals);
+      return sendJson(res, 200, { openings: wall }, chainCfg.packetCacheSeconds);
     }
     let m = /^\/api\/packet\/([^/]+)$/.exec(path);
     if (method === "GET" && m) {

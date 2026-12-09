@@ -28,6 +28,8 @@ export interface AppConfig {
   relay: { perIpPerHour: number; perWalletPerHour: number };
   chain: { getLogsChunkBlocks: number; packetCacheSeconds: number; statsCacheSeconds: number };
   gate: { contractLineCoverageMinPct: number };
+  /** Home page: how many recent openings the wall shows, and the packet shown live in the phone frame (null = none). */
+  home: { wallSize: number; showcasePacketId: string | null };
 }
 
 export interface Stock {
@@ -140,6 +142,7 @@ export function parseApp(raw: unknown, file = "app.json"): AppConfig {
   const r = obj(o.relay, file, "relay");
   const c = obj(o.chain, file, "chain");
   const g = obj(o.gate, file, "gate");
+  const h = obj(o.home, file, "home");
   return {
     name: str(o.name, file, "name"),
     url: url(o.url, file, "url"),
@@ -160,6 +163,10 @@ export function parseApp(raw: unknown, file = "app.json"): AppConfig {
       statsCacheSeconds: int(c.statsCacheSeconds, file, "chain.statsCacheSeconds", 0),
     },
     gate: { contractLineCoverageMinPct: int(g.contractLineCoverageMinPct, file, "gate.contractLineCoverageMinPct", 0, 100) },
+    home: {
+      wallSize: int(h.wallSize, file, "home.wallSize", 1, 48),
+      showcasePacketId: h.showcasePacketId === null ? null : str(h.showcasePacketId, file, "home.showcasePacketId", /^[1-9][0-9]{0,30}$/),
+    },
   };
 }
 

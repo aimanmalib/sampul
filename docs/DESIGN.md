@@ -50,7 +50,15 @@ The other two directions are archived in `docs/arkib/DESIGN-arah-9dis.md`.
 
 How the world carries into the app (S4):
 
-- **Home `/`** — the ambient kampung (packets keep falling) above the night title block. S5 adds the wall, stats and questions.
+- **Home `/`** — the ambient kampung (packets keep falling) above the night title block, which ends in the live count
+  (Geist Mono numbers, the first in accent, labels in Figtree, link to `/stats`). Then, on cream: the three packet states
+  beside the demo packet running live in a CSS phone frame (`/p/<home.showcasePacketId>` in an iframe, scaled, not
+  interactive; a link under it), the six designs as real sealed packets, the wall of recent openings (open packets as in the
+  album, shortened opener address, demo tag), and the questions as plain disclosure rows. No cards, no numbering.
+- **Stats `/stats`** — Read mode: five counts over a rule (first rule in accent), the demo note, the excluded wallets and the
+  recount facts as label/value rows.
+- **Link preview** — `apps/web/public/og.png` is drawn by `scripts/og-card.mjs` in the kampung's own pixels (night bands,
+  houses with lit windows, falling packets, the Raya packet with the seal, the wordmark in a pixel face).
 - **Packet `/p/:id`** — the kampung strip becomes data: one window per share of this packet, lit for every opening read
   from the chain; a new opening arrives as a falling packet in the packet's own colour. Below it, Operate mode on the
   cream ground: the packet (sealed with the red seal, closed, or open with the share card standing out), the greeting,
