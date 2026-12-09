@@ -1,0 +1,32 @@
+# Heavy gate for sampul on Depot CI (remote runner). Triggered by ~/bin/gerbang-depot.sh (autopilot gerbang_jauh), not on push/PR.
+# Generated with ~/bin/depot-workflow.sh --stack pnpm-web --web . (template ~/ops/depot/templat/gerbang-pnpm-web.yml) and extended with
+# Foundry for contracts/ (same shape as the pegang workflow). pnpm is installed globally (npx does not put it on PATH for later steps).
+# No real secrets: synthetic values only. Tests make no calls to Base RPCs (offline fixtures + local anvil).
+name: gerbang
+on: workflow_dispatch
+jobs:
+  gerbang:
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 30
+    env:
+      NO_COLOR: "1"
+      CI: "1"
+      TERM: dumb
+      SAMPUL_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: npm i -g pnpm@12.9.1 && pnpm install --frozen-lockfile
+      - name: Playwright browsers (only when the repo uses Playwright)
+        run: |
+          if [ -x "./node_modules/.bin/playwright" ]; then
+            pnpm exec playwright install --with-deps chromium webkit
+          else
+            echo "Playwright not installed in this repo yet: skip browser install"
+          fi
+      - run: bash scripts/gerbang-ujian.sh
