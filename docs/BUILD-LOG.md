@@ -25,3 +25,5 @@ One dated line per build step (newest last).
 - **9 Dec 2026** — Sampul is live at https://sampul.sasateguh.com on Base Sepolia, with the gas relay on. A second labelled
   demo packet was made through the live site. The page now sends a content security policy, and a browser check of the
   live site in iPhone and desktop sizes, light and dark, runs clean.
+- **9 Dec 2026** — The health check now answers `status: ok`, and the stats answer names its list of left-out project
+  wallets `excludedWallets`; redeployed.

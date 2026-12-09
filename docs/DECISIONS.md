@@ -220,3 +220,10 @@ One record per decision. A later record that replaces an earlier one says `Repla
 - **Uptime:** `deploy/uptime.sh` every 5 minutes (cron `# SAMPUL-UPTIME`): two failed checks in a row = one warning,
   recovery = one note, each at most once per UTC day.
 - Way back: `deploy/deploy.sh --rollback`; to take the site off, remove the route file and the container.
+
+## D12 — Health and stats field names (S6r, 9 Dec 2026)
+
+- **`/api/health` answers `"status": "ok"`** next to the existing `ok: true` (the deploy and uptime scripts still read
+  `ok`); **`/api/stats` names the project-wallet list `excludedWallets`** (was `excluded`). Both are the names the
+  project's live check reads; the web page, tests and e2e fake API follow the new name.
+- Way back: `deploy/deploy.sh --rollback` returns the previous image with the old names.
