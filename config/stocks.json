@@ -1,0 +1,60 @@
+{
+  "_note": "Test share tokens minted only by SampulPacket on Base Sepolia. They have no value and give no rights in any company. 'ticker' is the Base mainnet tokenized stock the test token is named after.",
+  "decimals": 18,
+  "stocks": [
+    {
+      "ticker": "NVDAc",
+      "symbol": "tNVDAc",
+      "name": "Test NVDAc (Sampul testnet, no value)",
+      "company": "NVIDIA"
+    },
+    {
+      "ticker": "AAPLc",
+      "symbol": "tAAPLc",
+      "name": "Test AAPLc (Sampul testnet, no value)",
+      "company": "Apple"
+    },
+    {
+      "ticker": "METAc",
+      "symbol": "tMETAc",
+      "name": "Test METAc (Sampul testnet, no value)",
+      "company": "Meta Platforms"
+    },
+    {
+      "ticker": "GOOGLc",
+      "symbol": "tGOOGLc",
+      "name": "Test GOOGLc (Sampul testnet, no value)",
+      "company": "Alphabet"
+    },
+    {
+      "ticker": "AMZNc",
+      "symbol": "tAMZNc",
+      "name": "Test AMZNc (Sampul testnet, no value)",
+      "company": "Amazon"
+    },
+    {
+      "ticker": "TSLAc",
+      "symbol": "tTSLAc",
+      "name": "Test TSLAc (Sampul testnet, no value)",
+      "company": "Tesla"
+    },
+    {
+      "ticker": "MSFTc",
+      "symbol": "tMSFTc",
+      "name": "Test MSFTc (Sampul testnet, no value)",
+      "company": "Microsoft"
+    },
+    {
+      "ticker": "MSTRc",
+      "symbol": "tMSTRc",
+      "name": "Test MSTRc (Sampul testnet, no value)",
+      "company": "Strategy"
+    },
+    {
+      "ticker": "SNDKc",
+      "symbol": "tSNDKc",
+      "name": "Test SNDKc (Sampul testnet, no value)",
+      "company": "Sandisk"
+    }
+  ]
+}

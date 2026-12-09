@@ -1,0 +1,42 @@
+# Internal notes and local state (never tracked)
+/dalaman/
+/state/
+/NEXT.md
+/CLAUDE.md
+/CLAUDE.local.md
+.autopilot/
+PRD*.md
+PELAN*.md
+PASTE*.md
+
+# Secrets and runtime data
+.env
+.env.*
+!.env.example
+deploy/hos.env
+*.key
+*.pem
+keys/
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# Build and tool output
+node_modules/
+dist/
+build/
+out/
+cache/
+coverage/
+.vite/
+*.tsbuildinfo
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+contracts/lcov.info
+playwright-report/
+test-results/
+*.log
+.DS_Store
+__pycache__/

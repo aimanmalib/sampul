@@ -1,0 +1,4 @@
+{
+  "_note": "Wallets controlled by the project (relayer, deployer, demo). Every count in /api/stats leaves them out and lists them.",
+  "wallets": []
+}

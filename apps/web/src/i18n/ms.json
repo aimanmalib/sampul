@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "Sampul — sampul hadiah saham ujian",
+    "description": "Isi sampul dengan token saham ujian, meterai hingga satu detik, kongsi pautannya. Base Sepolia, tanpa nilai."
+  },
+  "nav": {
+    "home": "Utama",
+    "create": "Buat sampul",
+    "album": "Album",
+    "stats": "Statistik",
+    "language": "English"
+  },
+  "common": {
+    "connectWallet": "Sambung dompet",
+    "copyLink": "Salin pautan",
+    "copied": "Disalin",
+    "shareWhatsApp": "Kongsi di WhatsApp",
+    "loading": "Memuatkan…",
+    "error": "Ada yang tidak kena. Cuba sekali lagi.",
+    "demo": "demo"
+  },
+  "packet": {
+    "sealedUntil": "Dimeterai hingga {time}",
+    "opensIn": "Dibuka dalam {time}",
+    "slotsLeft": "{left} daripada {total} bahagian berbaki",
+    "expired": "Sampul ini sudah tamat tempoh.",
+    "alreadyOpened": "Anda sudah membuka sampul ini."
+  },
+  "disclaimer": {
+    "short": "Testnet (Base Sepolia). Token saham ujian tanpa nilai.",
+    "full": "Sampul berjalan di Base Sepolia, rangkaian ujian. Token di dalamnya ialah token saham UJIAN tanpa nilai: ia tidak boleh dijual dan tidak memberi apa-apa hak dalam mana-mana syarikat. Ini bukan nasihat pelaburan. Sampul tidak berkaitan dengan dan tidak disokong oleh Base, Coinbase, Feel.cash atau mana-mana syarikat yang sahamnya dinamakan. Ucapan dalam sampul disimpan di rantaian dan boleh dibaca umum."
+  }
+}

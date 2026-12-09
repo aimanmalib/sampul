@@ -1,0 +1,107 @@
+{
+  "_note": "Festive designs. 'index' is the uint8 stored on chain in each packet; never reuse an index for a different design. Colours feed the packet art.",
+  "designs": [
+    {
+      "index": 0,
+      "id": "raya",
+      "name": {
+        "ms": "Hari Raya",
+        "en": "Hari Raya"
+      },
+      "greeting": {
+        "ms": "Selamat Hari Raya. Maaf zahir dan batin.",
+        "en": "Selamat Hari Raya. Forgive me, inside and out."
+      },
+      "colors": {
+        "paper": "#0f5c3a",
+        "ink": "#f4e7c3",
+        "accent": "#c9a227"
+      }
+    },
+    {
+      "index": 1,
+      "id": "cny",
+      "name": {
+        "ms": "Tahun Baru Cina",
+        "en": "Chinese New Year"
+      },
+      "greeting": {
+        "ms": "Gong Xi Fa Cai. Semoga murah rezeki.",
+        "en": "Gong Xi Fa Cai. Wishing you a prosperous year."
+      },
+      "colors": {
+        "paper": "#b3121f",
+        "ink": "#fbe3b6",
+        "accent": "#e7b23b"
+      }
+    },
+    {
+      "index": 2,
+      "id": "deepavali",
+      "name": {
+        "ms": "Deepavali",
+        "en": "Deepavali"
+      },
+      "greeting": {
+        "ms": "Selamat Hari Deepavali. Semoga cahaya menerangi rumah anda.",
+        "en": "Happy Deepavali. May light fill your home."
+      },
+      "colors": {
+        "paper": "#5a1a6b",
+        "ink": "#ffd9a0",
+        "accent": "#ff8a1f"
+      }
+    },
+    {
+      "index": 3,
+      "id": "christmas",
+      "name": {
+        "ms": "Krismas",
+        "en": "Christmas"
+      },
+      "greeting": {
+        "ms": "Selamat Hari Krismas.",
+        "en": "Merry Christmas."
+      },
+      "colors": {
+        "paper": "#14532d",
+        "ink": "#fff4e6",
+        "accent": "#c8102e"
+      }
+    },
+    {
+      "index": 4,
+      "id": "birthday",
+      "name": {
+        "ms": "Hari jadi",
+        "en": "Birthday"
+      },
+      "greeting": {
+        "ms": "Selamat hari jadi!",
+        "en": "Happy birthday!"
+      },
+      "colors": {
+        "paper": "#1d3557",
+        "ink": "#ffe8d6",
+        "accent": "#ff2f00"
+      }
+    },
+    {
+      "index": 5,
+      "id": "graduation",
+      "name": {
+        "ms": "Graduasi",
+        "en": "Graduation"
+      },
+      "greeting": {
+        "ms": "Tahniah atas graduasi anda.",
+        "en": "Congratulations on your graduation."
+      },
+      "colors": {
+        "paper": "#111827",
+        "ink": "#f5f1e8",
+        "accent": "#d4a017"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "Sampul — gift packets of test stock tokens",
+    "description": "Fill a packet with test stock tokens, seal it until a set moment, share the link. Base Sepolia, no value."
+  },
+  "nav": {
+    "home": "Home",
+    "create": "Make a packet",
+    "album": "Album",
+    "stats": "Stats",
+    "language": "Bahasa Melayu"
+  },
+  "common": {
+    "connectWallet": "Connect wallet",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "shareWhatsApp": "Share on WhatsApp",
+    "loading": "Loading…",
+    "error": "Something went wrong. Try again.",
+    "demo": "demo"
+  },
+  "packet": {
+    "sealedUntil": "Sealed until {time}",
+    "opensIn": "Opens in {time}",
+    "slotsLeft": "{left} of {total} shares left",
+    "expired": "This packet has expired.",
+    "alreadyOpened": "You have already opened this packet."
+  },
+  "disclaimer": {
+    "short": "Testnet (Base Sepolia). Test stock tokens with no value.",
+    "full": "Sampul runs on Base Sepolia, a test network. The tokens inside are TEST stock tokens with no value: they cannot be sold and give no rights in any company. This is not investment advice. Sampul is not affiliated with or endorsed by Base, Coinbase, Feel.cash or any company whose shares are named. Greetings in a packet are stored on chain and anyone can read them."
+  }
+}
