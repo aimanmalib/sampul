@@ -4,9 +4,11 @@
 
 <p align="center"><a href="https://sampul.sasateguh.com"><img src="https://img.shields.io/website?url=https%3A%2F%2Fsampul.sasateguh.com&label=live%20app" alt="Status laman"></a> <img src="https://img.shields.io/badge/Stocks%20Maxxing%20Season-Meme%20and%20Community%20Economies-ff2f00" alt="Stocks Maxxing Season, trek Meme and Community Economies"> <img src="https://img.shields.io/badge/network-Base%20Sepolia-0b1010" alt="Testnet Base Sepolia"></p>
 
-<p align="center"><b>Sampul hadiah berisi token saham, dimeterai sehingga saat anda membukanya bersama.</b><br>
+<p align="center"><b>Gift packets of stock tokens, sealed until the moment you open them together.</b> · <i>Sampul hadiah berisi token saham, dimeterai sehingga saat anda membukanya bersama.</i><br>
 <a href="https://sampul.sasateguh.com">Laman</a> · <a href="#cuba">Cuba</a> · <a href="#beza-sampul">Beza Sampul</a> · <a href="#kira-sendiri">Kira sendiri</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+Satu kontrak sampul di Base Sepolia, 9 saham ujian, 6 reka bentuk perayaan, 42 ujian kontrak dengan liputan baris 100%.
 
 <p align="center"><img src="docs/img/home-desktop.png" width="720" alt="Laman utama Sampul: kampung piksel waktu malam, setiap tingkap menyala bila sampul dibuka"></p>
 

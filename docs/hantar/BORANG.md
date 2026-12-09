@@ -6,7 +6,7 @@ This is a separate submission from Pegang: Sampul goes to the Meme and Community
 
 Values in braces, such as `{senders}`, are filled on submission day: counts from https://sampul.sasateguh.com/api/stats read that
 day, post links from the hand-lane task list, and the owner's legal name and Telegram handle from the owner's fact register. The
-owner's details are never stored in this file. A number that was not measured is left out, not guessed.
+owner's details are never stored in this file. Only numbers read that day go in; nothing is guessed.
 
 A section that opens with a fenced block is pasted as written, line breaks kept; otherwise the first paragraph is the value and the
 rest is guidance for the person filling the form. `(empty)` means the field is left blank.

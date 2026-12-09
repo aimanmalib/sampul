@@ -4,9 +4,11 @@
 
 <p align="center"><a href="https://sampul.sasateguh.com"><img src="https://img.shields.io/website?url=https%3A%2F%2Fsampul.sasateguh.com&label=live%20app" alt="Live app status"></a> <img src="https://img.shields.io/badge/Stocks%20Maxxing%20Season-Meme%20and%20Community%20Economies-ff2f00" alt="Stocks Maxxing Season, Meme and Community Economies track"> <img src="https://img.shields.io/badge/network-Base%20Sepolia-0b1010" alt="Base Sepolia testnet"></p>
 
-<p align="center"><b>Gift packets of stock tokens, sealed until the moment you open them together.</b><br>
+<p align="center"><b>Gift packets of stock tokens, sealed until the moment you open them together.</b> · <i>Sampul hadiah token saham, dimeterai hingga saat dibuka bersama.</i><br>
 <a href="https://sampul.sasateguh.com">Live app</a> · <a href="#try-it">Try it</a> · <a href="#how-sampul-differs">How Sampul differs</a> · <a href="#count-it-yourself">Count it yourself</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+One packet contract on Base Sepolia, 9 test stocks, 6 festive designs, 42 contract tests at 100% line coverage.
 
 <p align="center"><img src="docs/img/home-desktop.png" width="720" alt="Sampul home page: a pixel kampung at night where each window lights when a packet is opened"></p>
 
