@@ -2,6 +2,7 @@
 // violation or page error, the phone frame on the home page shows the live packet page, nothing overflows sideways.
 //   node scripts/smoke-live.mjs [base-url] [screenshot-folder]
 // Defaults: config/app.json url; screenshots are skipped when no folder is given.
+/* global window, document -- the page.evaluate callbacks run in the browser */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, devices, webkit } from "@playwright/test";
