@@ -11,3 +11,5 @@ One dated line per build step (newest last).
 - **9 Dec 2026** — Server written: gasless relay for creating and opening packets (the user signs, the project pays the test-net
   gas), packet pages, keepsake art and metadata, and usage numbers counted from the chain with the project's own wallets left out.
   66 unit tests and 7 tests on a local chain against the real contract pass.
+- **9 Dec 2026** — Contracts live on Base Sepolia (SampulPacket `0xBE82…5BA5`, nine test share tokens), source verified on
+  Sourcify. First packet relayed through the real server as a labelled demo from the project wallet, counted apart from users.

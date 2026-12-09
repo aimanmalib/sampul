@@ -1,0 +1,18 @@
+{
+  "_note": "Written by `node apps/api/dist/sepolia-cli.js deploy`. Test shares have no value and give no rights in any company.",
+  "chainId": 84532,
+  "packet": "0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5",
+  "shares": {
+    "NVDAc": "0xD1c65074fAc8f0ccA64e6DF6632Ee86F0f9074Df",
+    "AAPLc": "0x7D51Fc08E0EC33dDFEd14517d826F6D81682e3a8",
+    "METAc": "0xb9b1F1144ccF168689E2Fff65Cce29375cC9BC91",
+    "GOOGLc": "0x86839a623a144bEf782CD6E903A23c8aAb1D36E5",
+    "AMZNc": "0x4378284c2A5A1A1F863c6a8E6262c82a3D0044e1",
+    "TSLAc": "0xFfCfB45C0EB53b01392d7Df5Bae473E16868db7d",
+    "MSFTc": "0x461fF6B72eFef41115d21317f9e025d5D32c7eCA",
+    "MSTRc": "0x513bdfFA12D290a0C12F0C3Bf9a10CB58C5aB280",
+    "SNDKc": "0x0C104F23F409CB64eDBCFB82AdB056669FE3937A"
+  },
+  "deployBlock": 69509807,
+  "deployTx": "0x4614af061a4278dc7c86ee80c99905f8a1d23b5d688e51c8f58b0832700a5dd3"
+}

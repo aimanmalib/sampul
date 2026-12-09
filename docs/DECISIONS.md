@@ -106,3 +106,24 @@ One record per decision. A later record that replaces an earlier one says `Repla
   file) and 7 chain tests on a local anvil against the compiled contract (relay create with builder suffix, claim, named contract
   errors, forged creator signature, packet read, art and metadata for packets and keepsakes, demo packet excluded from stats).
 - Way back: the server holds no state, so a redeploy of the previous image restores it (`deploy/deploy.sh --rollback`, S6).
+
+## D6 — Base Sepolia deployment (S2), 9 Dec 2026
+
+- **Funding.** The faucets reachable without the owner (Superchain, Google Cloud) either refused or only paid Ethereum Sepolia. The
+  relayer (a project test wallet) bridged 0.04 test ETH from Ethereum Sepolia through the Base Sepolia `L1StandardBridge`
+  (`config/funding.json`, checked on chain: `OTHER_BRIDGE()` = `0x4200…0010`). L1 tx
+  `0xd731e42c8b442859f0bdcbd21c6694d58c2fee45582c1781ce090747f029cc60`; the deposit arrived on Base Sepolia within ~5 minutes.
+- **Deploy tool.** `apps/api/src/sepolia-cli.ts` (`status | bridge | deploy | demo`) sends the creation transaction itself so the
+  ERC-8021 builder-code suffix rides on it (`forge script` cannot append calldata — same reason as Pegang). Constructor arguments
+  come from `chain-deploy.ts constructorArgs`, which the anvil test now also uses, so the test and the real deploy cannot drift.
+  `deploy` refuses to run twice (existing `config/sepolia.json`).
+- **Result.** SampulPacket `0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5`, block 69509807, tx
+  `0x4614af061a4278dc7c86ee80c99905f8a1d23b5d688e51c8f58b0832700a5dd3`, nine TestShares. Sourcify: all ten contracts `exact_match`
+  on runtime bytecode. The creation-bytecode match is absent because of the builder-code suffix after the constructor arguments;
+  that is expected and harmless.
+- **Demo packet.** Packet #1 was relayed through the real API (`/api/relay/create`) by the relayer, a listed project wallet, so
+  `/api/stats` counts it under `demo` only. Its link private key was discarded at creation, so nobody (including us) can open it.
+- **RPC order.** `sepolia.base.org` now caps `eth_getLogs` at 200 blocks (HTTP 413, measured 9 Dec). `config/app.json rpc` puts
+  publicnode and Tenderly first (both served 10 000-block ranges) and keeps `sepolia.base.org` as the last fallback.
+- Way back: the contracts are immutable; a new deploy means deleting `config/sepolia.json` and running `deploy` again (old
+  packets stay readable on chain at the old address).

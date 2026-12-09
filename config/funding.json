@@ -1,0 +1,19 @@
+{
+  "_note": "Test-ETH bridge used once to move faucet ETH from Ethereum Sepolia (L1) to Base Sepolia for the project relayer. Test funds only, no value. Read by apps/api/src/sepolia-cli.ts (bridge).",
+  "l1ChainId": 11155111,
+  "l1Rpc": [
+    "https://ethereum-sepolia-rpc.publicnode.com",
+    "https://sepolia.drpc.org"
+  ],
+  "l1StandardBridge": "0xfd0Bf71F60660E2f608ed56e1659C450eB113120",
+  "l2Bridge": "0x4200000000000000000000000000000000000010",
+  "l2GasLimit": 200000,
+  "minDeployBalanceEth": "0.002",
+  "demo": {
+    "_note": "Labelled demo packet sent by the relayer (a project wallet, left out of every count). Link key saved outside the repository.",
+    "message": "Sampul demo packet (project wallet, not counted)",
+    "amountPerSlot": "1",
+    "slots": 1,
+    "expiryDays": 30
+  }
+}

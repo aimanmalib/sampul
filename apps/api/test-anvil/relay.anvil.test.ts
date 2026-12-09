@@ -9,6 +9,7 @@ import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createPublicClient, createWalletClient, defineChain, http, keccak256, toBytes, type Address, type Hex } from "viem";
 import { generatePrivateKey, privateKeyToAccount, type PrivateKeyAccount } from "viem/accounts";
+import { constructorArgs } from "../src/chain-deploy.js";
 import { packetAbi } from "../src/abi.js";
 import { builderSuffix } from "../src/builder.js";
 import { loadConfig } from "../src/config.js";
@@ -53,25 +54,10 @@ async function waitForRpc(): Promise<void> {
 async function deploy(): Promise<{ packet: Address; shares: Address[]; block: bigint }> {
   const art = JSON.parse(readFileSync(join(repo, "contracts/out/SampulPacket.sol/SampulPacket.json"), "utf8"));
   const wallet = createWalletClient({ chain, transport: http(rpc), account: relayer });
-  const l = config.app.limits;
-  const day = 86_400n;
   const hash = await wallet.deployContract({
     abi: art.abi,
     bytecode: art.bytecode.object,
-    args: [
-      relayer.address,
-      `${config.app.url}/meta/`,
-      {
-        maxSlots: l.maxSlots,
-        maxPerPacket: BigInt(l.maxPerPacket) * unit,
-        maxMessageBytes: l.messageMaxBytes,
-        maxSealSeconds: BigInt(l.sealMaxDays) * day,
-        minExpirySeconds: BigInt(l.expiryMinDays) * day,
-        maxExpirySeconds: BigInt(l.expiryMaxDays) * day,
-      },
-      config.stocks.stocks.map((s) => ({ name: s.name, symbol: s.symbol })),
-      [],
-    ],
+    args: constructorArgs(config, relayer.address),
   });
   const receipt = await pub.waitForTransactionReceipt({ hash });
   const addr = receipt.contractAddress!;
