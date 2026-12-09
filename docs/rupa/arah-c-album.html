@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampul — arah C: Kampung Piksel</title>
+<meta name="rupa:nama" content="C · Kampung Piksel">
+<meta name="rupa:ringkas" content="Dunia piksel bergerak: sampul jatuh ke tingkap rumah kampung waktu senja dan setiap tingkap menyala bila dibuka; di bawahnya album kenangan sebenar dalam telefon dan pelayar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffcf6;--fg:#181818;--soft:#ffdfd4;--line:#e3e1db;--night:#0b1010;--acc:#ff2f00;--mute:#55534e;--max:1280px;--u:8px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--fg);font:400 17.6px/1.55 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+::selection{background:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 calc(var(--u)*4)}
+header{background:var(--night);color:#fafafa}
+header .wrap{display:flex;align-items:center;gap:calc(var(--u)*4);padding-top:calc(var(--u)*2.5);padding-bottom:calc(var(--u)*2.5)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+nav{display:flex;gap:calc(var(--u)*3);margin-left:auto;font-weight:600;font-size:15px}
+nav a{text-decoration:none;color:#c9cccb}nav a:hover{color:#fff}
+.lang{background:none;border:1px solid #3a3f3e;color:#fafafa;font:600 13px Figtree,sans-serif;padding:6px 12px;border-radius:99px;cursor:pointer}
+.world{position:relative;background:var(--night)}
+#world{display:block;width:100%;height:500px;image-rendering:pixelated}
+.title{background:var(--night);color:#fafafa;padding-bottom:65px}
+.title .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:calc(var(--u)*5);align-items:end}
+.title .wrap>*{min-width:0}
+h1{font-size:96px;line-height:.92;font-weight:900;letter-spacing:-.04em}
+.lede{font-size:19px;color:#dfe2e1;max-width:36ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 calc(var(--u)*3);border-radius:10px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--acc)}
+.btn.main{background:var(--acc);color:#fff}
+.btn.alt{background:transparent;color:#fafafa;border-color:#5a5f5e}
+.cta{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);margin-top:calc(var(--u)*3)}
+.album{padding:65px 0}
+h2{font-size:35px;line-height:1.1;font-weight:800;letter-spacing:-.02em;max-width:22ch}
+.album .intro{color:var(--mute);margin-top:12px;max-width:52ch}
+.frames{position:relative;margin-top:calc(var(--u)*5);display:grid;grid-template-columns:1fr 280px;gap:calc(var(--u)*5);align-items:start}
+.frames>*{min-width:0}
+.browser{border:1px solid #cfccc4;border-radius:14px;overflow:hidden;background:#fff}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#f7f4ee}
+.bar i{width:10px;height:10px;border-radius:50%;background:#d8d4cb}
+.bar span{margin-left:12px;font:12px "Geist Mono",monospace;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shelf{padding:22px}
+.shelf h3{font-size:22px;font-weight:800}
+.shelf small{display:block;font:13px "Geist Mono",monospace;color:var(--mute);margin-top:2px}
+.keeps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:18px;align-items:end}
+.keeps figure{text-align:center}
+.keeps figure:nth-child(1){grid-column:span 2}
+.keeps figcaption{font-size:13px;margin-top:4px}
+.keeps figcaption b{font-family:"Geist Mono",monospace;font-weight:600}
+.keeps .empty [data-packet],.screen .empty [data-packet]{opacity:.35}
+.keeps figcaption,.screen .g div{color:var(--mute)}
+.phone{width:280px;aspect-ratio:390/800;border-radius:40px;background:#181818;padding:10px}
+.screen{height:100%;border-radius:31px;background:var(--bg);padding:22px 16px;overflow:hidden}
+.screen h3{font-size:20px;font-weight:800}
+.screen small{font:12px "Geist Mono",monospace;color:var(--mute)}
+.screen .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.screen .g div{text-align:center;font-size:12px}
+.facts{border-top:1px solid var(--line);padding:65px 0}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*5)}
+.facts h3{font-size:22px;font-weight:800}
+.facts p{color:var(--mute);margin-top:6px;font-size:16px}
+.facts code{font:13px "Geist Mono",monospace;color:var(--fg);word-break:break-all}
+footer{background:var(--night);color:#c9cccb;padding:calc(var(--u)*5) 0 calc(var(--u)*8);font-size:14px}
+footer p{max-width:80ch}
+@media (max-width:900px){
+  html{font-size:16px}.wrap{padding:0 20px}nav a{display:none}
+  #world{height:300px}
+  .title .wrap{grid-template-columns:1fr;gap:16px}
+  h1{font-size:53.2px}.lede{font-size:17px}
+  h2{font-size:26px}
+  .frames{grid-template-columns:1fr;justify-items:center}.browser{display:none}.phone{width:270px}
+  .facts .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#" aria-label="Sampul">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="27" rx="3" fill="#ff2f00"/><path d="M5 6l11 9 11-9" fill="none" stroke="#0b1010" stroke-width="2.4"/><circle cx="16" cy="15" r="3.2" fill="#fafafa"/></svg>
+    Sampul
+  </a>
+  <nav><a href="#" data-en="Make a packet">Buat sampul</a><a href="#" data-en="Album">Album</a><a href="#" data-en="Stats">Statistik</a></nav>
+  <button class="lang" type="button" onclick="var e=document.documentElement.lang!=='en';SAMPUL.lang(e?'en':'ms');this.textContent=e?'BM':'EN'">EN</button>
+</div></header>
+
+<div class="world"><canvas id="world" aria-label="Sampul jatuh ke tingkap rumah kampung; setiap tingkap menyala bila sampulnya dibuka" role="img"></canvas></div>
+<section class="title">
+  <div class="wrap">
+    <h1 data-en="Every window lights up at once.">Setiap tingkap menyala serentak.</h1>
+    <div>
+      <p class="lede" data-en="Seal a packet of test share tokens until Raya morning. When the second comes, everyone you sent it to opens theirs, and keeps it.">Meterai sampul token saham ujian hingga pagi Raya. Bila detiknya tiba, semua yang anda hantar membukanya, dan menyimpannya.</p>
+      <div class="cta"><a class="btn main" href="#" data-en="Make a packet">Buat sampul</a><a class="btn alt" href="#" data-en="See an album">Lihat album</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="album">
+  <div class="wrap">
+    <h2 data-en="Opened packets don't disappear">Sampul yang dibuka tidak hilang</h2>
+    <p class="intro" data-en="Each one becomes a keepsake in your wallet's album: the design, the greeting and who sent it, read from the chain.">Setiap satu menjadi kenangan dalam album dompet anda: reka bentuk, ucapan dan siapa pengirimnya, dibaca dari rantaian.</p>
+    <div class="frames">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>sampul.sasateguh.com/w/0xd727…fb6F</span></div>
+        <div class="shelf">
+          <h3 data-en="Album">Album</h3><small>0xd727d5a7ddb28102D02482feC332FD1e760afb6F · demo</small>
+          <div class="keeps">
+            <figure><div data-packet="raya" data-open data-amount="10" data-ticker="NVDAc"></div><figcaption>Sampul #1 · <b>10 tNVDAc</b></figcaption></figure>
+            <figure class="empty"><div data-packet="cny" data-label=" "></div><figcaption data-en="not yet">belum</figcaption></figure>
+            <figure class="empty"><div data-packet="deepavali" data-label=" "></div><figcaption data-en="not yet">belum</figcaption></figure>
+            <figure class="empty"><div data-packet="christmas" data-label=" "></div><figcaption data-en="not yet">belum</figcaption></figure>
+            <figure class="empty"><div data-packet="birthday" data-label=" "></div><figcaption data-en="not yet">belum</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="phone" aria-label="Album di telefon">
+        <div class="screen">
+          <h3 data-en="Your album">Album anda</h3><small>0xd727…fb6F</small>
+          <div class="g">
+            <div><div data-packet="raya" data-open data-amount="10" data-ticker="NVDAc"></div>Sampul #1</div>
+            <div class="empty"><div data-packet="graduation" data-label=" "></div><span data-en="not yet">belum</span></div>
+          </div>
+          <p style="font-size:13px;margin-top:16px;color:var(--fg)" data-en="Sampul #1 · from 0xd727…fb6F · opened 09/12/2026">Sampul #1 · dari 0xd727…fb6F · dibuka 09/12/2026</p>
+          <p style="font-size:13px;margin-top:6px;color:var(--mute)" data-en="Selamat Hari Raya. Forgive me, inside and out.">Selamat Hari Raya. Maaf zahir dan batin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap">
+    <div><h3 data-en="Equal shares">Bahagian sama rata</h3><p data-en="Everyone in a packet gets the same amount. No lucky draw, nothing to bet on.">Semua penerima dapat jumlah sama. Tiada cabutan bertuah, tiada pertaruhan.</p></div>
+    <div><h3 data-en="Counted honestly">Dikira dengan jujur</h3><p data-en="Packets from real people: 0. Our demo packet is shown, never counted.">Sampul dari orang sebenar: 0. Sampul demo kami dipapar, tidak dikira.</p></div>
+    <div><h3 data-en="On the chain">Di rantaian</h3><p><code>0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5</code></p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><p data-en="Sampul runs on Base Sepolia, a test network. The tokens inside are TEST share tokens with no value: they cannot be sold and give no rights in any company. Not investment advice. Not affiliated with or endorsed by Base, Coinbase or any company named.">Sampul berjalan di Base Sepolia, rangkaian ujian. Token di dalamnya ialah token saham UJIAN tanpa nilai: ia tidak boleh dijual dan tidak memberi apa-apa hak dalam mana-mana syarikat. Bukan nasihat pelaburan. Tidak berkaitan dengan atau disokong oleh Base, Coinbase atau mana-mana syarikat yang dinamakan.</p></div>
+</footer>
+
+<script src="bersama.js"></script>
+<script>
+SAMPUL.fill();
+/* Pixel kampung at dusk: drawn at low resolution, scaled up without smoothing. Packets fall; a window lights when one lands. */
+(function () {
+  var c = document.getElementById("world"), x = c.getContext("2d"), D = SAMPUL.designs, G = 5, W, H, houses = [], drops = [], stars = [];
+  var sky = ["#0b1010", "#101818", "#16201f", "#2d140e", "#4a1c0e"];
+  function size() {
+    W = Math.ceil(c.clientWidth / G); H = Math.ceil(c.clientHeight / G); c.width = W; c.height = H; x.imageSmoothingEnabled = false;
+    houses = []; var hx = 4;
+    while (hx < W - 20) { var w = 18 + (hx * 7 % 9); houses.push({ x: hx, w: w, h: 12 + (hx * 3 % 7), lit: [0, 0], c: D[houses.length % D.length] }); hx += w + 6 + (hx % 5); }
+    stars = []; for (var i = 0; i < W / 3; i++) stars.push([Math.random() * W | 0, Math.random() * H * .5 | 0, Math.random() * 6]);
+  }
+  size(); addEventListener("resize", size);
+  function drop() { var h = houses[Math.random() * houses.length | 0], s = Math.random() < .5 ? 0 : 1; drops.push({ h: h, s: s, x: h.x + 4 + s * (h.w - 10), y: -4, d: D[Math.random() * D.length | 0] }); }
+  var last = 0;
+  function draw(t) {
+    var band = Math.ceil(H / sky.length);
+    sky.forEach(function (col, i) { x.fillStyle = col; x.fillRect(0, i * band, W, band); });
+    stars.forEach(function (s) { x.fillStyle = Math.sin(t / 500 + s[2]) > .3 ? "#fafafa" : "#3a3f3e"; x.fillRect(s[0], s[1], 1, 1); });
+    // crescent moon
+    for (var my = -5; my <= 5; my++) for (var mx = -5; mx <= 5; mx++) {
+      var inA = mx * mx + my * my <= 25, inB = (mx - 2) * (mx - 2) + (my + 1) * (my + 1) <= 20;
+      if (inA && !inB) { x.fillStyle = "#ffd9a0"; x.fillRect(W - 24 + mx, 14 + my, 1, 1); }
+    }
+    var ground = H - 8;
+    x.fillStyle = "#081010"; x.fillRect(0, ground, W, 8);
+    houses.forEach(function (h) {
+      var top = ground - h.h - 4;
+      x.fillStyle = "#0e1716"; x.fillRect(h.x, top, h.w, h.h);           // walls
+      x.fillStyle = "#1a2422"; for (var k = 0; k < 3; k++) x.fillRect(h.x + 2 + k * ((h.w - 4) / 2 | 0), ground - 4, 1, 4); // stilts
+      for (var r = 0; r < h.w / 2 + 2; r++) { x.fillStyle = "#26100a"; x.fillRect(h.x - 2 + r, top - r * .7 | 0, h.w + 4 - r * 2, 1); } // roof
+      [0, 1].forEach(function (s) {
+        var on = h.lit[s] > 0; h.lit[s] = Math.max(0, h.lit[s] - .002);
+        x.fillStyle = on ? "#ffd9a0" : "#1f2a28"; x.fillRect(h.x + 3 + s * (h.w - 9), top + 3, 4, 4);
+        if (on) { x.fillStyle = h.c.paper; x.fillRect(h.x + 4 + s * (h.w - 9), top + 4, 2, 2); }
+      });
+    });
+    drops.forEach(function (p) {
+      p.y += .35; x.fillStyle = p.d.paper; x.fillRect(p.x, p.y | 0, 3, 4); x.fillStyle = p.d.accent; x.fillRect(p.x, p.y | 0, 3, 1);
+      if (p.y >= ground - p.h.h - 1) { p.h.lit[p.s] = 1; p.done = true; }
+    });
+    drops = drops.filter(function (p) { return !p.done; });
+    if (t - last > 420) { drop(); last = t; }
+    if (!SAMPUL.reduced()) requestAnimationFrame(draw);
+  }
+  // pre-light a few windows so a still frame already tells the story
+  for (var i = 0; i < houses.length; i += 2) houses[i].lit[i % 4 ? 1 : 0] = 1;
+  for (var j = 0; j < 8; j++) { drop(); drops[j].y = Math.random() * H * .6; }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

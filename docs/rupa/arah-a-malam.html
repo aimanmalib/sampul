@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampul — arah A: Malam Meterai</title>
+<meta name="rupa:nama" content="A · Malam Meterai">
+<meta name="rupa:ringkas" content="Gelap, malam sebelum Raya: pelita piksel bergerak, kiraan detik besar, sampul dimeterai dalam bingkai telefon. Detik bersama ialah wira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1010;--fg:#fafafa;--soft:#2d140e;--line:#282c2c;--acc:#ff2f00;--mute:#b9bdbb;--max:1280px;--u:8px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--fg);font:400 17.6px/1.55 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+::selection{background:var(--acc);color:#fff}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 calc(var(--u)*4)}
+header{position:relative;z-index:2;display:flex;align-items:center;gap:calc(var(--u)*4);padding:calc(var(--u)*3) 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+nav{display:flex;gap:calc(var(--u)*3);margin-left:auto;font-weight:600;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--fg)}
+.lang{background:none;border:1px solid var(--line);color:var(--fg);font:600 13px Figtree,sans-serif;padding:6px 12px;border-radius:99px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 calc(var(--u)*3);border-radius:99px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--acc)}
+.btn.main{background:var(--acc);color:#fff}
+.btn.alt{background:transparent;color:var(--fg);border-color:#5a5f5e}
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 0px);border-bottom:1px solid var(--line)}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:calc(var(--u)*6);align-items:center;padding-top:calc(var(--u)*6);padding-bottom:65px}
+.hero .wrap>*{min-width:0}
+h1{font-size:96px;line-height:.92;font-weight:900;letter-spacing:-.04em}
+.lede{font-size:20px;max-width:34ch;margin-top:calc(var(--u)*3);color:#e4e6e5}
+.clock{margin-top:calc(var(--u)*4);display:flex;flex-direction:column;gap:4px}
+.clock small{font-size:13px;color:var(--mute)}
+.clock b{font:600 56px/1 "Geist Mono",monospace;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cta{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);margin-top:calc(var(--u)*4)}
+.phone{justify-self:center;width:300px;max-width:100%;aspect-ratio:390/800;border-radius:44px;background:#000;padding:12px;border:1px solid #3a3f3e;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.screen{height:100%;border-radius:33px;background:#0f1414;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:28px 18px 18px;text-align:center}
+.screen .from{font-size:12px;color:var(--mute)}
+.screen .from code{font:12px "Geist Mono",monospace;color:var(--fg)}
+.screen [data-packet]{width:150px;margin:14px 0 6px;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-2deg) translateY(-4px)}}
+.screen p{font-size:13px;color:#e4e6e5;max-width:24ch}
+.screen .t{font:600 22px "Geist Mono",monospace;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.screen .slots{font-size:12px;color:var(--mute)}
+.screen .lock{margin-top:auto;width:100%;min-height:44px;border-radius:99px;background:#1c2322;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--mute)}
+section{padding:65px 0}
+h2{font-size:35px;line-height:1.1;font-weight:800;letter-spacing:-.02em;max-width:22ch}
+.intro{color:var(--mute);margin-top:12px;max-width:52ch}
+.line{position:relative;display:flex;gap:calc(var(--u)*3);margin-top:calc(var(--u)*6);overflow-x:auto;padding:40px 4px 8px;scrollbar-color:#3a3f3e transparent}
+.line:before{content:"";position:absolute;left:0;right:0;top:20px;height:1px;background:#3a3f3e}
+.hang{flex:0 0 150px;text-align:center;position:relative;padding-top:var(--d,8px)}
+.hang:before{content:"";position:absolute;left:50%;top:-20px;height:calc(var(--d,8px) + 34px);width:1px;background:#5a5f5e}
+.hang:nth-child(2n){--d:44px}.hang:nth-child(3n){--d:22px}
+.hang [data-packet]{display:block;position:relative}
+.hang span{display:block;font-size:14px;font-weight:600;margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*4);margin-top:calc(var(--u)*5);border-top:1px solid var(--line);padding-top:calc(var(--u)*4)}
+.steps h3{font-size:22px;font-weight:800}
+.steps p{color:var(--mute);margin-top:6px;font-size:16px}
+.honest{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*5);align-items:end}
+.big{font:600 120px/0.9 "Geist Mono",monospace;letter-spacing:-.05em;color:var(--acc)}
+.honest p{color:#e4e6e5;max-width:46ch}
+.honest code{font:14px "Geist Mono",monospace;color:var(--fg);word-break:break-all}
+footer{border-top:1px solid var(--line);padding:calc(var(--u)*5) 0 calc(var(--u)*8);font-size:14px;color:var(--mute)}
+footer p{max-width:80ch}
+@media (max-width:900px){
+  html{font-size:16px}.wrap{padding:0 20px}nav a{display:none}
+  .hero .wrap{grid-template-columns:1fr;padding-top:16px}
+  h1{font-size:53.2px}.lede{font-size:17px}.clock b{font-size:36px}
+  h2{font-size:26px}.steps{grid-template-columns:1fr}.steps h3{font-size:22px}
+  .honest{grid-template-columns:1fr;gap:16px}.big{font-size:80px}
+}
+@media (prefers-reduced-motion:reduce){.screen [data-packet]{animation:none}}
+</style>
+</head>
+<body>
+<section class="hero" style="padding:0">
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="wrap" style="display:block;padding-top:0;padding-bottom:0">
+    <header>
+      <a class="brand" href="#" aria-label="Sampul">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="27" rx="3" fill="#ff2f00"/><path d="M5 6l11 9 11-9" fill="none" stroke="#0b1010" stroke-width="2.4"/><circle cx="16" cy="15" r="3.2" fill="#fafafa"/></svg>
+        Sampul
+      </a>
+      <nav><a href="#" data-en="Make a packet">Buat sampul</a><a href="#" data-en="Album">Album</a><a href="#" data-en="Stats">Statistik</a></nav>
+      <button class="lang" type="button" onclick="var e=document.documentElement.lang!=='en';SAMPUL.lang(e?'en':'ms');this.textContent=e?'BM':'EN'">EN</button>
+    </header>
+  </div>
+  <div class="wrap">
+    <div>
+      <h1 data-en="Opened together.">Dibuka serentak.</h1>
+      <p class="lede" data-en="Fill a packet with test share tokens, seal it until Raya morning and share one link. Everyone opens it in the same second.">Isi sampul dengan token saham ujian, meterai hingga pagi Raya, kongsi satu pautan. Semua orang membukanya pada detik yang sama.</p>
+      <div class="clock"><small data-en="Sampul #1 opens on 1 Syawal, in">Sampul #1 dibuka pada 1 Syawal, dalam</small><b class="cd">—</b></div>
+      <div class="cta"><a class="btn main" href="#" data-en="Make a packet">Buat sampul</a><a class="btn alt" href="#" data-en="See the demo packet">Lihat sampul demo</a></div>
+    </div>
+    <div class="phone" aria-label="Sampul #1 di telefon">
+      <div class="screen">
+        <div class="from"><span data-en="From">Dari</span> <code>0xd727…fb6F</code> · <span data-en="demo">demo</span></div>
+        <div data-packet="raya" data-sealed></div>
+        <p data-en="Selamat Hari Raya. Forgive me, inside and out.">Selamat Hari Raya. Maaf zahir dan batin.</p>
+        <div class="t cd">—</div>
+        <div class="slots" data-en="5 of 5 shares left · 10 tNVDAc each">5 daripada 5 bahagian berbaki · 10 tNVDAc setiap satu</div>
+        <div class="lock" data-en="Sealed until Raya morning">Dimeterai hingga pagi Raya</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-en="Six festive designs, hung and waiting">Enam reka bentuk perayaan, tergantung menunggu</h2>
+    <p class="intro" data-en="Each opened packet becomes a keepsake in the recipient's album, in the design you picked.">Setiap sampul yang dibuka menjadi kenangan dalam album penerima, dengan reka bentuk pilihan anda.</p>
+    <div class="line">
+      <div class="hang"><div data-packet="raya"></div><span>Hari Raya</span></div>
+      <div class="hang"><div data-packet="cny" data-label="Tahun Baru Cina"></div><span data-en="Chinese New Year">Tahun Baru Cina</span></div>
+      <div class="hang"><div data-packet="deepavali"></div><span>Deepavali</span></div>
+      <div class="hang"><div data-packet="christmas"></div><span data-en="Christmas">Krismas</span></div>
+      <div class="hang"><div data-packet="birthday"></div><span data-en="Birthday">Hari jadi</span></div>
+      <div class="hang"><div data-packet="graduation"></div><span data-en="Graduation">Graduasi</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 data-en="From one link to a keepsake">Dari satu pautan ke kenangan</h2>
+    <div class="steps">
+      <div><h3 data-en="Fill">Isi</h3><p data-en="Pick a test share, the amount, how many people and a design. You sign; we pay the gas.">Pilih saham ujian, jumlah, bilangan penerima dan reka bentuk. Anda menandatangani; kami bayar gas.</p></div>
+      <div><h3 data-en="Seal">Meterai</h3><p data-en="Choose the second it opens: Raya morning, New Year's Eve, a birthday at midnight.">Pilih detik ia dibuka: pagi Raya, malam Tahun Baru, hari jadi tepat tengah malam.</p></div>
+      <div><h3 data-en="Open">Buka</h3><p data-en="Each person gets an equal share and the opened packet stays in their album.">Setiap orang dapat bahagian sama rata dan sampul yang dibuka kekal dalam album mereka.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--line)">
+  <div class="wrap honest">
+    <div class="big">0</div>
+    <div>
+      <h2 data-en="Packets from real people so far">Sampul dari orang sebenar setakat ini</h2>
+      <p style="margin-top:12px" data-en="Counted from the chain since block 69,509,807. Our one demo packet is shown but never counted.">Dikira dari rantaian sejak blok 69,509,807. Satu sampul demo kami dipapar tetapi tidak pernah dikira.</p>
+      <p style="margin-top:8px"><code>0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5</code></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><p data-en="Sampul runs on Base Sepolia, a test network. The tokens inside are TEST share tokens with no value: they cannot be sold and give no rights in any company. Not investment advice. Not affiliated with or endorsed by Base, Coinbase or any company named.">Sampul berjalan di Base Sepolia, rangkaian ujian. Token di dalamnya ialah token saham UJIAN tanpa nilai: ia tidak boleh dijual dan tidak memberi apa-apa hak dalam mana-mana syarikat. Bukan nasihat pelaburan. Tidak berkaitan dengan atau disokong oleh Base, Coinbase atau mana-mana syarikat yang dinamakan.</p></div>
+</footer>
+
+<script src="bersama.js"></script>
+<script>
+SAMPUL.fill();
+SAMPUL.countdown(".cd", Date.parse("2027-03-10T07:00:00+08:00"));
+/* Pixel world: rows of pelita flames on a kampung night, embers drifting up. Canvas only, transform-free. */
+(function () {
+  var c = document.getElementById("world"), x = c.getContext("2d"), P = 6, sparks = [], W, H, cols, rows;
+  function size() { W = c.width = c.clientWidth; H = c.height = c.clientHeight; cols = Math.ceil(W / P); rows = Math.ceil(H / P); }
+  size(); addEventListener("resize", size);
+  for (var i = 0; i < 70; i++) sparks.push({ x: Math.random(), y: Math.random(), v: .0006 + Math.random() * .0012 });
+  function draw(t) {
+    x.fillStyle = "#0b1010"; x.fillRect(0, 0, W, H);
+    // ground: two rows of lamp posts along a path, perspective by size
+    for (var r = 0; r < 2; r++) {
+      var y = H * (r ? .9 : .78), n = r ? 9 : 14, s = r ? P * 2 : P;
+      for (var k = 0; k < n; k++) {
+        var lx = Math.round(((k + .5) / n) * W / s) * s, f = Math.sin(t / 180 + k * 1.7 + r) > -.2;
+        x.fillStyle = "#1c2322"; x.fillRect(lx, y, s, s * 6);
+        x.fillStyle = "#3a2a10"; x.fillRect(lx - s, y - s, s * 3, s);
+        x.fillStyle = f ? "#ff8a1f" : "#ff2f00"; x.fillRect(lx, y - s * 2, s, s);
+        x.fillStyle = "#ffd9a0"; if (f) x.fillRect(lx, y - s * 3, s, s);
+        x.fillStyle = "rgba(255,90,20,.10)"; x.fillRect(lx - s * 3, y - s * 5, s * 7, s * 6);
+      }
+    }
+    sparks.forEach(function (p) {
+      p.y -= p.v; if (p.y < 0) { p.y = 1; p.x = Math.random(); }
+      x.fillStyle = p.y > .5 ? "#ff8a1f" : "#5a2a10";
+      x.fillRect(Math.round(p.x * cols) * P, Math.round(p.y * rows) * P, P / 2 | 0 || 2, P / 2 | 0 || 2);
+    });
+    // a dim veil over the left so the headline reads
+    x.fillStyle = "rgba(11,16,16,.55)"; x.fillRect(0, 0, W * .6, H * .7);
+    if (!SAMPUL.reduced()) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

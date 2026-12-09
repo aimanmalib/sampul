@@ -19,4 +19,9 @@ export default tseslint.config(
     files: ["apps/web/src/**/*.{ts,tsx}"],
     languageOptions: { globals: { ...globals.browser } },
   },
+  {
+    // Static look mockups (docs/rupa): plain browser scripts, not modules.
+    files: ["docs/rupa/**/*.js"],
+    languageOptions: { sourceType: "script", globals: { ...globals.browser } },
+  },
 );

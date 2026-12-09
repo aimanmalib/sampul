@@ -13,3 +13,5 @@ One dated line per build step (newest last).
   66 unit tests and 7 tests on a local chain against the real contract pass.
 - **9 Dec 2026** — Contracts live on Base Sepolia (SampulPacket `0xBE82…5BA5`, nine test share tokens), source verified on
   Sourcify. First packet relayed through the real server as a labelled demo from the project wallet, counted apart from users.
+- **9 Dec 2026** — Three look directions for the web app drawn as static pages with real data (a dark night countdown, a
+  light paper table, a pixel kampung where windows light up as packets open). One will be picked before the app is built.

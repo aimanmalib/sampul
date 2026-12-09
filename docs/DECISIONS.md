@@ -127,3 +127,15 @@ One record per decision. A later record that replaces an earlier one says `Repla
   publicnode and Tenderly first (both served 10 000-block ranges) and keeps `sepolia.base.org` as the last fallback.
 - Way back: the contracts are immutable; a new deploy means deleting `config/sepolia.json` and running `deploy` again (old
   packets stay readable on chain at the old address).
+
+## D7 — Look direction first: three static mockups (S4, 9 Dec 2026)
+
+- The first UI slice does not build the app. Three static HTML mockups in `docs/rupa/` (A Malam Meterai, B Meja Sampul,
+  C Kampung Piksel) use the real data (six designs from `config/designs.json`, contract `0xBE82…5BA5`, deploy block, demo
+  packet #1, honest count 0) in BM with an EN switch. `docs/rupa/bersama.js` is a static snapshot of the designs for the
+  mockups only; the app will read `/api/config`.
+- Each passes the owner taste check (`rupa citarasa semak`, no findings) and has no horizontal overflow on WebKit at 1440,
+  iPhone 13 and 320 px. The owner picks one letter; silence = **C** (album as product proof, lit windows as the
+  "opened together" world). `docs/DESIGN.md` holds the shared rules now and the chosen world after the pick.
+- `eslint.config.js` lints `docs/rupa/**/*.js` as browser scripts (narrow file glob, no rule switched off).
+- Way back: the mockups are inert files under `docs/`; deleting `docs/rupa/` removes them with no effect on the app.
