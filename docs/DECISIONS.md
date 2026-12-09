@@ -227,3 +227,25 @@ One record per decision. A later record that replaces an earlier one says `Repla
   `ok`); **`/api/stats` names the project-wallet list `excludedWallets`** (was `excluded`). Both are the names the
   project's live check reads; the web page, tests and e2e fake API follow the new name.
 - Way back: `deploy/deploy.sh --rollback` returns the previous image with the old names.
+
+## D13 — Submission material, read-only Bankr skill, missing packet = 404 (S7, 9 Dec 2026)
+
+- **README in both languages is the judge's page:** logo, live link, real screenshots from the live site (`docs/img/`, copied
+  from the S6 live browser check), how a packet works, a "How Sampul differs" table against Stockings, Many Happy Returns and
+  Pocket Stocks built only from what their pages said on 9 Dec 2026 ("not stated" where a page said nothing), contracts,
+  how to recount `/api/stats` from events, limits, tests, licence, and the house "Work with Sasa Teguh" card.
+- **Bankr skill (`content/bankr/sampul/`)** in the catalog format (SKILL.md front matter, `catalog.json` schemaVersion 1,
+  `logo.svg` = the site mark). It names only the public GET routes (`/api/packet/<id>`, `/api/wallet/<address>`, `/api/wall`,
+  `/api/stats`); it never names the relay, never asks for or repeats the `#k=` link key. `tests/bankr-skill.test.ts` reads
+  the server's route table, so a route renamed in the server fails the skill test. `content/bankr/PR.md` + `README-row.md`
+  are the text for the single catalog PR (S7b), with no trailer.
+- **Missing packet = 404, not 502.** The contract reverts `UnknownPacket` for an id it never issued; the server mapped every
+  read failure to 502 `chain_error`, so the live site answered 502 for `/api/packet/999`. `Packets.live` now treats that one
+  revert as "no packet" (null → 404) and rethrows everything else; `apps/api/test/packets.test.ts` is red on the old code.
+- **Submission form (`docs/hantar/BORANG.md`)** follows the real form fields read 9 Dec; Final Partner = Bankr (KP9: no coin);
+  counts, post links and the owner's personal details stay as `{braces}` filled on submission day, never stored here.
+- **gilap warnings accepted:** `komuniti` (CONTRIBUTING/CODE_OF_CONDUCT/CHANGELOG/.github are outside this project's file
+  scope; Pegang, the main entry repo, carries the same warning) and `deskripsi` (the D148 public door writes the GitHub
+  description itself through `gilap meta --tulis`). No ✗.
+- **Demo video split out (S7v):** the video is its own slice so the written material and the repo registration land first.
+- Way back: `git revert` of the S7 commits; the 404 change is one `try/catch` in `apps/api/src/packets.ts`.

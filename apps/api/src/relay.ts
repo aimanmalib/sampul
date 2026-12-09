@@ -27,7 +27,8 @@ export function errorCode(name: string): string {
   return name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
 }
 
-function revertName(e: unknown): string | null {
+/** Name of the contract error inside a viem error, or null when the call did not revert. */
+export function revertName(e: unknown): string | null {
   if (!(e instanceof BaseError)) return null;
   const r = e.walk((x) => x instanceof ContractFunctionRevertedError);
   return r instanceof ContractFunctionRevertedError ? (r.data?.errorName ?? "reverted") : null;

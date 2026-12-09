@@ -5,6 +5,7 @@ import { packetAbi } from "./abi.js";
 import type { ChainIndex } from "./chain-index.js";
 import type { Config, Design } from "./config.js";
 import type { Deployment } from "./deployment.js";
+import { revertName } from "./relay.js";
 
 export interface PacketView {
   id: string;
@@ -54,7 +55,14 @@ export class Packets {
     const hit = this.cache.get(key);
     const maxAge = this.config.app.chain.packetCacheSeconds * 1000;
     if (hit && this.now() - hit.at < maxAge) return hit.live;
-    const p = (await this.pub.readContract({ address: this.deployment.packet, abi: packetAbi, functionName: "packet", args: [id] })) as Live;
+    let p: Live;
+    try {
+      p = (await this.pub.readContract({ address: this.deployment.packet, abi: packetAbi, functionName: "packet", args: [id] })) as Live;
+    } catch (e) {
+      // The contract reverts UnknownPacket for an id it never issued: that is a missing packet (404), not a chain failure (502).
+      if (revertName(e) === "UnknownPacket") return null;
+      throw e;
+    }
     if (p.creator === "0x0000000000000000000000000000000000000000") return null;
     if (this.cache.size > 5000) this.cache.clear();
     this.cache.set(key, { at: this.now(), live: p });

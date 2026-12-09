@@ -27,3 +27,6 @@ One dated line per build step (newest last).
   live site in iPhone and desktop sizes, light and dark, runs clean.
 - **9 Dec 2026** — The health check now answers `status: ok`, and the stats answer names its list of left-out project
   wallets `excludedWallets`; redeployed.
+- **9 Dec 2026** — The README now explains Sampul end to end in English and Malay, with screenshots from the live site and an
+  honest comparison with three other stock-gifting projects. Added a read-only Bankr skill for asking about packets, and the
+  submission form text. Fixed: asking for a packet that does not exist now answers "not found" instead of a server error.

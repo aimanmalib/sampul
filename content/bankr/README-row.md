@@ -1,0 +1,1 @@
+| [Sampul](https://sampul.sasateguh.com) | [sampul](sampul/) | Read-only data on Sampul gift packets on Base Sepolia (testnet): what a packet holds, whether it is sealed and until when, who opened it, a wallet's keepsakes, and real-use counts with project wallets left out. GET only, no key, no transactions. |
