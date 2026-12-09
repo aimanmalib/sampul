@@ -1,0 +1,26 @@
+# Sampul: one container on the host's shared proxy network. No published port; the proxy reaches sampul-app:8080.
+# Run through deploy/deploy.sh, which sources deploy/hos.env (host values, not tracked) first.
+# The service and container name carry the project prefix: on the shared network a compose service name is a global alias.
+name: sampul
+services:
+  sampul-app:
+    image: sampul:${SAMPUL_TAG:-latest}
+    container_name: sampul-app
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+      # Empty = relay off (the site stays up and answers 503 relay_off on the two relay routes).
+      SAMPUL_RELAYER_KEY_FILE: ${SAMPUL_KEY_IN_CONTAINER:-}
+    volumes:
+      # Relayer key file outside the repository and the image, mounted read-only (deploy.sh points it at /dev/null when unset).
+      - ${SAMPUL_RELAYER_KEY_FILE:-/dev/null}:/run/sampul/relayer.json:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cpus: 0.5
+    mem_limit: 512m
+    networks: [proxy]
+
+networks:
+  proxy:
+    name: ${SAMPUL_NETWORK:?set SAMPUL_NETWORK in deploy/hos.env}
+    external: true

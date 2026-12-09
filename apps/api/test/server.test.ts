@@ -57,10 +57,17 @@ describe("server without a deployment", () => {
   it("serves the web app with an SPA fallback and cache headers", async () => {
     const root = await fetch(`${s.base}/`);
     expect(root.headers.get("cache-control")).toBe("no-cache, no-transform");
+    const csp = root.headers.get("content-security-policy") ?? "";
+    // The home page shows a live packet page inside its phone frame: framing by the same site must stay allowed.
+    expect(csp).toContain("frame-ancestors 'self'");
+    expect(csp).toContain("frame-src 'self'");
+    for (const rpc of config.app.rpc) expect(csp).toContain(new URL(rpc).origin);
+    expect(root.headers.get("x-content-type-options")).toBe("nosniff");
     expect(await root.text()).toContain("<title>app</title>");
     expect(await (await fetch(`${s.base}/p/12`)).text()).toContain("<title>app</title>");
     const asset = await fetch(`${s.base}/assets/a1.js`);
     expect(asset.headers.get("cache-control")).toContain("immutable");
+    expect(asset.headers.get("content-security-policy")).toBeNull();
     expect((await fetch(`${s.base}/assets/missing.js`)).status).toBe(404);
   });
   it("never serves files outside the web folder", async () => {

@@ -14,6 +14,7 @@ PASTE*.md
 .env.*
 !.env.example
 deploy/hos.env
+deploy/.uptime-state*
 *.key
 *.pem
 keys/

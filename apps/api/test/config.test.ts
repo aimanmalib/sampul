@@ -29,6 +29,7 @@ const app = {
   chain: { getLogsChunkBlocks: 10000, packetCacheSeconds: 15, statsCacheSeconds: 60 },
   gate: { contractLineCoverageMinPct: 95 },
   home: { wallSize: 12, showcasePacketId: "1" },
+  csp: { _note: "notes are skipped", "default-src": ["'self'"], "upgrade-insecure-requests": [] },
 };
 const stock = { ticker: "ABCc", symbol: "tABCc", name: "Test ABCc (testnet, no value)", company: "Abc" };
 const design = {
@@ -47,6 +48,9 @@ describe("parseApp", () => {
     expect(c.url).toBe("https://example.test");
     expect(c.relayer).toBeNull();
     expect(c.home).toEqual({ wallSize: 12, showcasePacketId: "1" });
+  });
+  it("reads CSP directives and skips note keys", () => {
+    expect(parseApp(app).csp).toEqual({ "default-src": ["'self'"], "upgrade-insecure-requests": [] });
   });
   it("accepts no showcase packet", () => {
     expect(parseApp({ ...app, home: { wallSize: 3, showcasePacketId: null } }).home.showcasePacketId).toBeNull();
@@ -67,6 +71,9 @@ describe("parseApp", () => {
     ["a non-integer amount", { limits: { ...app.limits, maxPerPacket: "1.5" } }],
     ["an empty wall", { home: { ...app.home, wallSize: 0 } }],
     ["a showcase packet id that is not a number", { home: { ...app.home, showcasePacketId: "abc" } }],
+    ["no CSP", { csp: undefined }],
+    ["a CSP source that smuggles a second directive", { csp: { "img-src": ["'self'; script-src *"] } }],
+    ["a CSP directive that is not a name", { csp: { "Img Src": ["'self'"] } }],
   ])("rejects %s", (_why, patch) => {
     expect(() => parseApp({ ...clone(app), ...patch })).toThrow(ConfigError);
   });

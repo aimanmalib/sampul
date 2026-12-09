@@ -30,6 +30,8 @@ export interface AppConfig {
   gate: { contractLineCoverageMinPct: number };
   /** Home page: how many recent openings the wall shows, and the packet shown live in the phone frame (null = none). */
   home: { wallSize: number; showcasePacketId: string | null };
+  /** Content-Security-Policy directives for HTML pages (keys starting with "_" are notes). */
+  csp: Record<string, string[]>;
 }
 
 export interface Stock {
@@ -143,6 +145,13 @@ export function parseApp(raw: unknown, file = "app.json"): AppConfig {
   const c = obj(o.chain, file, "chain");
   const g = obj(o.gate, file, "gate");
   const h = obj(o.home, file, "home");
+  const csp: Record<string, string[]> = {};
+  for (const [k, v] of Object.entries(obj(o.csp, file, "csp"))) {
+    if (k.startsWith("_")) continue;
+    if (!/^[a-z][a-z-]*$/.test(k)) fail(file, `csp.${k}`, "is not a directive name");
+    if (!Array.isArray(v) || v.some((x) => typeof x !== "string" || /[;\s]/.test(x))) fail(file, `csp.${k}`, "must be a list of single sources");
+    csp[k] = v as string[];
+  }
   return {
     name: str(o.name, file, "name"),
     url: url(o.url, file, "url"),
@@ -167,6 +176,7 @@ export function parseApp(raw: unknown, file = "app.json"): AppConfig {
       wallSize: int(h.wallSize, file, "home.wallSize", 1, 48),
       showcasePacketId: h.showcasePacketId === null ? null : str(h.showcasePacketId, file, "home.showcasePacketId", /^[1-9][0-9]{0,30}$/),
     },
+    csp,
   };
 }
 

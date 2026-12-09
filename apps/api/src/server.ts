@@ -7,6 +7,7 @@ import { metadata, packetSvg } from "./art.js";
 import type { ChainIndex } from "./chain-index.js";
 import type { Config, Localised } from "./config.js";
 import type { Deployment } from "./deployment.js";
+import { cspHeader } from "./csp.js";
 import { clientIp, HttpError, readJsonBody, sendJson, sendSvg, serveStatic } from "./http.js";
 import type { Packets } from "./packets.js";
 import { RateLimiter } from "./ratelimit.js";
@@ -65,6 +66,10 @@ export function createApp(deps: AppDeps): Server {
   const ipLimit = new RateLimiter(deps.config.app.relay.perIpPerHour, now);
   const walletLimit = new RateLimiter(deps.config.app.relay.perWalletPerHour, now);
   const chainCfg = deps.config.app.chain;
+  const htmlHeaders = {
+    "content-security-policy": cspHeader(deps.config.app.csp, deps.config.app.rpc),
+    "referrer-policy": "strict-origin-when-cross-origin",
+  };
 
   const needChain = (): Chain => {
     if (!deps.chain) throw new HttpError(503, "not_deployed", "contracts are not deployed yet");
@@ -150,7 +155,7 @@ export function createApp(deps: AppDeps): Server {
       return sendJson(res, 200, await relayer.claim(parsed));
     }
     if (path.startsWith("/api/") || path.startsWith("/meta/") || path.startsWith("/art/")) throw new HttpError(404, "not_found", "no such route");
-    if ((method === "GET" || method === "HEAD") && serveStatic(deps.webDist, path, res)) return;
+    if ((method === "GET" || method === "HEAD") && serveStatic(deps.webDist, path, res, htmlHeaders)) return;
     throw new HttpError(404, "not_found", "no such page");
   }
 

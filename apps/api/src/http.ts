@@ -76,8 +76,9 @@ const TYPES: Record<string, string> = {
   ".webmanifest": "application/manifest+json",
 };
 
-/** Serves a file from `root`; unknown paths without an extension get index.html (client routes). False = not served. */
-export function serveStatic(root: string | null, pathname: string, res: ServerResponse): boolean {
+/** Serves a file from `root`; unknown paths without an extension get index.html (client routes). False = not served.
+ *  `htmlHeaders` (the Content-Security-Policy and friends) are added to HTML answers only. */
+export function serveStatic(root: string | null, pathname: string, res: ServerResponse, htmlHeaders: Record<string, string> = {}): boolean {
   if (!root || !existsSync(root)) return false;
   const base = resolve(root);
   let rel: string;
@@ -96,7 +97,12 @@ export function serveStatic(root: string | null, pathname: string, res: ServerRe
   const isHtml = file.endsWith(".html");
   // Hashed build assets are immutable; HTML must never be cached or transformed by the CDN (house rule).
   const cache = isHtml ? "no-cache, no-transform" : rel.startsWith("assets/") ? "public, max-age=31536000, immutable" : "public, max-age=3600";
-  res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": cache });
+  res.writeHead(200, {
+    "content-type": TYPES[extname(file)] ?? "application/octet-stream",
+    "cache-control": cache,
+    "x-content-type-options": "nosniff",
+    ...(isHtml ? htmlHeaders : {}),
+  });
   createReadStream(file).pipe(res);
   return true;
 }
