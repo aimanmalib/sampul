@@ -47,3 +47,31 @@ One record per decision. A later record that replaces an earlier one says `Repla
   history checks pass.
 - Way back: a new relayer means a new key file, a new code from the same endpoint, and the two config values replaced; the old wallet
   stays listed in `project-wallets.json` so it is still excluded.
+
+## D4 — Packet contract model (9 Dec 2026)
+
+- **One ERC-721, two kinds of token.** `SampulPacket` mints a *packet* token to the creator when a packet is made and a *keepsake*
+  token to each recipient who opens it (`keepsakeOf(id)` names the packet). Both share one increasing id counter, so ids are never
+  reused. `tokenURI` is `baseURI + id`; the server draws the art from `config/designs.json`. The design index is not checked on chain
+  so new designs need no new contract; the server falls back to a default for an unknown index.
+- **Equal shares only.** Every slot pays `amountPerSlot`; there is no random split. After expiry anyone may trigger the return of the
+  unopened slots, and the payment always goes to the creator. Before expiry the creator may take a packet back only while nobody has
+  opened it.
+- **Sealed until a moment.** `sealedUntil` blocks opening until that second; `expiresAt` must leave an open window between the min and
+  max expiry after the seal. Seal length, expiry window, slots, packet total and greeting length come from `config/app.json`
+  (`limits`) through the deploy script into the constructor; they are fixed per deployment.
+- **Link key.** The share link carries a random key (`claimSigner`). It signs `Claim{packetId, recipient}`, so a leaked opening
+  cannot be replayed for another wallet. The recipient's wallet signs `Open{packetId, deadline}`, and the creator signs
+  `Create{…}` / `Reclaim{…}` (EIP-712, domain `Sampul` v`1`). Signatures are checked with OpenZeppelin `SignatureChecker`, so
+  deployed smart wallets (ERC-1271) work as well as plain keys. Undeployed smart wallets (ERC-6492) are not supported yet.
+- **Gasless relay.** `createFor` / `claimFor` / `reclaimFor` let the project relayer pay gas while every event still records the
+  user's own address. The greeting is in calldata and in `PacketCreated` (public on chain); only its hash is signed.
+- **Share tokens.** On test net the constructor deploys one `TestShare` per entry in `config/stocks.json`; only the packet contract
+  can mint them, and it mints exactly what a packet holds. The escrow path (pull an existing ERC-20 with `transferFrom`, refuse
+  fee-on-transfer under-funding) is in the code and tested for a later mainnet version, but the test-net deployment allows no escrow
+  token. The allowed list is fixed at construction.
+- **Admin.** The owner (the relayer) can only change the metadata base URI and pause *creation*. Opening and reclaiming keep working
+  while paused, and no function lets the owner move tokens held for packets. No `payable`, `selfdestruct` or `delegatecall`.
+- **Tests:** 42 Forge tests (unit, revert cases, four fuzz properties, EIP-712 digest checked against `vm.eip712HashStruct`, deploy
+  script against the real config); line coverage of `contracts/src` 119 of 119.
+- Way back: a new deployment with a new address in `config/sepolia.json`; old packets stay readable on the old address.
