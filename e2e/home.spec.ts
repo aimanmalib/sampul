@@ -12,7 +12,10 @@ const ms = json("../apps/web/src/i18n/ms.json");
 const wallets: { wallets: { role: string; label: string }[] } = json("../config/project-wallets.json");
 
 // Each excluded wallet shows its role from the language file of the page, never the config's internal English note.
-const roleText = (lang: { stats: { role: Record<string, string> } }) => wallets.wallets.map((w) => lang.stats.role[w.role]);
+const firstRole = (lang: { stats: { role: Record<string, string> } }): string => {
+  const role = wallets.wallets[0]?.role ?? "";
+  return lang.stats.role[role] ?? `no text for role "${role}"`;
+};
 
 const VIEWER = `0x${"66".repeat(32)}` as const;
 const shotDir = process.env.AUTOPILOT_BUKTI_DIR ?? "test-results/shots";
@@ -83,7 +86,7 @@ test("home: count, steps with the live packet, designs, wall, questions", async 
   await expect(page.getByRole("heading", { name: "Stats" })).toBeVisible();
   await expect(page.locator(".tally dd")).toHaveText(["2", "5", "7", "2", "5"]);
   await expect(page.getByText(config.packet)).toBeVisible();
-  await expect(page.locator(".facts li > span").first()).toHaveText(roleText(en)[0]);
+  await expect(page.locator(".facts li > span").first()).toHaveText(firstRole(en));
   await fitsWhileScrolling(page);
   await shot(page, "stats");
 });
@@ -98,6 +101,6 @@ test("home: an empty wall invites the first packet; /stats loads directly", asyn
   await expect(page.getByRole("heading", { name: "Statistik" })).toBeVisible();
   await expect(page.getByText("Blok pemasangan", { exact: true })).toBeVisible();
   const roles = page.locator(".facts li > span");
-  await expect(roles.first()).toHaveText(roleText(ms)[0]);
+  await expect(roles.first()).toHaveText(firstRole(ms));
   for (const w of wallets.wallets) await expect(page.getByText(w.label)).toHaveCount(0);
 });
