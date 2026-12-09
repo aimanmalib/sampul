@@ -32,7 +32,7 @@ export function Stats() {
 
       <h2 className="h3 shelf-title">{t("stats.excludedTitle")}</h2>
       <ul className="facts">
-        {stats.excluded.map((w) => (
+        {stats.excludedWallets.map((w) => (
           <li key={w.address}>
             <span>{t(`stats.role.${w.role}`)}</span>
             <a className="mono" href={`${ex}/address/${w.address}`} rel="noopener" target="_blank">

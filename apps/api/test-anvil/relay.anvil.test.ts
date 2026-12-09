@@ -204,7 +204,7 @@ describe("relay on anvil", () => {
     await claimPacket(demo.res.body.packetId!, demo.link, privateKeyToAccount(generatePrivateKey()));
     const stats = (await (await fetch(`${base}/api/stats`)).json()) as Record<string, unknown>;
     expect(stats).toMatchObject({ senders: 1, recipients: 1, packets: 2, openings: 1, demo: { packets: 1, openings: 1 } });
-    expect((stats.excluded as { address: string }[])[0]!.address).toBe(relayer.address);
+    expect((stats.excludedWallets as { address: string }[])[0]!.address).toBe(relayer.address);
     const demoView = (await (await fetch(`${base}/api/packet/${demo.res.body.packetId}`)).json()) as { demo: boolean };
     expect(demoView.demo).toBe(true);
   });

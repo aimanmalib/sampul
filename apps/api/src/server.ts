@@ -91,6 +91,7 @@ export function createApp(deps: AppDeps): Server {
     if (method === "GET" && path === "/api/health") {
       const c = deps.chain;
       return sendJson(res, 200, {
+        status: "ok",
         ok: true,
         chainId: deps.config.app.chainId,
         deployed: c !== null,

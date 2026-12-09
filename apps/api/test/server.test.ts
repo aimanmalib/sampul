@@ -34,7 +34,7 @@ describe("server without a deployment", () => {
   it("answers health with deployed false", async () => {
     const r = await fetch(`${s.base}/api/health`);
     expect(r.status).toBe(200);
-    expect(await r.json()).toMatchObject({ ok: true, deployed: false, relay: false, chainId: config.app.chainId });
+    expect(await r.json()).toMatchObject({ status: "ok", ok: true, deployed: false, relay: false, chainId: config.app.chainId });
   });
   it("publishes the public config without secrets", async () => {
     const body = (await (await fetch(`${s.base}/api/config`)).json()) as Record<string, unknown>;
@@ -97,9 +97,9 @@ describe("server with a chain", () => {
     expect(pc.stocks.every((x) => x.address !== null)).toBe(true);
   });
   it("answers stats with the excluded wallets listed", async () => {
-    const body = (await (await fetch(`${s.base}/api/stats`)).json()) as { packets: number; excluded: unknown[]; syncedTo: string };
+    const body = (await (await fetch(`${s.base}/api/stats`)).json()) as { packets: number; excludedWallets: unknown[]; syncedTo: string };
     expect(body.packets).toBe(0);
-    expect(body.excluded.length).toBe(config.projectWallets.length);
+    expect(body.excludedWallets.length).toBe(config.projectWallets.length);
     expect(body.syncedTo).toBe("41");
   });
   it("answers a wallet album and refuses a malformed address", async () => {

@@ -18,7 +18,7 @@ describe("computeStats", () => {
     };
     const s = computeStats(index, project);
     expect(s).toMatchObject({ senders: 1, recipients: 2, wallets: 3, packets: 2, openings: 3, demo: { packets: 1, openings: 2 } });
-    expect(s.excluded).toEqual(project);
+    expect(s.excludedWallets).toEqual(project);
   });
   it("is case-insensitive about addresses", () => {
     const index: IndexData = { created: [created(1n, A(0xfeed).toUpperCase().replace("0X", "0x") as Address)], opened: [], reclaimed: [] };

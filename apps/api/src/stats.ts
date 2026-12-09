@@ -10,7 +10,7 @@ export interface Stats {
   packets: number;
   openings: number;
   demo: { packets: number; openings: number };
-  excluded: { address: string; role: string; label: string }[];
+  excludedWallets: { address: string; role: string; label: string }[];
 }
 
 export function computeStats(index: IndexData, projectWallets: ProjectWallet[]): Stats {
@@ -47,6 +47,6 @@ export function computeStats(index: IndexData, projectWallets: ProjectWallet[]):
     packets,
     openings,
     demo: { packets: demoPackets.size, openings: demoOpenings },
-    excluded: projectWallets.map((w) => ({ address: w.address, role: w.role, label: w.label })),
+    excludedWallets: projectWallets.map((w) => ({ address: w.address, role: w.role, label: w.label })),
   };
 }
