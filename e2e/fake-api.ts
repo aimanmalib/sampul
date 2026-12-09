@@ -113,7 +113,7 @@ export class FakeChain {
       packets: all.length,
       openings: all.reduce((n, p) => n + p.opens.length, 0),
       demo: { packets: 0, openings: 0 },
-      excluded: projectWallets.wallets,
+      excludedWallets: projectWallets.wallets,
       syncedTo: "123456",
     };
   }
