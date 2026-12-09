@@ -241,11 +241,21 @@ function readJson(dir: string, name: string): unknown {
   }
 }
 
+// The relayer sends every relayed transaction, so it must never count as a real user (Rules §13).
+export function checkRelayerListed(app: AppConfig, wallets: ProjectWallet[]): void {
+  if (app.relayer === null) return;
+  const relayer = app.relayer.toLowerCase();
+  if (!wallets.some((w) => w.address.toLowerCase() === relayer))
+    fail("project-wallets.json", "wallets", `must list the relayer ${app.relayer} from app.json`);
+}
+
 export function loadConfig(dir = configDir()): Config {
-  return {
+  const config: Config = {
     app: parseApp(readJson(dir, "app.json")),
     stocks: parseStocks(readJson(dir, "stocks.json")),
     designs: parseDesigns(readJson(dir, "designs.json")),
     projectWallets: parseProjectWallets(readJson(dir, "project-wallets.json")),
   };
+  checkRelayerListed(config.app, config.projectWallets);
+  return config;
 }

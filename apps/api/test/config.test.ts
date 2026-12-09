@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { ConfigError, configDir, loadConfig, parseApp, parseDesigns, parseProjectWallets, parseStocks } from "../src/config.js";
+import { ConfigError, checkRelayerListed, configDir, loadConfig, parseApp, parseDesigns, parseProjectWallets, parseStocks } from "../src/config.js";
 
 // Frozen fixtures: the checks below test the parser, not the values the owner keeps in config/.
 const app = {
@@ -117,6 +117,20 @@ describe("loadConfig", () => {
     expect(c.stocks.stocks.length).toBeGreaterThan(0);
     expect(c.designs.length).toBeGreaterThan(0);
     expect(Array.isArray(c.projectWallets)).toBe(true);
+  });
+  it("refuses a relayer that is missing from the project wallets", () => {
+    dir = mkdtempSync(join(tmpdir(), "sampul-config-"));
+    const relayer = "0x" + "cd".repeat(20);
+    writeFileSync(join(dir, "app.json"), JSON.stringify({ ...clone(app), relayer }));
+    writeFileSync(join(dir, "stocks.json"), JSON.stringify({ decimals: 18, stocks: [stock] }));
+    writeFileSync(join(dir, "designs.json"), JSON.stringify({ designs: [design] }));
+    writeFileSync(join(dir, "project-wallets.json"), JSON.stringify({ wallets: [wallet] }));
+    expect(() => loadConfig(dir)).toThrow(/must list the relayer/);
+    writeFileSync(join(dir, "project-wallets.json"), JSON.stringify({ wallets: [wallet, { ...wallet, address: relayer.toUpperCase().replace("0X", "0x") }] }));
+    expect(loadConfig(dir).app.relayer).toBe(relayer);
+  });
+  it("accepts no relayer with any wallet list", () => {
+    expect(() => checkRelayerListed(parseApp(clone(app)), [])).not.toThrow();
   });
   it("follows SAMPUL_CONFIG_DIR and names the file that is missing", () => {
     dir = mkdtempSync(join(tmpdir(), "sampul-config-"));

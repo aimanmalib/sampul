@@ -6,8 +6,8 @@
   "chainName": "Base Sepolia",
   "rpc": ["https://sepolia.base.org"],
   "explorer": "https://base-sepolia.blockscout.com",
-  "relayer": null,
-  "builderCode": null,
+  "relayer": "0xd727d5a7ddb28102D02482feC332FD1e760afb6F",
+  "builderCode": "bc_nmi2r86g",
   "limits": {
     "maxSlots": 50,
     "maxAmountPerSlot": "1000",

@@ -31,3 +31,19 @@ One record per decision. A later record that replaces an earlier one says `Repla
   language files and their loader, and the gate skips the web build.
 - Heavy checks (`scripts/gerbang-ujian.sh`) run on Depot CI, not on the shared host. A runner that collects zero tests fails the gate.
 - Way back: the scaffold has no runtime yet; reverting the commit removes it cleanly.
+
+## D3 — Relayer wallet, builder code and project-wallet exclusion (9 Dec 2026)
+
+- One project wallet, the **relayer** `0xd727d5a7ddb28102D02482feC332FD1e760afb6F`, pays gas for relayed transactions, deploys the
+  contracts and sends the labelled demo packets. Its key lives outside the repository (`~/.config/sampul/keys/`, mode 0600) and is read
+  at run time only; it is never printed, logged, committed or copied into an image. It holds only Base Sepolia test ETH.
+- Builder code `bc_nmi2r86g` was registered for that wallet with `POST https://api.base.dev/v1/agents/builder-codes` (no account,
+  same wallet always returns the same code). Every relayed transaction carries it as an ERC-8021 calldata suffix. It is Sampul's own
+  code; no other project's code is reused.
+- `config/project-wallets.json` lists the relayer, and loading the config now fails when `app.json` names a relayer that this list
+  leaves out, so `/api/stats` can never count the project's own wallet as a user (Rules §13).
+- The track link for the event entry is recorded together with the repository registration at submission time, not now: the entry
+  tool only links a project folder that is already a registered entry repository, and that registration waits until the README and
+  history checks pass.
+- Way back: a new relayer means a new key file, a new code from the same endpoint, and the two config values replaced; the old wallet
+  stays listed in `project-wallets.json` so it is still excluded.

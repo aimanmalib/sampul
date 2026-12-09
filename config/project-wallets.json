@@ -1,4 +1,10 @@
 {
   "_note": "Wallets controlled by the project (relayer, deployer, demo). Every count in /api/stats leaves them out and lists them.",
-  "wallets": []
+  "wallets": [
+    {
+      "address": "0xd727d5a7ddb28102D02482feC332FD1e760afb6F",
+      "role": "relayer",
+      "label": "Sampul relayer (pays gas, deploys contracts, sends the labelled demo packets)"
+    }
+  ]
 }
