@@ -42,7 +42,7 @@
   },
   "_rpcNote": "Order matters: the first two serve eth_getLogs over 10 000 blocks (measured 9 Dec 2026); sepolia.base.org now caps getLogs at 200 blocks and is the last fallback.",
   "csp": {
-    "_note": "Content-Security-Policy for HTML pages. Every rpc[] origin is added to connect-src at start. frame-src/frame-ancestors 'self': the home page shows a live /p/<id> inside the phone frame.",
+    "_note": "Content-Security-Policy for HTML pages. Every rpc[] origin is added to connect-src at start. frame-src/frame-ancestors 'self': the home page shows a live /p/<id> inside the phone frame. font-src data: the web build inlines small font files as data: URLs (scripts/smoke-live.mjs catches a block).",
     "default-src": [
       "'self'"
     ],
@@ -58,7 +58,8 @@
       "data:"
     ],
     "font-src": [
-      "'self'"
+      "'self'",
+      "data:"
     ],
     "connect-src": [
       "'self'",
