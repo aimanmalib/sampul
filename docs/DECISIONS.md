@@ -345,3 +345,19 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
   at most 280, only @buildonbase tagged, #StocksMaxxing, Base Sepolia named, no AI, incentive, trading, mainnet or backing wording;
   red on the old texts).
 - Way back: `git revert` of this commit; the hand-lane item is set to `dilangkau` before it runs.
+
+## D20 — Bankr catalog pull request opened from the owner's fork; its link is in the form and the README (10 Dec 2026, S7b)
+
+- One pull request, BankrBot/skills#919 (`aimanmalib:add-sampul`, 4 files: `sampul/SKILL.md`, `sampul/catalog.json`,
+  `sampul/logo.svg`, one README row placed after the last table row). The files are copied unchanged from `content/bankr/`; the
+  body is `content/bankr/PR.md` without its title line. Commit author is the GitHub noreply address of `aimanmalib`, with no
+  trailer (catalog CLAUDE.md, D366); the contribution check (`gilap sumbang --periksa`) passed before the push.
+- Before the PR, every route the skill names was called on the live site and answered 200 (`/api/packet/1`, `/api/wall`,
+  `/api/stats`, `/api/wallet/<address>`).
+- Idempotent: an intent file outside the repo records the branch and the PR link; a rerun lists PRs by `aimanmalib` first and
+  only records the link when `add-sampul` already has one.
+- Guard: `tests/borang.test.ts` checks the form has no `{bankr_pr_url}` placeholder left and links the same BankrBot/skills
+  pull request as the README (red on the old form text).
+- Final Partner stays "Bankr" (KP9 #6862) unless the owner launches a coin. If maintainers ask for changes before 12 Dec, they
+  are made on the same branch. A closed PR keeps "Bankr" with the skill in this repository.
+- Way back: `git revert` of this commit; the pull request can be closed from GitHub by the owner.

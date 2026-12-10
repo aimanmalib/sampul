@@ -56,7 +56,7 @@ Meme and Community Economies
 Bankr
 
 Sampul ships a read-only Bankr skill in `content/bankr/sampul/` (catalog format: SKILL.md, catalog.json, logo.svg), offered to the
-BankrBot/skills catalog in pull request {bankr_pr_url}. Sampul has no coin, so no other partner applies. Pick "Feel.cash" instead
+BankrBot/skills catalog in pull request https://github.com/BankrBot/skills/pull/919. Sampul has no coin, so no other partner applies. Pick "Feel.cash" instead
 only if the owner has launched a Sampul coin there by submission day and its address is recorded.
 
 ## Deployment status

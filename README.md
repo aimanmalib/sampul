@@ -112,7 +112,8 @@ drop the project wallets, and count. There is no database and no third-party ana
 
 [`content/bankr/sampul/`](content/bankr/sampul/) is a read-only skill in the Bankr skills format. It answers what a packet holds,
 whether it is sealed and until when, which keepsakes a wallet kept, and the real-use counts. It uses public `GET` routes only: no
-key, no signature, no transactions.
+key, no signature, no transactions. It is offered to the Bankr skills catalog in
+[BankrBot/skills pull request 919](https://github.com/BankrBot/skills/pull/919).
 
 ## What Sampul does not do
 
@@ -135,7 +136,7 @@ Counts from the full gate (`bash scripts/gerbang-ujian.sh`) on Depot CI, run `5x
 | What | Result |
 | --- | --- |
 | Server unit tests (Vitest) | 98 passed |
-| Repository checks: config, both language files, public text, Bankr skill, judge path (Vitest) | 47 passed |
+| Repository checks: config, both language files, public text, Bankr skill, judge path (Vitest) | 48 passed |
 | Browser tests: make, open, album, home, stats in WebKit iPhone 13, WebKit 320 px and Chromium 1440 (Playwright) | 12 passed |
 | Contract tests, including fuzz tests at 1000 runs (Foundry) | 42 passed, 100% line coverage of `contracts/src` |
 | Relay and stats against the compiled contract on a local chain (anvil) | 7 passed |

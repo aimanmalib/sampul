@@ -23,6 +23,14 @@ describe("submission form text", () => {
     expect(fieldBlock(form, "Contract Address")).toMatch(/https:\/\/sampul\.sasateguh\.com\/api\/config/);
     expect(fieldBlock(form, "Final Partner")).toMatch(/^(Bankr|Feel\.cash)$/);
   });
+  it("links the Bankr catalog pull request in the form and the README, the same one", () => {
+    const pr = /https:\/\/github\.com\/BankrBot\/skills\/pull\/\d+/;
+    const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+    const inForm = form.match(pr)?.[0];
+    expect(inForm).toBeDefined();
+    expect(form).not.toContain("{bankr_pr_url}");
+    expect(readme.match(pr)?.[0]).toBe(inForm);
+  });
   it("compares pasted fields with the reviewed text word for word", () => {
     const reviewed = ["### Sampul — x", "", "**One liner** — n", "```", fieldBlock(form, "One liner"), "```", "",
       "**Project Details** — n", "```", fieldBlock(form, "Project Details"), "```", "",
