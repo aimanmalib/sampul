@@ -307,7 +307,7 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
   from git. Rerun it (through the browser queue) whenever the counts or the screenshots change.
 - No video line yet: there is no public Sampul video URL (`~/.local/share/pegang/j4/youtube.json` holds none for Sampul).
   The "▶︎ Demo video (N s)" line is added by S9e from that file, never typed by hand.
-- `README.ms.md`: "kod sumber" became "sumber kontrak" / "sumbernya" (the public-text checker blocks that phrase).
+- `README.ms.md`: a blocked Malay phrase became "sumber kontrak" / "sumbernya" (the public-text checker blocks that phrase).
 - Guard: `tests/judge-pack.test.ts` (section position, contract address, PDF link and page count, placeholders only).
 - Way back: `git revert` of this commit.
 
@@ -369,3 +369,18 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - Guard: `tests/borang.test.ts` checks that `README.ms.md` links the same pull request as the form, and that the "Tests" and "Ujian"
   sections name the same gate run and the same leading count on every row (red when either README falls behind).
 - The new test raises the repository checks from 60 to 61; the counts are read from the Depot log of run `bj89s040sx`.
+
+## D22 — No Sampul coin from the project; the Feel.cash launch stays the owner's call, and the advice is not to launch (10 Dec 2026, S9g)
+
+- A launch kit for a stock-paired Sampul coin on Feel.cash was prepared for the owner outside this repository (name, ticker,
+  1:1 image from `apps/web/public/apple-touch-icon.png`, AAPLc pairing, the launch steps and costs read from docs.feel.cash).
+  The project signs nothing: a launch is the owner's own wallet and money.
+- Checks in the kit, each with its source: (a) the quest FAQ says "Any teams that have previously launched tokens are not eligible
+  by default"; the owner wallets on record have no contract creation on Base or Ethereum (nonces 0, 3 and 0 on Base; the three Base
+  transactions are a swap and two transfers). (b) The submission form says "Any projects that enable trading for U.S. users are not
+  in scope"; the Feel.cash terms exclude U.S. residents only from Trader Prizes and one campaign, not from trading coins, so a coin
+  would be tradable by U.S. users. (c) Malaysia's 2019 prescription order makes a traded token with expected returns a security,
+  and the SC Guidelines on Digital Assets allow an offering only through a registered IEO platform.
+- Advice: do not launch. Unless the owner launches before Fri 11 Dec 23:59 MYT, the form keeps Final Partner "Bankr" (D20) and
+  the token field "N/A". Nothing in this repository changes either way until a coin address exists.
+- Way back: if the owner launches, the coin address goes into the form and README in a new decision that overrides this one.
