@@ -384,3 +384,16 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - Advice: do not launch. Unless the owner launches before Fri 11 Dec 23:59 MYT, the form keeps Final Partner "Bankr" (D20) and
   the token field "N/A". Nothing in this repository changes either way until a coin address exists.
 - Way back: if the owner launches, the coin address goes into the form and README in a new decision that overrides this one.
+
+## D23 — Post links come from the posting records, never typed by hand (10 Dec 2026, S9e)
+
+- The posts about Sampul are made outside this repository (the progress post of 10 Dec and the submission post with the 75-second
+  demo video). `scripts/salin-url.mjs` reads the posting records on the build host and writes `docs/hantar/posts.json`, then
+  renders from it: the "Build in public" list in both READMEs (between `posts:start` / `posts:end` markers) and the form fields
+  "X submission post" and "Top 3 Build in Public progress posts". `--semak` exits 1 when the repo is behind the records.
+- `tests/posts.test.ts` (offline, runs on CI without the records) fails when any X, YouTube or Loom link in the READMEs, the form
+  text or the build log is not in `posts.json`, or when a rendered block differs from what the record renders.
+- The form takes the first progress posts and then the submission post, up to three. On 10 Dec only two posts exist, so the field
+  has two lines; the 11 Dec progress post is added by running the script again when it is published.
+- No YouTube video exists for Sampul yet; the README header's play link opens the submission post, which carries the video.
+- Way back: delete the markers and the script; the form fields go back to placeholders filled by hand.

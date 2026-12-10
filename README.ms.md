@@ -5,7 +5,7 @@
 <p align="center"><a href="https://sampul.sasateguh.com"><img src="https://img.shields.io/website?url=https%3A%2F%2Fsampul.sasateguh.com&label=live%20app" alt="Status laman"></a> <img src="https://img.shields.io/badge/Stocks%20Maxxing%20Season-Meme%20and%20Community%20Economies-ff2f00" alt="Stocks Maxxing Season, trek Meme and Community Economies"> <img src="https://img.shields.io/badge/network-Base%20Sepolia-0b1010" alt="Testnet Base Sepolia"></p>
 
 <p align="center"><b>Gift packets of stock tokens, sealed until the moment you open them together.</b> · <i>Sampul hadiah berisi token saham, dimeterai sehingga saat anda membukanya bersama.</i><br>
-<a href="https://sampul.sasateguh.com">Laman</a> · <a href="#juri-dalam-2-minit">Juri dalam 2 minit</a> · <a href="docs/judge-pack.pdf">Pek juri (PDF Inggeris, 2 halaman)</a> · <a href="#cuba">Cuba</a> · <a href="#beza-sampul">Beza Sampul</a> · <a href="#kira-sendiri">Kira sendiri</a> · <a href="README.md">English</a><br>
+<a href="https://x.com/aimanmalib_/status/2131083251293040645">▶︎ Video demo (75 s, di X)</a> · <a href="https://sampul.sasateguh.com">Laman</a> · <a href="#juri-dalam-2-minit">Juri dalam 2 minit</a> · <a href="docs/judge-pack.pdf">Pek juri (PDF Inggeris, 2 halaman)</a> · <a href="#cuba">Cuba</a> · <a href="#beza-sampul">Beza Sampul</a> · <a href="#kira-sendiri">Kira sendiri</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Satu kontrak sampul di Base Sepolia, 9 saham ujian, 6 reka bentuk perayaan, 42 ujian kontrak dengan liputan baris 100%.
@@ -42,6 +42,15 @@ bahagian yang sama, dan sampul yang sudah dibuka kekal dalam album mereka sebaga
 Ia berjalan di **Base Sepolia (testnet)**. Sampul berisi **token saham ujian tanpa nilai**: ia tidak boleh dijual dan tidak memberi
 apa-apa hak dalam mana-mana syarikat. Sampul tidak bergabung dengan atau disokong oleh Base, Coinbase, Bankr atau mana-mana syarikat
 yang sahamnya dinamakan. Ini bukan nasihat pelaburan.
+
+## Bina secara terbuka
+
+Setiap pos tentang Sampul dari [@aimanmalib_](https://x.com/aimanmalib_), tarikh dalam UTC. Kerja harian ada dalam [log binaan](docs/BUILD-LOG.md) (Inggeris).
+
+<!-- posts:start (written by scripts/salin-url.mjs from the hand-lane records; do not edit) -->
+- **10 Dis 2026**: [Pos kemajuan di X](https://x.com/aimanmalib_/status/2130846882700386609)
+- **10 Dis 2026**: [▶︎ Pos hantar di X dengan video demo 75 saat](https://x.com/aimanmalib_/status/2131083251293040645)
+<!-- posts:end -->
 
 ## Cuba
 
@@ -132,12 +141,12 @@ Ia ditawarkan kepada katalog skill Bankr dalam
 
 ## Ujian
 
-Kiraan dari gerbang penuh (`bash scripts/gerbang-ujian.sh`) di Depot CI, larian `bj89s040sx`, 10 Disember 2026. Setiap ujian berjalan luar talian.
+Kiraan dari gerbang penuh (`bash scripts/gerbang-ujian.sh`) di Depot CI, larian `kdrqnjp9gt`, 10 Disember 2026. Setiap ujian berjalan luar talian.
 
 | Apa | Keputusan |
 | --- | --- |
 | Ujian unit pelayan (Vitest) | 98 lulus |
-| Semakan repositori: config, kedua-dua fail bahasa, teks awam, skill Bankr, laluan juri, pos, video (Vitest) | 61 lulus |
+| Semakan repositori: config, kedua-dua fail bahasa, teks awam, skill Bankr, laluan juri, pos, video (Vitest) | 67 lulus |
 | Ujian pelayar: buat, buka, album, laman utama, statistik dalam WebKit iPhone 13, WebKit 320 px dan Chromium 1440 (Playwright) | 12 lulus |
 | Ujian kontrak, termasuk ujian fuzz 1000 larian (Foundry) | 42 lulus, liputan baris 100% `contracts/src` |
 | Relay dan statistik atas kontrak terkompil di rantaian tempatan (anvil) | 7 lulus |

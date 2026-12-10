@@ -1,0 +1,18 @@
+{
+ "$comment": "Written by scripts/salin-url.mjs from the hand-lane records; times are UTC. Do not edit.",
+ "posts": [
+  {
+   "kind": "progress",
+   "url": "https://x.com/aimanmalib_/status/2130846882700386609",
+   "at": "2026-12-10T02:07:50Z",
+   "record": "pos-sampul-20261210"
+  },
+  {
+   "kind": "submission",
+   "url": "https://x.com/aimanmalib_/status/2131083251293040645",
+   "at": "2026-12-10T17:46:55Z",
+   "record": "pos-hantar",
+   "videoSeconds": 75
+  }
+ ]
+}

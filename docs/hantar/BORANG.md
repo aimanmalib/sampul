@@ -135,7 +135,7 @@ Sourcify. Put the GitHub repo URL here only if `gh repo view --json visibility` 
 
 ## X submission post
 
-{submission_post_url}
+https://x.com/aimanmalib_/status/2131083251293040645
 
 The form field is "Public X submission post URL tagging @buildonbase": the post made from `docs/hantar/pos-hantar.md` (version B of `POS-HANTAR.md`) with the
 demo video attached.
@@ -143,13 +143,13 @@ demo video attached.
 ## Top 3 Build in Public progress posts
 
 ```
-{bip_post_1}
-{bip_post_2}
-{bip_post_3}
+https://x.com/aimanmalib_/status/2130846882700386609
+https://x.com/aimanmalib_/status/2131083251293040645
 ```
 
-The form field is "Share your top 3 Build in Public progress Tweets": the Sampul posts from @aimanmalib_ (10 and 11 December, then
-the submission post), as recorded in the hand-lane task list.
+The form field is "Share your top 3 Build in Public progress Tweets": the first Sampul progress posts from @aimanmalib_, then the
+submission post. `node scripts/salin-url.mjs` copies them from the hand-lane records (`docs/hantar/posts.json`); fewer than three
+lines means fewer posts exist yet, so paste the lines that are there.
 
 ## Support needed
 

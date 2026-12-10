@@ -39,3 +39,5 @@ One dated line per build step (newest last).
 - **10 Dec 2026** — The read-only Sampul skill is offered to the Bankr skills catalog in a pull request, and the form and README link it.
 - **10 Dec 2026** — The Malay README now links the Bankr pull request and matches the English test table; a test keeps the two in step.
 - **10 Dec 2026** — Sampul stays without its own coin: a stock-paired coin would be open to U.S. traders, which the quest puts out of scope.
+- **10 Dec 2026** — Sampul's application to Stocks Maxxing Season was received (application form confirmation, 02:04 UTC).
+- **10 Dec 2026** — The READMEs gain a "Build in public" list and a link to the demo video post; the form's post fields are filled. Post links are copied from the posting records by a script, and a test refuses any post link typed by hand.

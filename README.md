@@ -5,7 +5,7 @@
 <p align="center"><a href="https://sampul.sasateguh.com"><img src="https://img.shields.io/website?url=https%3A%2F%2Fsampul.sasateguh.com&label=live%20app" alt="Live app status"></a> <img src="https://img.shields.io/badge/Stocks%20Maxxing%20Season-Meme%20and%20Community%20Economies-ff2f00" alt="Stocks Maxxing Season, Meme and Community Economies track"> <img src="https://img.shields.io/badge/network-Base%20Sepolia-0b1010" alt="Base Sepolia testnet"></p>
 
 <p align="center"><b>Gift packets of stock tokens, sealed until the moment you open them together.</b> · <i>Sampul hadiah token saham, dimeterai hingga saat dibuka bersama.</i><br>
-<a href="https://sampul.sasateguh.com">Live app</a> · <a href="#judges-in-2-minutes">Judges in 2 minutes</a> · <a href="docs/judge-pack.pdf">Judge pack (PDF, 2 pages)</a> · <a href="#try-it">Try it</a> · <a href="#how-sampul-differs">How Sampul differs</a> · <a href="#count-it-yourself">Count it yourself</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://x.com/aimanmalib_/status/2131083251293040645">▶︎ Demo video (75 s, on X)</a> · <a href="https://sampul.sasateguh.com">Live app</a> · <a href="#judges-in-2-minutes">Judges in 2 minutes</a> · <a href="docs/judge-pack.pdf">Judge pack (PDF, 2 pages)</a> · <a href="#try-it">Try it</a> · <a href="#how-sampul-differs">How Sampul differs</a> · <a href="#count-it-yourself">Count it yourself</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 One packet contract on Base Sepolia, 9 test stocks, 6 festive designs, 42 contract tests at 100% line coverage.
@@ -42,6 +42,15 @@ equal share, and the opened packet stays in their album as a keepsake (an NFT).
 It runs on **Base Sepolia (testnet)**. The packets hold **test stock tokens with no value**: they cannot be sold and give no rights
 in any company. Sampul is not affiliated with or endorsed by Base, Coinbase, Bankr or any company whose shares are named. This is
 not investment advice.
+
+## Build in public
+
+Every post about Sampul from [@aimanmalib_](https://x.com/aimanmalib_), dates in UTC. Day-by-day work is in the [build log](docs/BUILD-LOG.md).
+
+<!-- posts:start (written by scripts/salin-url.mjs from the hand-lane records; do not edit) -->
+- **10 Dec 2026**: [Progress post on X](https://x.com/aimanmalib_/status/2130846882700386609)
+- **10 Dec 2026**: [▶︎ Submission post on X with the 75-second demo video](https://x.com/aimanmalib_/status/2131083251293040645)
+<!-- posts:end -->
 
 ## Try it
 
@@ -131,12 +140,12 @@ key, no signature, no transactions. It is offered to the Bankr skills catalog in
 
 ## Tests
 
-Counts from the full gate (`bash scripts/gerbang-ujian.sh`) on Depot CI, run `bj89s040sx`, 10 December 2026. Every test runs offline.
+Counts from the full gate (`bash scripts/gerbang-ujian.sh`) on Depot CI, run `kdrqnjp9gt`, 10 December 2026. Every test runs offline.
 
 | What | Result |
 | --- | --- |
 | Server unit tests (Vitest) | 98 passed |
-| Repository checks: config, both language files, public text, Bankr skill, judge path, posts, video (Vitest) | 61 passed |
+| Repository checks: config, both language files, public text, Bankr skill, judge path, posts, video (Vitest) | 67 passed |
 | Browser tests: make, open, album, home, stats in WebKit iPhone 13, WebKit 320 px and Chromium 1440 (Playwright) | 12 passed |
 | Contract tests, including fuzz tests at 1000 runs (Foundry) | 42 passed, 100% line coverage of `contracts/src` |
 | Relay and stats against the compiled contract on a local chain (anvil) | 7 passed |
