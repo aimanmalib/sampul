@@ -1,0 +1,257 @@
+{
+ "video": {
+  "nama": "demo-v1",
+  "awalan_filedrop": "sampul-",
+  "fps": 30,
+  "panjang": 75.0,
+  "poster": 3.0,
+  "format": {
+   "l": {
+    "saiz": [
+     1920,
+     1080
+    ],
+    "nama": "desktop-16x9"
+   }
+  },
+  "suara": {
+   "id": "Ote1SdIQw1HEueVQdGnX",
+   "model": "eleven_v3",
+   "bahasa": "en"
+  },
+  "muzik": {
+   "fail": "happy-beats-business-moves-vol-1-by-ende-dot-app.mp3",
+   "db": -9,
+   "kredit": "Music: Sascha Ende, ende.app (CC BY 4.0)"
+  },
+  "$nota": "Sampul demo video v1 (S9c). Scene times and voice starts in seconds; events are tied to spoken words (vp data)."
+ },
+ "babak": {
+  "hook": [
+   0,
+   10.4
+  ],
+  "reveal": [
+   10.4,
+   15.7
+  ],
+  "buat": [
+   15.7,
+   29.8
+  ],
+  "packet": [
+   29.8,
+   39.2
+  ],
+  "chain": [
+   39.2,
+   48.3
+  ],
+  "stats": [
+   48.3,
+   54.3
+  ],
+  "beza": [
+   54.3,
+   63.9
+  ],
+  "tutup": [
+   63.9,
+   75.0
+  ]
+ },
+ "suara": {
+  "hook": 0.4,
+  "hook2": 5.6,
+  "reveal": 10.8,
+  "buat": 16.1,
+  "seal": 21.7,
+  "packet": 30.2,
+  "chain": 39.6,
+  "stats": 48.7,
+  "beza": 54.7,
+  "tutup": 64.4
+ },
+ "sari_kata": [
+  "hook",
+  "hook2",
+  "reveal",
+  "buat",
+  "seal",
+  "packet",
+  "chain",
+  "stats",
+  "beza",
+  "tutup"
+ ],
+ "peristiwa": {
+  "k_stock": {
+   "kata": [
+    "buat",
+    "stock"
+   ],
+   "anjak": -0.15
+  },
+  "k_amount": {
+   "kata": [
+    "buat",
+    "amount"
+   ],
+   "anjak": -0.15
+  },
+  "k_people": {
+   "kata": [
+    "buat",
+    "people"
+   ],
+   "anjak": -0.15
+  },
+  "k_design": {
+   "kata": [
+    "buat",
+    "design"
+   ],
+   "anjak": -0.25
+  },
+  "k_greeting": {
+   "kata": [
+    "buat",
+    "greeting"
+   ],
+   "anjak": -0.15
+  },
+  "k_seal": {
+   "kata": [
+    "seal",
+    "Seal"
+   ],
+   "anjak": -0.05
+  },
+  "k_sign": {
+   "kata": [
+    "seal",
+    "sign"
+   ],
+   "anjak": -0.1
+  },
+  "k_gas": {
+   "kata": [
+    "seal",
+    "gas"
+   ],
+   "anjak": -0.1
+  },
+  "k_demo": {
+   "kata": [
+    "packet",
+    "labelled"
+   ],
+   "anjak": -0.1
+  },
+  "k_keepsake": {
+   "kata": [
+    "packet",
+    "keepsake"
+   ],
+   "anjak": -0.2
+  },
+  "k_builder": {
+   "kata": [
+    "chain",
+    "builder"
+   ],
+   "anjak": -0.15
+  },
+  "k_until": {
+   "kata": [
+    "chain",
+    "Until"
+   ],
+   "anjak": -0.1
+  },
+  "k_left": {
+   "kata": [
+    "stats",
+    "Demo"
+   ],
+   "anjak": -0.1
+  },
+  "k_adds": {
+   "kata": [
+    "beza",
+    "adds"
+   ],
+   "anjak": -0.1
+  },
+  "k_seal2": {
+   "kata": [
+    "beza",
+    "seal"
+   ],
+   "anjak": -0.1
+  },
+  "k_equal": {
+   "kata": [
+    "beza",
+    "equal"
+   ],
+   "anjak": -0.1
+  },
+  "k_keep2": {
+   "kata": [
+    "beza",
+    "keepsake"
+   ],
+   "anjak": -0.1
+  },
+  "k_url": {
+   "kata": [
+    "tutup",
+    "sampul.sasateguh.com"
+   ],
+   "anjak": -0.2
+  }
+ },
+ "bunyi": [
+  {
+   "t": "babak.reveal",
+   "fail": "impact/impactSoft_medium_001.ogg",
+   "db": -14
+  },
+  {
+   "t": "k_seal",
+   "fail": "interface/click_002.ogg",
+   "db": -10
+  },
+  {
+   "t": "babak.tutup",
+   "fail": "impact/impactSoft_heavy_001.ogg",
+   "db": -10
+  }
+ ],
+ "teks": {
+  "hook_h": "Raya packets are opened together.",
+  "hook2_h": "A stock gift is just a transfer.",
+  "reveal_h": "A gift packet you share as a link.",
+  "buat_h": "Make a packet.",
+  "seal_h": "Sealed until Raya morning.",
+  "seal_note": "Form filled for this video. Not sent.",
+  "packet_h": "Demo packet, labelled demo.",
+  "packet_note": "From the project's own wallet. Not counted.",
+  "art_cap": "Keepsake design, read from the contract's token URI",
+  "chain_h": "One packet, one transaction.",
+  "chain2_h": "Sealed means sealed.",
+  "suffix_cap": "Transaction input ends with the ERC-8021 builder code",
+  "stats_h": "Only people outside the project count.",
+  "beza_h": "How Sampul differs",
+  "tutup_h": "Sampul",
+  "tutup_track": "Meme and Community Economies, Stocks Maxxing Season",
+  "tutup_limits": "Base Sepolia testnet. Test stock tokens with no value. No trading.",
+  "tutup_affil": "Not affiliated with or endorsed by Base, Coinbase, Bankr or any company named.",
+  "url": "sampul.sasateguh.com",
+  "url_home": "sampul.sasateguh.com/",
+  "url_buat": "sampul.sasateguh.com/buat",
+  "url_stats": "sampul.sasateguh.com/stats",
+  "url_tx": "base-sepolia.blockscout.com/tx/"
+ }
+}

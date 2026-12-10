@@ -1,0 +1,49 @@
+{
+ "baris": [
+  {
+   "id": "hook",
+   "sari": "At Hari Raya, Malaysian families give money in small packets, and open them together."
+  },
+  {
+   "id": "hook2",
+   "sari": "A stock gift today is a transfer. One person, any time, nothing left behind."
+  },
+  {
+   "id": "reveal",
+   "sari": "Sampul is a gift packet you share as a link, with a test stock token inside."
+  },
+  {
+   "id": "buat",
+   "sari": "Pick a test stock, an amount, and how many people. Choose a festive design, and write a greeting."
+  },
+  {
+   "id": "seal",
+   "sari": "Seal it until a set time, like the morning of Hari Raya, so everyone opens it together. You sign once, and the project pays the gas fee."
+  },
+  {
+   "id": "packet",
+   "sari": "This is a demo packet from the project's own wallet, labelled demo. Whoever opens the link gets an equal share, and a keepsake NFT in the same design."
+  },
+  {
+   "id": "chain",
+   "sari": "Every packet is one transaction on Base Sepolia, a test network, tagged with the builder code. Until the seal lifts, the smart contract refuses every opening."
+  },
+  {
+   "id": "stats",
+   "sari": "Stats count only people outside the project. Demo packets and project wallets are left out."
+  },
+  {
+   "id": "beza",
+   "sari": "Other projects in this track gift stock tokens too. Sampul adds the shared moment: a seal on chain, equal shares with no chance, and a keepsake that stays."
+  },
+  {
+   "id": "tutup",
+   "sari": "Test tokens, no value, no trading. Sampul. Made for Meme and Community Economies. sampul.sasateguh.com",
+   "baca": "Test tokens, no value, no trading. Sampul. Made for Meme and Community Economies. sampul dot sasateguh dot com."
+  }
+ ],
+ "peta": {
+  "sampul.sasateguh.com": "sampul dot sasateguh dot com."
+ },
+ "sebut": {}
+}

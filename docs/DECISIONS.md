@@ -310,3 +310,24 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - `README.ms.md`: "kod sumber" became "sumber kontrak" / "sumbernya" (the public-text checker blocks that phrase).
 - Guard: `tests/judge-pack.test.ts` (section position, contract address, PDF link and page count, placeholders only).
 - Way back: `git revert` of this commit.
+
+## D18 — Narrated demo video v1, 75 s, built from live captures (10 Dec 2026, S9c)
+
+- A composed film, not a screen recording: `scripts/video/` with the host kit `vp` (the same method as Pegang's demo video).
+  Every frame is a function of time over real captures of the live site, so a render is the same on any host load.
+- What it shows: the home page, `/buat` filled in the browser and NOT sent (labelled on screen), the project's demo packet #1
+  on an iPhone 13 (WebKit) with the keepsake art read from its token URI, that packet's transaction on Blockscout with the
+  input read from `https://sepolia.base.org` (ends with the ERC-8021 builder code), `/stats`, the README "How Sampul differs"
+  table as a card (read from `README.md` at capture time, including the line that Stockings moves real shares today), and an
+  end card with the limits, the no-endorsement line and the counts read that day.
+- No packet was made, opened or relayed for the video: the capture aborts every non-GET request and refuses any packet that is
+  not a demo packet from a wallet in `config/project-wallets.json`. No opening exists on chain, so the opening is narrated and the
+  keepsake design is shown from the token URI; the video does not show a fake opening.
+- Narration: English, 200 words, the owner's voice (the same voice as Pegang's video), no label on screen,
+  per the owner's rule D366 for public text. Three lines were rewritten once because the transcription did not match ("gas" heard as
+  "guest", "Economies track"); the final transcription is in `evidence/video-v1.md`.
+- Loudness -16.5 LUFS target (entry standard -16 to -17), true peak under -2 dBTP, `scripts/video/finish.sh`.
+- The MP4s are in the owner file drop (`sampul-demo-v1-final.mp4` with music, `-final-tanpa-muzik.mp4` without), not in git.
+- Guard: `tests/video.test.ts` (60 to 90 s, 1920x1080, at most 200 words, scenes back to back, every line voiced and subtitled,
+  limits and no-endorsement text, no banned words, capture is read-only and demo-only).
+- Way back: `git revert` of this commit; the MP4s can be deleted from the file drop.

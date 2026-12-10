@@ -1,0 +1,17 @@
+{
+ "_note": "Candidate video entry for ~/hackathon/entri/2026-stocks-maxxing-season/hantar.json (S9c). The entry file is edited only by entri.py; this is the shape to add there.",
+ "video": [
+  {
+   "fail": "~/portal/uploads/sampul-demo-v1-final.mp4",
+   "had_saat": 140,
+   "suara": true,
+   "enjin_sebab": "built by the entry repo pipeline scripts/video (D18), measured in evidence/video-v1.md"
+  }
+ ],
+ "url": [
+  {
+   "url": "https://sampul.sasateguh.com",
+   "sihat_masa_maks_s": 3
+  }
+ ]
+}
