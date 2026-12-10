@@ -132,12 +132,12 @@ Ia ditawarkan kepada katalog skill Bankr dalam
 
 ## Ujian
 
-Kiraan dari gerbang penuh (`bash scripts/gerbang-ujian.sh`) di Depot CI, larian `pgnwptlx7v`, 10 Disember 2026. Setiap ujian berjalan luar talian.
+Kiraan dari gerbang penuh (`bash scripts/gerbang-ujian.sh`) di Depot CI, larian `bj89s040sx`, 10 Disember 2026. Setiap ujian berjalan luar talian.
 
 | Apa | Keputusan |
 | --- | --- |
 | Ujian unit pelayan (Vitest) | 98 lulus |
-| Semakan repositori: config, kedua-dua fail bahasa, teks awam, skill Bankr, laluan juri, pos, video (Vitest) | 60 lulus |
+| Semakan repositori: config, kedua-dua fail bahasa, teks awam, skill Bankr, laluan juri, pos, video (Vitest) | 61 lulus |
 | Ujian pelayar: buat, buka, album, laman utama, statistik dalam WebKit iPhone 13, WebKit 320 px dan Chromium 1440 (Playwright) | 12 lulus |
 | Ujian kontrak, termasuk ujian fuzz 1000 larian (Foundry) | 42 lulus, liputan baris 100% `contracts/src` |
 | Relay dan statistik atas kontrak terkompil di rantaian tempatan (anvil) | 7 lulus |

@@ -131,12 +131,12 @@ key, no signature, no transactions. It is offered to the Bankr skills catalog in
 
 ## Tests
 
-Counts from the full gate (`bash scripts/gerbang-ujian.sh`) on Depot CI, run `pgnwptlx7v`, 10 December 2026. Every test runs offline.
+Counts from the full gate (`bash scripts/gerbang-ujian.sh`) on Depot CI, run `bj89s040sx`, 10 December 2026. Every test runs offline.
 
 | What | Result |
 | --- | --- |
 | Server unit tests (Vitest) | 98 passed |
-| Repository checks: config, both language files, public text, Bankr skill, judge path, posts, video (Vitest) | 60 passed |
+| Repository checks: config, both language files, public text, Bankr skill, judge path, posts, video (Vitest) | 61 passed |
 | Browser tests: make, open, album, home, stats in WebKit iPhone 13, WebKit 320 px and Chromium 1440 (Playwright) | 12 passed |
 | Contract tests, including fuzz tests at 1000 runs (Foundry) | 42 passed, 100% line coverage of `contracts/src` |
 | Relay and stats against the compiled contract on a local chain (anvil) | 7 passed |

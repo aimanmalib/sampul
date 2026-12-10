@@ -361,3 +361,11 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - Final Partner stays "Bankr" (KP9 #6862) unless the owner launches a coin. If maintainers ask for changes before 12 Dec, they
   are made on the same branch. A closed PR keeps "Bankr" with the skill in this repository.
 - Way back: `git revert` of this commit; the pull request can be closed from GitHub by the owner.
+
+## D21 — The Malay README carries the Bankr pull request and the same test table as the English one (10 Dec 2026, S7b fix)
+
+- Review of S7b found `README.ms.md` behind `README.md`: no link to BankrBot/skills#919 and the test table still on an older gate
+  run and count. Both now link the same pull request and quote the same gate run (`bj89s040sx`) and counts.
+- Guard: `tests/borang.test.ts` checks that `README.ms.md` links the same pull request as the form, and that the "Tests" and "Ujian"
+  sections name the same gate run and the same leading count on every row (red when either README falls behind).
+- The new test raises the repository checks from 60 to 61; the counts are read from the Depot log of run `bj89s040sx`.

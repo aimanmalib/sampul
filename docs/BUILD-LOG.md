@@ -37,3 +37,4 @@ One dated line per build step (newest last).
 - **10 Dec 2026** — A narrated 75-second demo video, built from captures of the live site: making a packet, the demo packet and its keepsake, its transaction on Base Sepolia, the stats, and how Sampul differs.
 - **10 Dec 2026** — The submission post with the demo video is written and queued for X; every post text is now checked against the X length limit, and two over-long texts were shortened.
 - **10 Dec 2026** — The read-only Sampul skill is offered to the Bankr skills catalog in a pull request, and the form and README link it.
+- **10 Dec 2026** — The Malay README now links the Bankr pull request and matches the English test table; a test keeps the two in step.
