@@ -5,7 +5,7 @@
 <p align="center"><a href="https://sampul.sasateguh.com"><img src="https://img.shields.io/website?url=https%3A%2F%2Fsampul.sasateguh.com&label=live%20app" alt="Live app status"></a> <img src="https://img.shields.io/badge/Stocks%20Maxxing%20Season-Meme%20and%20Community%20Economies-ff2f00" alt="Stocks Maxxing Season, Meme and Community Economies track"> <img src="https://img.shields.io/badge/network-Base%20Sepolia-0b1010" alt="Base Sepolia testnet"></p>
 
 <p align="center"><b>Gift packets of stock tokens, sealed until the moment you open them together.</b> · <i>Sampul hadiah token saham, dimeterai hingga saat dibuka bersama.</i><br>
-<a href="https://sampul.sasateguh.com">Live app</a> · <a href="#try-it">Try it</a> · <a href="#how-sampul-differs">How Sampul differs</a> · <a href="#count-it-yourself">Count it yourself</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://sampul.sasateguh.com">Live app</a> · <a href="#judges-in-2-minutes">Judges in 2 minutes</a> · <a href="docs/judge-pack.pdf">Judge pack (PDF, 2 pages)</a> · <a href="#try-it">Try it</a> · <a href="#how-sampul-differs">How Sampul differs</a> · <a href="#count-it-yourself">Count it yourself</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 One packet contract on Base Sepolia, 9 test stocks, 6 festive designs, 42 contract tests at 100% line coverage.
@@ -13,6 +13,23 @@ One packet contract on Base Sepolia, 9 test stocks, 6 festive designs, 42 contra
 <p align="center"><img src="docs/img/home-desktop.png" width="720" alt="Sampul home page: a pixel kampung at night where each window lights when a packet is opened"></p>
 
 Live: **https://sampul.sasateguh.com** · Network: Base Sepolia (testnet) · Track: Meme and Community Economies, Stocks Maxxing Season
+
+## Judges in 2 minutes
+
+**The problem.** Families in Malaysia give money in small packets at Hari Raya and Chinese New Year and open them together. A
+stock gift today is a transfer that lands whenever it lands, to one person, and leaves nothing behind.
+
+1. Open https://sampul.sasateguh.com/buat and connect any wallet on Base Sepolia. No test ETH is needed: the project pays the gas.
+2. Make a packet, sign once, and open its link in a second wallet: you get an equal share and a keepsake NFT.
+3. Check the contract: SampulPacket [`0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5`](https://base-sepolia.blockscout.com/address/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5), source [verified on Sourcify](https://sourcify.dev/#/lookup/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5) (exact match).
+4. Check real use on [/stats](https://sampul.sasateguh.com/stats). On 10 December 2026 at 16:04 UTC, `/api/stats` read 0 senders,
+   0 recipients and 0 packets from people outside the project. The project's own 2 demo packets are left out of every count.
+
+**Built during the Quest.** The first commit was made on 9 December 2026. The contract, the gas relay and stats server, the web app
+and the Bankr skill were all written from then on; every day is in the [build log](docs/BUILD-LOG.md).
+
+**Limits.** Testnet only, test stock tokens with no value, gas paid by the project within hourly limits. The full list is under
+[Limitations](#limitations). The same path on two printed pages: [judge pack (PDF)](docs/judge-pack.pdf).
 
 Sampul is a gift packet you share as a link. In Malaysia a *sampul* is the small envelope that carries money at Hari Raya, and
 the red packet at Chinese New Year works the same way. Sampul keeps that habit and puts a stock token inside.
@@ -113,12 +130,12 @@ key, no signature, no transactions.
 
 ## Tests
 
-Counts from the full gate (`bash scripts/gerbang-ujian.sh`) on Depot CI, run `s0x1ljjwpb`, 9 December 2026. Every test runs offline.
+Counts from the full gate (`bash scripts/gerbang-ujian.sh`) on Depot CI, run `5xmpxwskpq`, 10 December 2026. Every test runs offline.
 
 | What | Result |
 | --- | --- |
 | Server unit tests (Vitest) | 98 passed |
-| Repository checks: config, both language files, public text, Bankr skill (Vitest) | 35 passed |
+| Repository checks: config, both language files, public text, Bankr skill, judge path (Vitest) | 47 passed |
 | Browser tests: make, open, album, home, stats in WebKit iPhone 13, WebKit 320 px and Chromium 1440 (Playwright) | 12 passed |
 | Contract tests, including fuzz tests at 1000 runs (Foundry) | 42 passed, 100% line coverage of `contracts/src` |
 | Relay and stats against the compiled contract on a local chain (anvil) | 7 passed |

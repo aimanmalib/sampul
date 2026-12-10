@@ -33,3 +33,4 @@ One dated line per build step (newest last).
 - **9 Dec 2026** — Added a security policy and a changelog, and a one-line project description for the repository page.
 - **10 Dec 2026** — Added a contributing guide, a code of conduct, and issue and pull request templates.
 - **10 Dec 2026** — Submission form text updated to the reviewed wording with today's counts; it no longer links the private repository, and a check guards that.
+- **10 Dec 2026** — The README opens with a two-minute path for judges and links a two-page judge pack (PDF) printed from live counts.

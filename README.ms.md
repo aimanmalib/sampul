@@ -5,7 +5,7 @@
 <p align="center"><a href="https://sampul.sasateguh.com"><img src="https://img.shields.io/website?url=https%3A%2F%2Fsampul.sasateguh.com&label=live%20app" alt="Status laman"></a> <img src="https://img.shields.io/badge/Stocks%20Maxxing%20Season-Meme%20and%20Community%20Economies-ff2f00" alt="Stocks Maxxing Season, trek Meme and Community Economies"> <img src="https://img.shields.io/badge/network-Base%20Sepolia-0b1010" alt="Testnet Base Sepolia"></p>
 
 <p align="center"><b>Gift packets of stock tokens, sealed until the moment you open them together.</b> · <i>Sampul hadiah berisi token saham, dimeterai sehingga saat anda membukanya bersama.</i><br>
-<a href="https://sampul.sasateguh.com">Laman</a> · <a href="#cuba">Cuba</a> · <a href="#beza-sampul">Beza Sampul</a> · <a href="#kira-sendiri">Kira sendiri</a> · <a href="README.md">English</a><br>
+<a href="https://sampul.sasateguh.com">Laman</a> · <a href="#juri-dalam-2-minit">Juri dalam 2 minit</a> · <a href="docs/judge-pack.pdf">Pek juri (PDF Inggeris, 2 halaman)</a> · <a href="#cuba">Cuba</a> · <a href="#beza-sampul">Beza Sampul</a> · <a href="#kira-sendiri">Kira sendiri</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Satu kontrak sampul di Base Sepolia, 9 saham ujian, 6 reka bentuk perayaan, 42 ujian kontrak dengan liputan baris 100%.
@@ -13,6 +13,23 @@ Satu kontrak sampul di Base Sepolia, 9 saham ujian, 6 reka bentuk perayaan, 42 u
 <p align="center"><img src="docs/img/home-desktop.png" width="720" alt="Laman utama Sampul: kampung piksel waktu malam, setiap tingkap menyala bila sampul dibuka"></p>
 
 Laman: **https://sampul.sasateguh.com** · Rangkaian: Base Sepolia (testnet) · Trek: Meme and Community Economies, Stocks Maxxing Season
+
+## Juri dalam 2 minit
+
+**Masalahnya.** Keluarga di Malaysia memberi wang dalam sampul kecil pada Hari Raya dan Tahun Baru Cina, dan membukanya bersama.
+Hadiah saham hari ini ialah pindahan yang sampai bila-bila masa, kepada seorang, dan tidak meninggalkan apa-apa.
+
+1. Buka https://sampul.sasateguh.com/buat dan sambung mana-mana dompet di Base Sepolia. ETH ujian tidak diperlukan: projek membayar gas.
+2. Buat sampul, tandatangan sekali, dan buka pautannya dengan dompet kedua: anda mendapat bahagian yang sama dan NFT kenangan.
+3. Semak kontrak: SampulPacket [`0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5`](https://base-sepolia.blockscout.com/address/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5), sumbernya [disahkan di Sourcify](https://sourcify.dev/#/lookup/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5) (padanan tepat).
+4. Semak penggunaan sebenar di [/stats](https://sampul.sasateguh.com/stats). Pada 10 Disember 2026 jam 16:04 UTC, `/api/stats`
+   membaca 0 pengirim, 0 penerima dan 0 sampul daripada orang di luar projek. 2 sampul demo milik projek ditolak dari semua kiraan.
+
+**Dibina semasa Quest.** Komit pertama dibuat pada 9 Disember 2026. Kontrak, pelayan relay gas dan statistik, aplikasi web dan
+skill Bankr semuanya ditulis sejak itu; setiap hari tercatat dalam [log binaan](docs/BUILD-LOG.md).
+
+**Had.** Testnet sahaja, token saham ujian tanpa nilai, gas dibayar projek dalam had setiap jam. Senarai penuh di bawah
+[Had](#had). Laluan yang sama dalam dua halaman bercetak: [pek juri (PDF)](docs/judge-pack.pdf).
 
 Sampul ialah sampul hadiah yang dikongsi sebagai pautan. Di Malaysia, sampul duit raya dan angpau Tahun Baru Cina membawa wang
 kecil kepada keluarga dan kawan. Sampul mengekalkan kebiasaan itu dan meletakkan token saham di dalamnya.
@@ -75,7 +92,7 @@ ialah perubahan konfigurasi, bukan tulis semula; langkah itu di luar skop binaan
 | SampulPacket (sampul dan kenangan) | [`0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5`](https://base-sepolia.blockscout.com/address/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5) |
 | Token saham ujian (satu setiap saham) | disenaraikan dalam [`config/sepolia.json`](config/sepolia.json) |
 
-Dipasang pada blok 69509807. Kod sumber disahkan di Sourcify (padanan tepat). Setiap transaksi relay berakhir dengan akhiran
+Dipasang pada blok 69509807. Sumber kontrak disahkan di Sourcify (padanan tepat). Setiap transaksi relay berakhir dengan akhiran
 builder code (ERC-8021) yang ditetapkan dalam [`config/app.json`](config/app.json).
 
 ## Kira sendiri
@@ -113,12 +130,12 @@ sahaja: tiada kunci, tiada tandatangan, tiada transaksi.
 
 ## Ujian
 
-Kiraan dari gerbang penuh (`bash scripts/gerbang-ujian.sh`) di Depot CI, larian `s0x1ljjwpb`, 9 Disember 2026. Setiap ujian berjalan luar talian.
+Kiraan dari gerbang penuh (`bash scripts/gerbang-ujian.sh`) di Depot CI, larian `5xmpxwskpq`, 10 Disember 2026. Setiap ujian berjalan luar talian.
 
 | Apa | Keputusan |
 | --- | --- |
 | Ujian unit pelayan (Vitest) | 98 lulus |
-| Semakan repositori: config, kedua-dua fail bahasa, teks awam, skill Bankr (Vitest) | 35 lulus |
+| Semakan repositori: config, kedua-dua fail bahasa, teks awam, skill Bankr, laluan juri (Vitest) | 47 lulus |
 | Ujian pelayar: buat, buka, album, laman utama, statistik dalam WebKit iPhone 13, WebKit 320 px dan Chromium 1440 (Playwright) | 12 lulus |
 | Ujian kontrak, termasuk ujian fuzz 1000 larian (Foundry) | 42 lulus, liputan baris 100% `contracts/src` |
 | Relay dan statistik atas kontrak terkompil di rantaian tempatan (anvil) | 7 lulus |

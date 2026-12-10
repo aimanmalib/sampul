@@ -294,3 +294,19 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
   differences under the checker.
 - Final Partner stays Bankr: the coin task `k-65fb458c` is still open (K1 condition rc 1, 10 Dec 15:53 UTC).
 - Way back: `git revert` of this commit.
+
+## D17 — A "Judges in 2 minutes" path and a two-page judge pack (10 Dec 2026, S9b)
+
+- `README.md` and `README.ms.md` carry a "Judges in 2 minutes" / "Juri dalam 2 minit" section within the first 60 lines: the
+  problem in one sentence, the gasless `/buat` path, the contract with its Sourcify match, the `/api/stats` reading of
+  10 Dec 2026 16:04 UTC (0 real senders, recipients and packets; 2 demo packets left out), what was built during the Quest,
+  and the testnet limits. The header link row (first 25 lines) links the section and the PDF.
+- `docs/judge-pack.pdf` (A4, two pages, English) is printed by `scripts/judge-pack.mjs` from `docs/judge-pack/judge-pack.html`.
+  The template holds the text only; the script fills the counts from live `/api/stats`, the contract and block from
+  `config/sepolia.json`, the site from `config/app.json`, the Foundry test count from `contracts/test`, and the first commit
+  from git. Rerun it (through the browser queue) whenever the counts or the screenshots change.
+- No video line yet: there is no public Sampul video URL (`~/.local/share/pegang/j4/youtube.json` holds none for Sampul).
+  The "▶︎ Demo video (N s)" line is added by S9e from that file, never typed by hand.
+- `README.ms.md`: "kod sumber" became "sumber kontrak" / "sumbernya" (the public-text checker blocks that phrase).
+- Guard: `tests/judge-pack.test.ts` (section position, contract address, PDF link and page count, placeholders only).
+- Way back: `git revert` of this commit.

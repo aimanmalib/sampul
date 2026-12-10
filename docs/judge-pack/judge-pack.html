@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- Judge pack (A4, two pages). Text lives here; scripts/judge-pack.mjs fills every double-brace placeholder from the chain stats,
+     config/sepolia.json and git, then prints docs/judge-pack.pdf with Chromium. Do not write numbers into this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sampul: judge pack</title>
+{{base}}
+<style>
+{{fontFaces}}
+@page { size: A4; margin: 0; }
+:root {
+  --ground: #fffcf6; --ink: #181818; --soft: #ffdfd4; --line: #e3e1db; --night: #0b1010; --seal: #ff2f00;
+  --muted: #4a4743;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: var(--ground); color: var(--ink); font: 400 10.5pt/1.45 Figtree, system-ui, sans-serif; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.cover { display: block; width: 100%; height: 92mm; object-fit: cover; object-position: center 30%; image-rendering: pixelated; }
+.body { padding: 9mm 15mm 0; }
+h1 { font-weight: 900; font-size: 25pt; line-height: 1.05; letter-spacing: -0.02em; max-width: 30ch; text-wrap: balance; }
+.ms { font-style: italic; color: var(--muted); margin-top: 2mm; }
+h2 { font-weight: 800; font-size: 13pt; margin: 7mm 0 2mm; letter-spacing: -0.01em; }
+p { max-width: 75ch; }
+.cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 9mm; }
+ol { padding-left: 5mm; }
+ol li { margin: 0 0 1.6mm; padding-left: 1mm; }
+ol li::marker { font-weight: 800; }
+a { color: inherit; text-decoration-color: var(--seal); text-underline-offset: 2px; }
+.mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 9pt; }
+.addr { font-family: "Geist Mono", ui-monospace, monospace; font-size: 8.6pt; word-break: break-all; }
+.counts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; column-gap: 7mm; row-gap: 0;
+  border-top: 2px solid var(--seal); padding-top: 3mm; margin-top: 1mm; }
+.counts b { display: block; font: 400 22pt/1 "Geist Mono", ui-monospace, monospace; }
+.counts b.first { color: var(--seal); }
+.counts span { font-size: 8.5pt; color: var(--muted); }
+.note { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+dl { display: grid; grid-template-columns: 27mm 1fr; gap: 1.4mm 4mm; }
+dt { font-weight: 600; }
+.foot { position: absolute; left: 15mm; right: 15mm; bottom: 9mm; border-top: 1px solid var(--line); padding-top: 2.5mm;
+  font-size: 8pt; color: var(--muted); display: flex; justify-content: space-between; gap: 6mm; }
+.shots { display: grid; grid-template-columns: 2.2fr 1fr 1fr; gap: 5mm; align-items: end; margin-top: 2mm; }
+.shots figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 3mm; }
+.shots figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1.5mm; }
+.limits li { margin-bottom: 1.2mm; }
+ul { padding-left: 4.5mm; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <img class="cover" src="../../apps/web/public/og.png" alt="Sampul, drawn as a pixel kampung at night with a sealed packet">
+  <div class="body">
+    <h1>Gift packets of stock tokens, sealed until the moment you open them together.</h1>
+    <p class="ms">Sampul hadiah token saham, dimeterai hingga saat dibuka bersama.</p>
+
+    <div class="cols">
+      <div>
+        <h2>The problem</h2>
+        <p>In Malaysia families give money in small packets at Hari Raya and Chinese New Year, and open them together. A stock
+          gift today is a transfer that lands whenever it lands, to one person, and leaves nothing behind. Sampul keeps the
+          packet: shared by link, split in equal shares, sealed on chain until a moment everyone shares, and kept as a keepsake.</p>
+
+        <h2>Judges in 2 minutes</h2>
+        <ol>
+          <li>Open <a href="{{site}}/buat">{{siteHost}}/buat</a> and connect any wallet on Base Sepolia. No test ETH is needed: the project pays the gas.</li>
+          <li>Pick a test stock, an amount, the number of people, a design and a greeting. Seal it until a time, or leave it open.</li>
+          <li>Sign once. Open the link it gives you in a second wallet: you get an equal share and a keepsake NFT.</li>
+          <li>Check the numbers on <a href="{{site}}/stats">{{siteHost}}/stats</a> and the logs on Blockscout.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Real use, read from the chain</h2>
+        <div class="counts">
+          <div><b class="first">{{senders}}</b><span>senders</span></div>
+          <div><b>{{recipients}}</b><span>recipients</span></div>
+          <div><b>{{packets}}</b><span>packets</span></div>
+          <div><b>{{openings}}</b><span>openings</span></div>
+        </div>
+        <p class="note">From <span class="mono">/api/stats</span> at {{measuredAt}}. The project's own wallets are left out of every
+          count; their {{demoPackets}} labelled demo packets are shown apart.</p>
+
+        <h2>Contract</h2>
+        <dl>
+          <dt>SampulPacket</dt><dd><a class="addr" href="{{explorer}}/address/{{packet}}">{{packet}}</a></dd>
+          <dt>Network</dt><dd>Base Sepolia, chain id {{chainId}}</dd>
+          <dt>Source</dt><dd><a href="https://sourcify.dev/#/lookup/{{packet}}">Verified on Sourcify</a> (exact match)</dd>
+          <dt>Deployed</dt><dd>block <span class="mono">{{deployBlock}}</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Sampul · Stocks Maxxing Season · Meme and Community Economies</span><span>{{site}}</span></div>
+</section>
+
+<section class="page">
+  <div class="body" style="padding-top:14mm">
+    <h2 style="margin-top:0">The real product</h2>
+    <div class="shots">
+      <figure><img src="../img/home-desktop.png" alt="Sampul home page with the pixel kampung"><figcaption>Home: each window lights when a packet is opened.</figcaption></figure>
+      <figure><img src="../img/create-phone.png" alt="Making a packet on a phone"><figcaption>Making a packet.</figcaption></figure>
+      <figure><img src="../img/packet-phone.png" alt="A packet page in dark mode"><figcaption>A packet, dark mode.</figcaption></figure>
+    </div>
+
+    <div class="cols" style="margin-top:3mm">
+      <div>
+        <h2>Built during the Quest</h2>
+        <p>The first commit was made on {{firstCommit}}. Everything here was written from then on: the packet contract with
+          {{forgeTests}} Foundry tests, the gas relay and stats server, the web app in Malay and English, and a read-only
+          Bankr skill. Every day is in the dated build log, <span class="mono">docs/BUILD-LOG.md</span> in the repository.</p>
+
+        <h2>How Sampul differs</h2>
+        <p>Stockings already moves real tokenized shares on Base mainnet; Sampul does not. What Sampul adds is the shared
+          moment (a seal the contract enforces), festive designs in Malay and English, equal shares with no chance element,
+          and a keepsake that stays after the packet is empty.</p>
+      </div>
+      <div>
+        <h2>Honest limits</h2>
+        <ul class="limits">
+          <li>Testnet only. The packets hold test stock tokens with no value: they cannot be sold and give no rights in any company.</li>
+          <li>The relayer pays the gas within hourly limits per IP address and per wallet.</li>
+          <li>Whoever holds the link can open the packet.</li>
+          <li>No trading, swaps, prices, rewards or draws.</li>
+        </ul>
+        <p class="note">Sampul is not affiliated with or endorsed by Base, Coinbase, Bankr or any company whose shares are named.
+          This is not investment advice.</p>
+      </div>
+    </div>
+
+    <h2>Count it yourself</h2>
+    <p>The counts come only from the contract's events, read from the deploy block. A sender is a distinct creator in
+      <span class="mono">PacketCreated</span>; a recipient is a distinct recipient in <span class="mono">PacketOpened</span>.
+      Every wallet listed in <span class="mono">config/project-wallets.json</span> is dropped from every count. Open the
+      contract's logs on <a href="{{explorer}}/address/{{packet}}?tab=logs">Blockscout</a>, drop those wallets, and count.
+      There is no database and no third-party analytics.</p>
+  </div>
+  <div class="foot"><span>Built in Malaysia by Aiman Malib · Sasa Teguh</span><span>Printed {{measuredAt}} from commit {{commit}}</span></div>
+</section>
+
+</body>
+</html>
