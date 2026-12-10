@@ -30,6 +30,23 @@ describe("submission form text", () => {
     expect(inForm).toBeDefined();
     expect(form).not.toContain("{bankr_pr_url}");
     expect(readme.match(pr)?.[0]).toBe(inForm);
+    const readmeMs = readFileSync(new URL("../README.ms.md", import.meta.url), "utf8");
+    expect(readmeMs.match(pr)?.[0]).toBe(inForm);
+  });
+  it("gives the same gate run and test counts in the English and Malay READMEs", () => {
+    const tests = (file: string, heading: string) => {
+      const text = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+      const section = text.split(`\n## ${heading}\n`)[1]?.split("\n## ")[0] ?? "";
+      const run = section.match(/`([a-z0-9]{8,})`/)?.[1];
+      const counts = section.split("\n").filter((l) => l.startsWith("| ") && !l.startsWith("| ---"))
+        .slice(1).map((l) => l.split("|").at(-2)?.trim().match(/^\d+/)?.[0]);
+      return { run, counts };
+    };
+    const en = tests("README.md", "Tests");
+    expect(en.run).toBeDefined();
+    expect(en.counts.length).toBeGreaterThan(0);
+    expect(en.counts.every(Boolean)).toBe(true);
+    expect(tests("README.ms.md", "Ujian")).toEqual(en);
   });
   it("compares pasted fields with the reviewed text word for word", () => {
     const reviewed = ["### Sampul — x", "", "**One liner** — n", "```", fieldBlock(form, "One liner"), "```", "",

@@ -113,6 +113,8 @@ buang dompet projek, dan kira. Tiada pangkalan data dan tiada analitik pihak ket
 [`content/bankr/sampul/`](content/bankr/sampul/) ialah skill baca-sahaja dalam format skill Bankr. Ia menjawab isi sampul, sama ada
 ia dimeterai dan sehingga bila, kenangan yang disimpan satu dompet, dan kiraan penggunaan sebenar. Ia memakai laluan `GET` awam
 sahaja: tiada kunci, tiada tandatangan, tiada transaksi.
+Ia ditawarkan kepada katalog skill Bankr dalam
+[pull request BankrBot/skills 919](https://github.com/BankrBot/skills/pull/919).
 
 ## Apa yang Sampul tidak buat
 
@@ -130,12 +132,12 @@ sahaja: tiada kunci, tiada tandatangan, tiada transaksi.
 
 ## Ujian
 
-Kiraan dari gerbang penuh (`bash scripts/gerbang-ujian.sh`) di Depot CI, larian `5xmpxwskpq`, 10 Disember 2026. Setiap ujian berjalan luar talian.
+Kiraan dari gerbang penuh (`bash scripts/gerbang-ujian.sh`) di Depot CI, larian `pgnwptlx7v`, 10 Disember 2026. Setiap ujian berjalan luar talian.
 
 | Apa | Keputusan |
 | --- | --- |
 | Ujian unit pelayan (Vitest) | 98 lulus |
-| Semakan repositori: config, kedua-dua fail bahasa, teks awam, skill Bankr, laluan juri (Vitest) | 47 lulus |
+| Semakan repositori: config, kedua-dua fail bahasa, teks awam, skill Bankr, laluan juri, pos, video (Vitest) | 60 lulus |
 | Ujian pelayar: buat, buka, album, laman utama, statistik dalam WebKit iPhone 13, WebKit 320 px dan Chromium 1440 (Playwright) | 12 lulus |
 | Ujian kontrak, termasuk ujian fuzz 1000 larian (Foundry) | 42 lulus, liputan baris 100% `contracts/src` |
 | Relay dan statistik atas kontrak terkompil di rantaian tempatan (anvil) | 7 lulus |
