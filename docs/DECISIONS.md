@@ -265,3 +265,17 @@ Menindih: D13 (bullet "gilap warnings accepted").
 - The repo was registered with `repo-lain` before ⚠0 (D13). It is left registered: removing it is not one of the hackathon
   commands this project may run, and the planner decides with the scope job.
 - Way back: `git revert` of this commit.
+
+## D15 — community files; S7 condition kept at ⚠0 (S7 fix, 10 Dec 2026)
+
+Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
+
+- Planner decision #6939 (option a): the S7 condition `gilap readme --profil kod` ⚠0 stays as written; the scope file now
+  allows `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `.github/ISSUE_TEMPLATE/` and `.github/PULL_REQUEST_TEMPLATE.md`.
+- Added: `CONTRIBUTING.md` (setup, the gate command, testnet-only rule, no keys), `CODE_OF_CONDUCT.md` (Contributor Covenant
+  2.1 summary with a link to the full text; reports go privately through the Security tab), issue forms `bug.yml` +
+  `idea.yml` + `config.yml` (security link to private advisories; the bug form warns never to paste a `#k=` link), and a
+  pull request checklist. Result: `gilap readme --profil kod ~/sampul` = `LULUS ⚠0`.
+- `repo-lain` stays registered (planner, measured 10 Dec): the D148 public door only needs `gilap readme` rc 0, which held
+  before (⚠1) and holds now (⚠0); removing the registration is not a command this project runs.
+- Way back: `git revert` of this commit (the warning returns as ⚠1 komuniti).

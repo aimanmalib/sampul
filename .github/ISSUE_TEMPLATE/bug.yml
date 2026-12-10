@@ -1,0 +1,34 @@
+name: Bug report
+description: Something in Sampul does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems go through SECURITY.md, not a public issue. Never paste a packet link with its `#k=` part.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open https://sampul.sasateguh.com/...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page, packet id or route
+      placeholder: /p/1, /api/stats, contracts/src/...
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari on iPhone 13, Chrome 1440 px desktop

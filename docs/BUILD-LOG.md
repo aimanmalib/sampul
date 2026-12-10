@@ -31,3 +31,4 @@ One dated line per build step (newest last).
   honest comparison with three other stock-gifting projects. Added a read-only Bankr skill for asking about packets, and the
   submission form text. Fixed: asking for a packet that does not exist now answers "not found" instead of a server error.
 - **9 Dec 2026** — Added a security policy and a changelog, and a one-line project description for the repository page.
+- **10 Dec 2026** — Added a contributing guide, a code of conduct, and issue and pull request templates.

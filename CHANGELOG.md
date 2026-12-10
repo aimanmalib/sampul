@@ -6,6 +6,7 @@ Sampul ships from `main`; each live deploy is a tag in `deploy/CURRENT_TAG` (com
 ## Unreleased
 
 - Security policy (`SECURITY.md`) and this changelog.
+- Contributing guide, code of conduct, and issue and pull request templates.
 
 ## 9 Dec 2026 — live on Base Sepolia
 
