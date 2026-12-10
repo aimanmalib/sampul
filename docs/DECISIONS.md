@@ -279,3 +279,18 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - `repo-lain` stays registered (planner, measured 10 Dec): the D148 public door only needs `gilap readme` rc 0, which held
   before (⚠1) and holds now (⚠0); removing the registration is not a command this project runs.
 - Way back: `git revert` of this commit (the warning returns as ⚠1 komuniti).
+
+## D16 — Submission form text follows the reviewed wording; no private repo links (10 Dec 2026, S9a)
+
+- `docs/hantar/BORANG.md`: One liner, Project Details, Core metrics and Support needed now carry the reviewed submission text
+  (planner #6977, round 4 review, Langkah 6 Sampul) word for word. Metrics are filled with today's `/api/stats` reading
+  (0 packets, 0 openings, 0 wallets from real wallets; 2 demo packets from the project wallet, shown apart); on submission
+  day only changed numbers and the date are replaced.
+- The repo is private until the submission gate opens it, so the three links to it (socials, test token list, repo field)
+  were removed: test tokens point to `https://sampul.sasateguh.com/api/config`, the "Github Repo / technical docs link" field
+  takes the verified source on Sourcify. A repo link is allowed only when `gh repo view` reports PUBLIC at fill time.
+- Guard: `scripts/semak-borang.mjs` (live visibility via `gh`; `--teks <file>` compares pasted fields with the reviewed text)
+  and `tests/borang.test.ts` (offline; a planted repo link turns it red). The old form gave 3 link problems and 3 wording
+  differences under the checker.
+- Final Partner stays Bankr: the coin task `k-65fb458c` is still open (K1 condition rc 1, 10 Dec 15:53 UTC).
+- Way back: `git revert` of this commit.

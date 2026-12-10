@@ -4,9 +4,9 @@ One section for each field of the final submission form, in the order the form a
 The form is filled once, in a browser, from the owner's own Google account, the same identity as the Apply form and X @aimanmalib_.
 This is a separate submission from Pegang: Sampul goes to the Meme and Community Economies track only.
 
-Values in braces, such as `{senders}`, are filled on submission day: counts from https://sampul.sasateguh.com/api/stats read that
-day, post links from the hand-lane task list, and the owner's legal name and Telegram handle from the owner's fact register. The
-owner's details are never stored in this file. Only numbers read that day go in; nothing is guessed.
+Values in braces, such as `{legal_name}`, are filled on submission day: post links from the hand-lane task list, and the
+owner's legal name and Telegram handle from the owner's fact register. The owner's details are never stored in this file. Counts
+are read from https://sampul.sasateguh.com/api/stats; only numbers read that day go in, nothing is guessed.
 
 A section that opens with a fenced block is pasted as written, line breaks kept; otherwise the first paragraph is the value and the
 rest is guidance for the person filling the form. `(empty)` means the field is left blank.
@@ -33,11 +33,11 @@ Sampul
 
 ## One liner
 
-Gift packets of test stock tokens on Base, shared as a link and sealed until a set time, so a family opens them together on Hari Raya morning or Chinese New Year eve and keeps the packet as a keepsake.
+Sampul sends gift packets of test stock tokens on Base Sepolia as one link. Each packet stays sealed until a set time, so a family opens it together on Hari Raya morning and keeps it as a keepsake.
 
 ## Project socials
 
-https://x.com/aimanmalib_ · https://github.com/aimanmalib/sampul
+https://x.com/aimanmalib_
 
 ## Builder Code
 
@@ -77,7 +77,7 @@ with no value, minted only into packets. Leave SPXCc and the empty "Other" box u
 ## Contract Address
 
 ```
-Base Sepolia (testnet): SampulPacket 0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5 (packets and keepsake NFTs, verified on Sourcify). Test share tokens: listed in https://github.com/aimanmalib/sampul/blob/main/config/sepolia.json. Not deployed on Base mainnet.
+Base Sepolia (testnet): SampulPacket 0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5 (packets and keepsake NFTs). Verified source: https://repo.sourcify.dev/84532/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5. Test share tokens and their addresses: https://sampul.sasateguh.com/api/config. Not deployed on Base mainnet.
 ```
 
 The form field is "App / Protocol Contract Address(es) on Base".
@@ -95,33 +95,31 @@ Optional field. Sampul has no token.
 ## Project Details
 
 ```
-(i) Who is the user, what problem do you solve?
-Families and friend groups in Malaysia who already give money in envelopes: duit raya at Hari Raya, angpau at Chinese New Year, packets at Deepavali, birthdays and graduations. Today a stock gift is a private transfer that arrives whenever someone presses send. Sampul makes it a shared moment: one packet, many people, opened at the same time.
+(i) Families in Malaysia already give money in envelopes. We call it duit raya at Hari Raya and angpau at Chinese New Year. A stock gift today is a private transfer that lands whenever someone presses send. Sampul turns it into a moment the family shares.
 
-(ii) What is unique about your build?
-A packet can be sealed until a set time and the contract refuses every opening before it, so a whole family opens on Hari Raya morning together. Shares are always equal, with no random split. Every opening mints a keepsake NFT with the festive design and greeting, and the album keeps it after the packet is empty. The app is in Malay and English. The sender signs once; the project relayer pays the gas, and the packet is still recorded under the sender's address. The opening key lives after # in the link and never reaches the server.
+(ii) A packet can be sealed until a set time. The contract refuses every opening before it, so the whole family opens on the same morning. Shares are equal, with no random split. Each opening mints a keepsake NFT with the festive design and greeting, and it stays in the album after the packet is empty. The sender signs once and our relayer pays the gas. The key that opens a packet sits after the # in the link, so it never reaches our server. The app is in Malay and English.
 
-(iii) What have you shipped and when?
-All shipped on 9 December 2026: the SampulPacket contract with tests at 100% line coverage, deployed on Base Sepolia and verified on Sourcify; a gas relay that adds our builder code to every transaction; the web app (make, open, album, stats) in Malay and English, tested in iPhone and desktop browsers; a live site at sampul.sasateguh.com; and a read-only Bankr skill. The dated build log is in the repo.
+(iii) I built it during the Quest, alone. 9 Dec: the SampulPacket contract with tests at 100% line coverage, deployed on Base Sepolia and verified on Sourcify. The same day the gas relay with our builder code went live, and so did the web app in Malay and English at sampul.sasateguh.com.
 
-(iv) How does your project integrate tokenized stocks and utilize them?
-A packet holds one stock token (NVDAc, AAPLc, TSLAc and six more), split equally across its places. On Base Sepolia these are test versions with no value. The contract takes any allowed ERC-20 share token, so it can hold Coinbase tokenized stocks on mainnet later as a configuration change; that step is outside this build.
+(iv) A packet holds one stock token, split equally across its places. On Base Sepolia these are test versions of nine stocks, such as NVDAc and TSLAc, with no value. The contract takes any allowed ERC-20 share token, so it can hold Coinbase tokenized stocks on mainnet later as a config change. That step is outside this build.
 ```
 
 ## Core metrics and analytics source
 
 ```
-Measured {measured_on} from the contract's events since block 69509807 (no database, no third-party analytics):
-- packets sent by real wallets: {packets}
-- openings by real wallets: {openings}
-- distinct senders: {senders}; distinct recipients: {recipients}; distinct wallets: {wallets}
-- volume: test tokens only, no value, so no volume in money
-Project wallets are left out of every count and listed by address; their demo packets are shown apart ({demo_packets} demo packets).
-Live counts: https://sampul.sasateguh.com/stats (JSON: https://sampul.sasateguh.com/api/stats)
-Chain source: https://base-sepolia.blockscout.com/address/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5?tab=logs
+Measured on 10 Dec 2026 from the contract's events since block 69509807, with no database and no third-party analytics:
+- packets sent by real wallets: 0
+- openings by real wallets: 0
+- distinct wallets: 0
+- volume: test tokens only, so there is no volume in money
+Project wallets are left out and listed by address. Their 2 demo packets are shown apart.
+Live counts: https://sampul.sasateguh.com/stats
+Chain source: https://base-sepolia.blockscout.com/address/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5
 ```
 
-Re-read `/api/stats` on submission day and fill every brace from it. Do not round, add or estimate.
+Numbers read from https://sampul.sasateguh.com/api/stats on 10 December 2026 (`packets`, `openings`, `wallets`, `demo.packets`;
+`senders` and `recipients` were 0 too). On submission day read it again and replace only the numbers and the date that changed; the
+sentences stay. Do not round, add or estimate.
 
 ## Live product URL
 
@@ -129,9 +127,11 @@ https://sampul.sasateguh.com
 
 ## Github Repo
 
-https://github.com/aimanmalib/sampul
+https://repo.sourcify.dev/84532/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5
 
-The form field is "Github Repo / technical docs link". The repo becomes public before submission.
+The form field is "Github Repo / technical docs link". The repo is private, so this field takes the contract's verified source on
+Sourcify. Put the GitHub repo URL here only if `gh repo view --json visibility` reports PUBLIC when the form is filled;
+`node scripts/semak-borang.mjs` refuses a repo link in this file while the repo is not public.
 
 ## X submission post
 
@@ -153,7 +153,7 @@ the submission post), as recorded in the hand-lane task list.
 
 ## Support needed
 
-Moving from testnet to Base mainnet with real Coinbase tokenized stocks: a review of the packet contract, guidance on which regions can receive stock gifts, and an introduction to Malaysian community groups who give packets at Hari Raya and Chinese New Year.
+Moving to Base mainnet with real Coinbase tokenized stocks. I need a review of the packet contract first. I would also like intros to Malaysian community groups that give packets at Hari Raya and Chinese New Year.
 
 The form field is "If you win, what support do you need the most in order to continue scaling your project?".
 

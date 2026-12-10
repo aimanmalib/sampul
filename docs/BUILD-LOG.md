@@ -32,3 +32,4 @@ One dated line per build step (newest last).
   submission form text. Fixed: asking for a packet that does not exist now answers "not found" instead of a server error.
 - **9 Dec 2026** — Added a security policy and a changelog, and a one-line project description for the repository page.
 - **10 Dec 2026** — Added a contributing guide, a code of conduct, and issue and pull request templates.
+- **10 Dec 2026** — Submission form text updated to the reviewed wording with today's counts; it no longer links the private repository, and a check guards that.

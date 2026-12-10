@@ -1,0 +1,33 @@
+// The submission form text (docs/hantar/BORANG.md) never links the private GitHub repo, and the checker that guards it
+// catches a planted link. Offline: visibility is passed in, not read from GitHub.
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+// @ts-expect-error plain ESM script without type declarations
+import { fieldBlock, repoLinkProblems, verbatimProblems } from "../scripts/semak-borang.mjs";
+
+const form = readFileSync(new URL("../docs/hantar/BORANG.md", import.meta.url), "utf8");
+
+describe("submission form text", () => {
+  it("has no link to the repo while it is private", () => {
+    expect(repoLinkProblems(form, "PRIVATE")).toEqual([]);
+    expect(form).not.toMatch(/github\.com\/aimanmalib\//i);
+  });
+  it("the checker flags a planted repo link unless the repo is public", () => {
+    const planted = `${form}\nhttps://github.com/aimanmalib/sampul/blob/main/config/sepolia.json\n`;
+    expect(repoLinkProblems(planted, "PRIVATE")).toHaveLength(1);
+    expect(repoLinkProblems(planted, "UNKNOWN")).toHaveLength(1);
+    expect(repoLinkProblems(planted, "PUBLIC")).toEqual([]);
+  });
+  it("fills the technical docs and partner fields with public pages", () => {
+    expect(fieldBlock(form, "Github Repo")).toMatch(/^https:\/\/repo\.sourcify\.dev\/84532\/0x[0-9a-fA-F]{40}$/);
+    expect(fieldBlock(form, "Contract Address")).toMatch(/https:\/\/sampul\.sasateguh\.com\/api\/config/);
+    expect(fieldBlock(form, "Final Partner")).toMatch(/^(Bankr|Feel\.cash)$/);
+  });
+  it("compares pasted fields with the reviewed text word for word", () => {
+    const reviewed = ["### Sampul — x", "", "**One liner** — n", "```", fieldBlock(form, "One liner"), "```", "",
+      "**Project Details** — n", "```", fieldBlock(form, "Project Details"), "```", "",
+      "**Support needed** — n", "```", fieldBlock(form, "Support needed"), "```", "", "### Other", ""].join("\n");
+    expect(verbatimProblems(form, reviewed)).toEqual([]);
+    expect(verbatimProblems(form, reviewed.replace("keepsake.", "souvenir."))).toEqual(['"One liner" differs from the reviewed text']);
+  });
+});
