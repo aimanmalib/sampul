@@ -137,7 +137,7 @@ Sourcify. Put the GitHub repo URL here only if `gh repo view --json visibility` 
 
 {submission_post_url}
 
-The form field is "Public X submission post URL tagging @buildonbase": the post made from `docs/hantar/POS-HANTAR.md` with the
+The form field is "Public X submission post URL tagging @buildonbase": the post made from `docs/hantar/pos-hantar.md` (version B of `POS-HANTAR.md`) with the
 demo video attached.
 
 ## Top 3 Build in Public progress posts

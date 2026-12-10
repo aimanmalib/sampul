@@ -1,7 +1,7 @@
 # Submission post on X (Sampul)
 
 Posted once from @aimanmalib_ on submission day, with the demo video attached directly (not a link). Re-read the counts that day;
-if `{senders}` is still 0, use version B. Both versions must pass `python3 ~/hackathon/entri.py pos 2026-stocks-maxxing-season semak <file>`.
+if `{senders}` is still 0, use version B. The post queued on 10 Dec 2026 (no real senders yet) is version B, in `pos-hantar.md`. Both versions must pass `python3 ~/hackathon/entri.py pos 2026-stocks-maxxing-season semak <file>`.
 
 ## Version A (real senders measured)
 

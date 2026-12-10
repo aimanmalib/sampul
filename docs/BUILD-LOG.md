@@ -35,3 +35,4 @@ One dated line per build step (newest last).
 - **10 Dec 2026** — Submission form text updated to the reviewed wording with today's counts; it no longer links the private repository, and a check guards that.
 - **10 Dec 2026** — The README opens with a two-minute path for judges and links a two-page judge pack (PDF) printed from live counts.
 - **10 Dec 2026** — A narrated 75-second demo video, built from captures of the live site: making a packet, the demo packet and its keepsake, its transaction on Base Sepolia, the stats, and how Sampul differs.
+- **10 Dec 2026** — The submission post with the demo video is written and queued for X; every post text is now checked against the X length limit, and two over-long texts were shortened.

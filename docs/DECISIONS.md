@@ -331,3 +331,17 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - Guard: `tests/video.test.ts` (60 to 90 s, 1920x1080, at most 200 words, scenes back to back, every line voiced and subtitled,
   limits and no-endorsement text, no banned words, capture is read-only and demo-only).
 - Way back: `git revert` of this commit; the MP4s can be deleted from the file drop.
+
+## D19 — Submission post on X queued with the demo video; every post source checked for length and tags (10 Dec 2026, S9d)
+
+- The submission post is queued in the hand lane as soon as the video exists (10 Dec), not on submission day, so the form can
+  carry its link with time to spare. The builder writes the text and the item; the hand lane posts from @aimanmalib_. The builder
+  does not post.
+- Text: version B of `docs/hantar/POS-HANTAR.md` in `docs/hantar/pos-hantar.md`, because `/api/stats` reported 0 real senders on
+  10 Dec (the demo packets from the project wallet are excluded) and the post must not claim usage it does not have.
+- Video: the version without music, attached directly, so the post needs no music credit (the music is CC BY 4.0).
+- Measured problem fixed: the two daily post sources were over the X limit (287 and 293 weighted characters, links count 23).
+  Both were shortened without changing any fact. Guard: `tests/x-posts.test.ts` (one text block per source, X weighted length
+  at most 280, only @buildonbase tagged, #StocksMaxxing, Base Sepolia named, no AI, incentive, trading, mainnet or backing wording;
+  red on the old texts).
+- Way back: `git revert` of this commit; the hand-lane item is set to `dilangkau` before it runs.
