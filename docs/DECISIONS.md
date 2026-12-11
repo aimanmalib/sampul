@@ -406,3 +406,15 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - Nothing was typed by hand; `--semak` exits 0 afterwards and `tests/posts.test.ts` still refuses any link outside the records.
 - No YouTube video exists for Sampul yet, so the README header link still opens the submission post (S10a changes it).
 - Way back: revert this commit; the lists go back to two posts.
+
+## D25 — The README header's demo link is rendered from the records too (11 Dec 2026, S10a)
+
+- The header link (first 25 lines of both READMEs) was the last post link typed by hand. It now sits in an inline block
+  (`<!-- video:start … -->`) that `scripts/salin-url.mjs` rewrites with the lists, from `docs/hantar/posts.json`.
+- Choice: the newest YouTube record (`youtube.json` key `sampul`, written by the hand lane) wins; until it exists the link opens
+  the submission post on X that carries the 75-second video, labelled "on X". The label always carries the length in seconds.
+- Measured 11 Dec 12:50 UTC: the YouTube record for Sampul is still empty (the upload task is waiting in the hand lane), so the
+  header keeps the X post. Re-running the script once the record lands swaps the link with no other edit (PELAN row S10a2).
+- `tests/posts.test.ts` checks the header link equals the record's choice, that a YouTube record replaces the X link, and that a
+  header link not in the record is caught and overwritten.
+- Way back: revert this commit; the header goes back to the typed X link.

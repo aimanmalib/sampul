@@ -5,6 +5,7 @@
 //   - the shared hand-lane folder (--j4, holds bip-urls.json and youtube.json): Sampul posts and videos made by the other lane.
 //  Output: docs/hantar/posts.json (the committed record), then the blocks rendered from it in README.md, README.ms.md and
 //  docs/hantar/BORANG.md. tests/posts.test.ts checks, offline, that every post link in those files comes from posts.json.
+//  The README header's demo link is rendered too: YouTube once the video record exists, until then the submission post on X.
 // Usage: node scripts/salin-url.mjs [--semak] [--tangan <tugasan.json>] [--j4 <dir>]
 //   --semak = write nothing; exit 1 when a file would change (the repo is behind the hand-lane records).
 import { execFileSync } from "node:child_process";
@@ -17,6 +18,9 @@ export const POSTS_FILE = "docs/hantar/posts.json";
 export const POST_URL = /https:\/\/(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+|https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/watch\?v=)[\w-]+|https:\/\/(?:www\.)?loom\.com\/share\/[\w-]+/g;
 export const START = "<!-- posts:start (written by scripts/salin-url.mjs from the hand-lane records; do not edit) -->";
 export const END = "<!-- posts:end -->";
+// The README header's demo link (first 25 lines) is a second block, inline in the header paragraph.
+export const VIDEO_START = "<!-- video:start (scripts/salin-url.mjs) -->";
+export const VIDEO_END = "<!-- video:end -->";
 const TOP = 3;
 
 const readJson = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null);
@@ -83,6 +87,25 @@ export function readmeBlock(posts, lang) {
   return [START, ...lines, END].join("\n");
 }
 
+/** The demo video for the README header: the newest YouTube/Loom video record, else the submission post carrying the video. */
+export function headerVideo(posts) {
+  const videos = posts.filter((p) => p.kind === "video" && p.videoSeconds);
+  if (videos.length) return { ...videos[videos.length - 1], onX: false };
+  const post = posts.find((p) => p.kind === "submission" && p.videoSeconds);
+  return post ? { ...post, onX: true } : null;
+}
+
+const HEADER = {
+  en: (v) => `▶︎ Demo video (${v.videoSeconds} s${v.onX ? ", on X" : ""})`,
+  ms: (v) => `▶︎ Video demo (${v.videoSeconds} s${v.onX ? ", di X" : ""})`,
+};
+
+/** The header block: the demo link and its separator, or nothing before any video exists. */
+export function videoBlock(posts, lang) {
+  const v = headerVideo(posts);
+  return VIDEO_START + (v ? `<a href="${v.url}">${HEADER[lang](v)}</a> · ` : "") + VIDEO_END;
+}
+
 /** Form field "Share your top 3 Build in Public progress Tweets": the first progress posts, then the submission post. */
 export function topPosts(posts) {
   const submission = posts.filter((p) => p.kind === "submission").slice(0, 1);
@@ -105,7 +128,12 @@ export function render(posts, files) {
     const a = text.indexOf(START);
     const b = text.indexOf(END);
     if (a < 0 || b < a) throw new Error(`${path}: no posts block`);
-    out[path] = text.slice(0, a) + readmeBlock(posts, lang) + text.slice(b + END.length);
+    let next = text.slice(0, a) + readmeBlock(posts, lang) + text.slice(b + END.length);
+    const va = next.indexOf(VIDEO_START);
+    const vb = next.indexOf(VIDEO_END);
+    if (va < 0 || vb < va) throw new Error(`${path}: no video block`);
+    next = next.slice(0, va) + videoBlock(posts, lang) + next.slice(vb + VIDEO_END.length);
+    out[path] = next;
   }
   const submission = posts.find((p) => p.kind === "submission")?.url ?? "{submission_post_url}";
   const top = topPosts(posts);

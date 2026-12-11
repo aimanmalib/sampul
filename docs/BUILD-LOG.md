@@ -42,3 +42,4 @@ One dated line per build step (newest last).
 - **10 Dec 2026** — Sampul's application to Stocks Maxxing Season was received (application form confirmation, 02:04 UTC).
 - **10 Dec 2026** — The READMEs gain a "Build in public" list and a link to the demo video post; the form's post fields are filled. Post links are copied from the posting records by a script, and a test refuses any post link typed by hand.
 - **11 Dec 2026** — The second progress post (11 Dec) is added to the Build in public lists and to the form's top three posts, copied from the posting record.
+- **11 Dec 2026** — The demo video link at the top of both READMEs is now written by the same copy script as the post lists: it opens the YouTube video once it is recorded, and the submission post with the video on X until then.
