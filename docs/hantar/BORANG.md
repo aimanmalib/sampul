@@ -107,7 +107,7 @@ Optional field. Sampul has no token.
 ## Core metrics and analytics source
 
 ```
-Measured on 10 Dec 2026 from the contract's events since block 69509807, with no database and no third-party analytics:
+Measured on 11 Dec 2026 at 12:54 UTC from the contract's events, blocks 69,509,807 to 70,358,987, with no database and no third-party analytics:
 - packets sent by real wallets: 0
 - openings by real wallets: 0
 - distinct wallets: 0
@@ -117,9 +117,9 @@ Live counts: https://sampul.sasateguh.com/stats
 Chain source: https://base-sepolia.blockscout.com/address/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5
 ```
 
-Numbers read from https://sampul.sasateguh.com/api/stats on 10 December 2026 (`packets`, `openings`, `wallets`, `demo.packets`;
-`senders` and `recipients` were 0 too). On submission day read it again and replace only the numbers and the date that changed; the
-sentences stay. Do not round, add or estimate.
+This block is written by `node scripts/traction.mjs` from `/api/stats` and the time of its synced block; the same reading is
+kept in `evidence/traction-<date>.md`. On submission day run it again (`--semak` exits 1 when the counts moved). Never type,
+round or estimate a number here.
 
 ## Live product URL
 

@@ -418,3 +418,14 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - `tests/posts.test.ts` checks the header link equals the record's choice, that a YouTube record replaces the X link, and that a
   header link not in the record is caught and overwritten.
 - Way back: revert this commit; the header goes back to the typed X link.
+
+## D26 — Traction is read by a script into a dated record and the form (11 Dec 2026, S10b)
+
+- `scripts/traction.mjs` reads `/api/stats` and the time of its `syncedTo` block, refuses an answer that does not list every
+  wallet in `config/project-wallets.json` as excluded, then writes `evidence/traction-<YYYYMMDD>.md` and the "Core metrics and
+  analytics source" block of `docs/hantar/BORANG.md`. `--semak` compares the counts only (the dated first line moves every block).
+- `apps/api/test/stats.test.ts` now drives every configured project wallet through sending and opening (both address cases)
+  and expects zero real counts; a sabotaged counter that drops the exclusion must make that check fail.
+- No outreach, reward or request for use is part of this step (quest rules §13, juri round 5 #11). Reach stays with the
+  posts and the shared message already made by the posting lane. The honest reading is 0 real wallets; it is shown as 0.
+- S10c re-runs the script on 12 Dec before the form text is frozen.
