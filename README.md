@@ -50,6 +50,7 @@ Every post about Sampul from [@aimanmalib_](https://x.com/aimanmalib_), dates in
 <!-- posts:start (written by scripts/salin-url.mjs from the hand-lane records; do not edit) -->
 - **10 Dec 2026**: [Progress post on X](https://x.com/aimanmalib_/status/2130846882700386609)
 - **10 Dec 2026**: [▶︎ Submission post on X with the 75-second demo video](https://x.com/aimanmalib_/status/2131083251293040645)
+- **11 Dec 2026**: [Progress post on X](https://x.com/aimanmalib_/status/2131212002949570881)
 <!-- posts:end -->
 
 ## Try it

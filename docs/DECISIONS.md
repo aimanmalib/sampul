@@ -397,3 +397,12 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
   has two lines; the 11 Dec progress post is added by running the script again when it is published.
 - No YouTube video exists for Sampul yet; the README header's play link opens the submission post, which carries the video.
 - Way back: delete the markers and the script; the form fields go back to placeholders filled by hand.
+
+## D24 — The 11 Dec progress post joins the lists by re-running the copy script (11 Dec 2026, S9e2)
+
+- The second progress post about Sampul (11 Dec, 02:18 UTC) is now in the posting records, so `node scripts/salin-url.mjs` was run
+  again. It added the post to `docs/hantar/posts.json`, to the "Build in public" list in both READMEs and to the form's "Top 3"
+  field, which now has three lines: the two progress posts, then the submission post with the demo video.
+- Nothing was typed by hand; `--semak` exits 0 afterwards and `tests/posts.test.ts` still refuses any link outside the records.
+- No YouTube video exists for Sampul yet, so the README header link still opens the submission post (S10a changes it).
+- Way back: revert this commit; the lists go back to two posts.

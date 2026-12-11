@@ -41,3 +41,4 @@ One dated line per build step (newest last).
 - **10 Dec 2026** — Sampul stays without its own coin: a stock-paired coin would be open to U.S. traders, which the quest puts out of scope.
 - **10 Dec 2026** — Sampul's application to Stocks Maxxing Season was received (application form confirmation, 02:04 UTC).
 - **10 Dec 2026** — The READMEs gain a "Build in public" list and a link to the demo video post; the form's post fields are filled. Post links are copied from the posting records by a script, and a test refuses any post link typed by hand.
+- **11 Dec 2026** — The second progress post (11 Dec) is added to the Build in public lists and to the form's top three posts, copied from the posting record.

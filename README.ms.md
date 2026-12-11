@@ -50,6 +50,7 @@ Setiap pos tentang Sampul dari [@aimanmalib_](https://x.com/aimanmalib_), tarikh
 <!-- posts:start (written by scripts/salin-url.mjs from the hand-lane records; do not edit) -->
 - **10 Dis 2026**: [Pos kemajuan di X](https://x.com/aimanmalib_/status/2130846882700386609)
 - **10 Dis 2026**: [▶︎ Pos hantar di X dengan video demo 75 saat](https://x.com/aimanmalib_/status/2131083251293040645)
+- **11 Dis 2026**: [Pos kemajuan di X](https://x.com/aimanmalib_/status/2131212002949570881)
 <!-- posts:end -->
 
 ## Cuba
