@@ -429,3 +429,11 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - No outreach, reward or request for use is part of this step (quest rules §13, juri round 5 #11). Reach stays with the
   posts and the shared message already made by the posting lane. The honest reading is 0 real wallets; it is shown as 0.
 - S10c re-runs the script on 12 Dec before the form text is frozen.
+
+## D27 — The header demo link moves to YouTube from the record (11 Dec 2026, S10a2)
+
+- The YouTube record for Sampul arrived (unlisted, 75 s). `node scripts/salin-url.mjs` alone rewrote the header link in
+  `README.md` / `README.ms.md` and added a `video` entry to `docs/hantar/posts.json`; nothing was typed by hand.
+- The form has no video field, so `docs/hantar/BORANG.md` keeps the submission post on X (the post carries the video).
+- `tests/posts.test.ts` built its YouTube case on the committed record, which now holds a video; the case now starts from the
+  X posts only, so it checks the fallback rule whatever the record holds (the old case failed on the new record).

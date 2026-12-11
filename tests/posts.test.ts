@@ -56,14 +56,16 @@ describe("published post links", () => {
   });
 
   it("a YouTube record replaces the X fallback in the header, and a header link not from the record is caught", () => {
+    // X posts only, so the case holds whether or not the real record already has a video.
+    const xPosts = posts.filter((p) => p.kind !== "video");
     const yt: Post = { kind: "video", url: "https://youtu.be/abcDEF12345", at: "2026-12-11T13:00:00Z", record: "youtube", videoSeconds: 76 };
-    const out = render([...posts, yt], files);
+    const out = render([...xPosts, yt], files);
     for (const f of ["README.md", "README.ms.md"]) {
       expect(out[f]).toContain('<a href="https://youtu.be/abcDEF12345">▶︎ ');
       expect(out[f]).toMatch(/▶︎ [^<]*\(76 s\)/);
       expect(out[f]).not.toContain(", on X)");
     }
-    expect(headerVideo(posts.filter((p) => p.kind !== "submission"))).toBeNull();
+    expect(headerVideo(xPosts.filter((p) => p.kind !== "submission"))).toBeNull();
     const sabotaged = file("README.md").replace(/(<!-- video:start[^>]*><a href=")[^"]+/, "$1https://youtu.be/notRecorded1");
     expect(render(posts, { ...files, "README.md": sabotaged })["README.md"]).toBe(files["README.md"]);
     expect(unrecorded(sabotaged, posts)).toEqual(["https://youtu.be/notRecorded1"]);
