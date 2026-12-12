@@ -91,7 +91,11 @@ describe("published post links", () => {
     const got: Post[] = collect({ tasks, bip, youtube: { sampul: [] } }, (m: string | undefined) => (m ? 75 : null));
     expect(got.map((p) => p.url.split("/").pop())).toEqual(["1", "9", "2", "3"]);
     expect(got.find((p) => p.kind === "submission")?.videoSeconds).toBe(75);
-    expect(topPosts(got).map((u: string) => u.split("/").pop())).toEqual(["1", "2", "9"]);
+    // Three progress posts: the newest three, newest first; the submission post is left out.
+    expect(topPosts(got).map((u: string) => u.split("/").pop())).toEqual(["3", "2", "1"]);
+    // Fewer than three: the progress posts there are, newest first, then the submission post.
+    const two = got.filter((p) => p.url !== "https://x.com/u/status/3");
+    expect(topPosts(two).map((u: string) => u.split("/").pop())).toEqual(["2", "1", "9"]);
     expect(topPosts([])).toEqual([]);
   });
 });

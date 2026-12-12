@@ -106,10 +106,11 @@ export function videoBlock(posts, lang) {
   return VIDEO_START + (v ? `<a href="${v.url}">${HEADER[lang](v)}</a> · ` : "") + VIDEO_END;
 }
 
-/** Form field "Share your top 3 Build in Public progress Tweets": the first progress posts, then the submission post. */
+/** Form field "Share your top 3 Build in Public progress Tweets": the newest progress posts first; while fewer than three
+ *  exist, the submission post fills the last place. `posts` is oldest first, as collect() returns it. */
 export function topPosts(posts) {
-  const submission = posts.filter((p) => p.kind === "submission").slice(0, 1);
-  const progress = posts.filter((p) => p.kind === "progress").slice(0, TOP - submission.length);
+  const progress = posts.filter((p) => p.kind === "progress").reverse().slice(0, TOP);
+  const submission = posts.filter((p) => p.kind === "submission").slice(0, TOP - progress.length);
   return [...progress, ...submission].map((p) => p.url);
 }
 

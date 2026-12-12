@@ -437,3 +437,16 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - The form has no video field, so `docs/hantar/BORANG.md` keeps the submission post on X (the post carries the video).
 - `tests/posts.test.ts` built its YouTube case on the committed record, which now holds a video; the case now starts from the
   X posts only, so it checks the fallback rule whatever the record holds (the old case failed on the new record).
+
+## D28 — Form numbers read again on 12 Dec; Top 3 posts newest first (12 Dec 2026, S10c)
+
+- `node scripts/traction.mjs` read `/api/stats` at 07:46 UTC (block 70,698,535): 0 packets, 0 openings and 0 wallets from outside
+  the project, 2 demo packets left out. The counts did not move since 11 Dec, so only the time and block changed in the form's
+  Core metrics, the README reading line and the new `evidence/traction-20261212.md`. The judge pack is not printed again: its
+  numbers are the same.
+- The form's "top 3 Build in Public" field now lists the newest progress posts first, and the submission post fills the last place
+  only while fewer than three exist. The old rule took the oldest two and the submission post, so the 12 Dec post would never
+  have reached the form. `tests/posts.test.ts` covers both cases; the old code fails it.
+- Final Partner stays Bankr with Token N/A: neither coin record on the owner's list is closed with an address (checked 07:47 UTC).
+- The reviewed texts of rounds 5 and 6 rewrite no Sampul form field, so One liner, Project Details and Support needed stay as
+  checked in S9a (unchanged since `27dfbb0`).

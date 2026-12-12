@@ -107,7 +107,7 @@ Optional field. Sampul has no token.
 ## Core metrics and analytics source
 
 ```
-Measured on 11 Dec 2026 at 12:54 UTC from the contract's events, blocks 69,509,807 to 70,358,987, with no database and no third-party analytics:
+Measured on 12 Dec 2026 at 07:46 UTC from the contract's events, blocks 69,509,807 to 70,698,535, with no database and no third-party analytics:
 - packets sent by real wallets: 0
 - openings by real wallets: 0
 - distinct wallets: 0
@@ -143,14 +143,14 @@ demo video attached.
 ## Top 3 Build in Public progress posts
 
 ```
-https://x.com/aimanmalib_/status/2130846882700386609
 https://x.com/aimanmalib_/status/2131212002949570881
+https://x.com/aimanmalib_/status/2130846882700386609
 https://x.com/aimanmalib_/status/2131083251293040645
 ```
 
-The form field is "Share your top 3 Build in Public progress Tweets": the first Sampul progress posts from @aimanmalib_, then the
-submission post. `node scripts/salin-url.mjs` copies them from the hand-lane records (`docs/hantar/posts.json`); fewer than three
-lines means fewer posts exist yet, so paste the lines that are there.
+The form field is "Share your top 3 Build in Public progress Tweets": the newest Sampul progress posts from @aimanmalib_ first;
+while fewer than three exist, the submission post fills the last place. `node scripts/salin-url.mjs` copies them from the hand-lane
+records (`docs/hantar/posts.json`); fewer than three lines means fewer posts exist yet, so paste the lines that are there.
 
 ## Support needed
 
