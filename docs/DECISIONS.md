@@ -500,3 +500,22 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - **Numbers.** `node scripts/traction.mjs` read `/api/stats` again (09:55 UTC, block 70,737,257): 0 packets, 0 openings,
   0 outside wallets, 2 demo packets excluded — unchanged; `traction.mjs --semak` rc 0.
 - Way back: revert this commit; the generated files are rewritten from the record on the next `salin-url.mjs` run.
+
+## D32 — Live check after deploy with two test phones that are project wallets (12 Dec 2026, S11b)
+
+- **What.** Two fixed phone keys live outside the repo (`~/.config/sampul/e2e-peranti-{a,b}.key`, mode 0600, never printed). Their
+  addresses are listed in `config/project-wallets.json` with role `device-test` (text in BM and EN under `stats.role.device-test`), so
+  every count in `/api/stats` leaves them out and the packet they make is a labelled demo (Rules §13). `scripts/live-flow.mjs` drives the
+  live site in WebKit iPhone 13: phone A makes a 1-place packet sealed about 2 minutes ahead, phone B sees it sealed, opens it after
+  the seal, and finds the keepsake in its album. It prints both transaction hashes.
+- **Guards.** The script refuses a key file others can read, a key whose address is not listed, and a live site that does not yet
+  exclude it (so it can only run after a deploy that lists the keys). It fails when any outside count (senders, recipients, wallets,
+  packets, openings) moves, and when the demo counts do not each move by one. `tests/live-flow.test.ts` covers the refusals and the count check.
+- **Measured.** Deploy `a6f2c24-202612121011` (rollback holder `7562f6b-202612092020`). Run 10:17–10:20 UTC: packet #3 made by
+  0x6c74…c190, tx `0x030814c3…75bd04` (block 70743817); opened by 0xB654…652B, tx `0xe7c8195f…67fd` (block 70744711), keepsake #4;
+  both Blockscout `ok`, input ends with the builder code suffix. `/api/stats` outside counts 0/0/0/0/0 before and after; demo 2/0 → 3/1.
+  The form's Core metrics block and the dated reading were read again at 10:21 UTC (block 70745191) so they list the new wallets.
+- **Why not a passkey or a fresh key per run.** A fresh key per run would leave unlisted wallets on the chain that later look like
+  outside users; fixed listed keys keep every run out of the counts by construction.
+- **Way back.** `bash deploy/deploy.sh --rollback`; removing the two entries from `config/project-wallets.json` would make their one
+  packet count as outside use, so they stay listed.

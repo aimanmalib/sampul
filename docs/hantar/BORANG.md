@@ -107,12 +107,12 @@ Optional field. Sampul has no token.
 ## Core metrics and analytics source
 
 ```
-Measured on 12 Dec 2026 at 09:55 UTC from the contract's events, blocks 69,509,807 to 70,737,257, with no database and no third-party analytics:
+Measured on 12 Dec 2026 at 10:21 UTC from the contract's events, blocks 69,509,807 to 70,745,191, with no database and no third-party analytics:
 - packets sent by real wallets: 0
 - openings by real wallets: 0
 - distinct wallets: 0
 - volume: test tokens only, so there is no volume in money
-Project wallets are left out and listed by address. Their 2 demo packets are shown apart.
+Project wallets are left out and listed by address. Their 3 demo packets are shown apart.
 Live counts: https://sampul.sasateguh.com/stats
 Chain source: https://base-sepolia.blockscout.com/address/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5
 ```
