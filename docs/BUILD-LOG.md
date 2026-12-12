@@ -47,3 +47,4 @@ One dated line per build step (newest last).
 - **11 Dec 2026** — The demo video is now on YouTube (75 s). The copy script moved the link at the top of both READMEs from the post on X to the video, and added it to the Build in public lists.
 - **12 Dec 2026** — Form numbers read again from the live stats at 07:46 UTC: still 0 packets and 0 openings from people outside the project, 2 demo packets left out. The form's top 3 posts field now lists the newest progress posts first.
 - **12 Dec 2026** — A packet can now be opened or made without a wallet: the phone keeps its own key and signs the same two messages a wallet would. The wallet button stays beside it. A contract test shows why a brand-new smart wallet could not be used instead.
+- **12 Dec 2026** — On a phone, the packet now sits beside its title so the open button is on the first screen without scrolling.

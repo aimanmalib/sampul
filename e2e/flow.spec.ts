@@ -79,6 +79,8 @@ test("without a wallet: make on one phone, open on another, keepsake in that pho
   const page = await a.newPage();
   await page.goto("/buat");
   await page.getByLabel("Boleh dibuka segera").check();
+  // A full-length greeting: the open button must still reach the first screen below it.
+  await page.getByLabel("Ucapan").fill("Selamat hari jadi, Mak Long! Semoga sihat selalu dan murah rezeki. Ini sedikit hadiah dari kami semua di KL.");
   // The wallet path stays visible beside the wallet-free button.
   await expect(page.getByRole("button", { name: "Guna dompet saya" })).toBeVisible();
   await expect(page.getByText("telefon ini menyimpan kunci Sampul sendiri")).toBeVisible();
@@ -94,6 +96,13 @@ test("without a wallet: make on one phone, open on another, keepsake in that pho
   const phoneB = await attachDevice(b, chain, PHONE_B);
   const p2 = await b.newPage();
   await p2.goto(new URL(link).pathname + new URL(link).hash);
+  // A first-time visitor on an iPhone 13 sees the open button without scrolling.
+  if (test.info().project.name === "webkit-iphone13") {
+    const box = await p2.getByRole("button", { name: "Buka di telefon ini" }).boundingBox();
+    const vh = p2.viewportSize()!.height;
+    await p2.screenshot({ path: `${shotDir}/sampul-webkit-iphone13-buka-skrin-pertama.png` });
+    expect(box && box.y + box.height).toBeLessThanOrEqual(vh);
+  }
   await p2.evaluate(() => scrollTo(0, document.body.scrollHeight));
   await expect(p2.getByRole("button", { name: "Guna dompet saya" })).toBeVisible();
   expect(await noOverflow(p2)).toBe(true);

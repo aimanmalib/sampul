@@ -477,3 +477,17 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
   test shares with no value, so a lost key costs nothing; a mainnet version would need a passkey wallet and an ERC-6492-aware
   contract.
 - Way back: set `device.storageKey` aside and remove the two buttons (one commit revert); the wallet path never depended on them.
+
+## D30 — Phone packet page: the open button on the first screen (12 Dec 2026, S11a fix)
+
+- **Problem (measured by review, WebKit iPhone 13).** On `/p/<id>#k=…` the packet art (viewBox 160 × 310, 240 px wide on a phone)
+  stacked above the title, so «Open on this phone» ended at y = 1081 px (BM) / 1050 px (EN): a first-time visitor saw only the
+  village strip and the top of the packet.
+- **Decision.** At ≤ 600 px the packet sits small (104 px column) beside the title and sender, and the info column dissolves into
+  the grid (`display: contents`); greeting, action, openers run full width beneath. The art's empty top band (70/160 of its width,
+  room for the rising card) overlaps the page padding instead of pushing content down, so the opening animation keeps its room.
+  The village strip drops to 132 px on phones. Desktop and tablet layout unchanged. Rejected: moving the action above the art
+  (the packet is the gift; it should be seen before the button) and shrinking the art alone (still below the fold with a greeting).
+- **Test.** `e2e/flow.spec.ts` (WebKit iPhone 13, new context, full 108-byte greeting): the button's bottom edge ≤ viewport height
+  before any scroll, plus a first-screen screenshot. Red on the old CSS (1108 px > 664 px viewport), green now (~610 px).
+- Way back: drop the `@media (max-width: 600px)` block after «.greeting { font-size: 20px; }» in `apps/web/src/styles.css`.

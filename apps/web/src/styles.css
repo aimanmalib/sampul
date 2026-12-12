@@ -118,6 +118,23 @@ img, svg, canvas { max-width: 100%; }
   .strip .kampung { height: 180px; }
   .greeting { font-size: 20px; }
 }
+/* Phone: the tall packet sits small beside the title, so the open button is on the first screen (iPhone 13, 844 px).
+   The info column dissolves into the grid; the art's empty top band (70/160 of its width, room for the rising card)
+   overlaps the page padding instead of pushing the content down. */
+@media (max-width: 600px) {
+  .strip .kampung { height: 132px; }
+  .page.packet { padding-top: calc(var(--u) * 5); }
+  .packet { grid-template-columns: minmax(0, 104px) minmax(0, 1fr); gap: 0 18px; align-items: start; }
+  .packet-info { display: contents; }
+  .packet-art { grid-column: 1; grid-row: 1 / span 2; width: 100%; margin: 0; }
+  .packet-art .envelope { margin-top: -43.75%; }
+  .packet-info > h1, .packet-info > .meta { grid-column: 2; }
+  .packet-info > h1 { align-self: end; }
+  .packet-info > .meta { align-self: start; flex-direction: column; gap: 2px; }
+  .packet-info > :not(h1):not(.meta) { grid-column: 1 / -1; }
+  .packet .greeting { margin-top: calc(var(--u) * 2); }
+  .packet .act, .packet .countdown, .packet .opened-note { margin-top: calc(var(--u) * 3); }
+}
 /* Opening: the card rises out of the packet, the flap settles back. Transform + opacity only. */
 .packet-art.opening .card { animation: rise 1.1s var(--ease) both; }
 .packet-art.opening .flap-back { animation: flap 0.6s var(--ease) both; transform-origin: 80px 0; }
