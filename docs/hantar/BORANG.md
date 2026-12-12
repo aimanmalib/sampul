@@ -107,7 +107,7 @@ Optional field. Sampul has no token.
 ## Core metrics and analytics source
 
 ```
-Measured on 12 Dec 2026 at 10:35 UTC from the contract's events, blocks 69,509,807 to 70,749,426, with no database and no third-party analytics:
+Measured on 12 Dec 2026 at 17:31 UTC from the contract's events, blocks 69,509,807 to 70,874,254, with no database and no third-party analytics:
 - packets sent by wallets outside the project: 0
 - openings by wallets outside the project: 0
 - distinct wallets: 0

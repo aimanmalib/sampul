@@ -537,3 +537,16 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
   no disclosure line. `--semak` rc 0. Three style findings in the form notes (em dash in the token field, two upper-case words) fixed
   so `gilap sumbang --gaya` passes on the whole file.
 - **Way back.** Revert the commit; the block text lives in `config/form.json`, so wording changes need no code.
+
+## D34 — Submitted to the Meme and Community Economies track (12 Dec 2026, S8)
+
+- **What happened.** The Sampul response was the third response in the owner's one hand-lane session for this event (Pegang, then
+  Sharefeed, then Sampul; one Google account). Submitted 2026-12-12 17:08:30 UTC; the page answered "Your final submission has been
+  received." The saved answers, read back from the response's own edit link, show Sampul · Meme and Community Economies · Bankr ·
+  Base Sepolia testnet. A receipt mail arrived for each of the three responses. Confirmation and saved-answer screenshots stay
+  outside the repo with the hand lane.
+- **One response per track.** This repo wrote no submit item of its own; the form was filled once, from `docs/hantar/BORANG.md` at
+  `4bd227f`. The event record now marks the Meme track as entered with this repo as its project.
+- **After submitting.** The metrics reading was refreshed at 17:31 UTC, block 70874254 (`node scripts/traction.mjs`): 0 packets,
+  0 openings, 0 wallets outside the project, 3 demo packets, so the disclosure line stays out. Same counts as the submitted text.
+- **Way back.** None needed for the submission itself; any edit to the response is an owner step through the edit link.
