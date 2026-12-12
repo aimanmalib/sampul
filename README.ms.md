@@ -22,7 +22,7 @@ Hadiah saham hari ini ialah pindahan yang sampai bila-bila masa, kepada seorang,
 1. Buka https://sampul.sasateguh.com/buat dan sambung mana-mana dompet di Base Sepolia. ETH ujian tidak diperlukan: projek membayar gas.
 2. Buat sampul, tandatangan sekali, dan buka pautannya dengan dompet kedua: anda mendapat bahagian yang sama dan NFT kenangan.
 3. Semak kontrak: SampulPacket [`0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5`](https://base-sepolia.blockscout.com/address/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5), sumbernya [disahkan di Sourcify](https://sourcify.dev/#/lookup/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5) (padanan tepat).
-4. Semak penggunaan sebenar di [/stats](https://sampul.sasateguh.com/stats). Pada 12 Disember 2026 jam 10:21 UTC (blok 70745191), `/api/stats`
+4. Semak penggunaan sebenar di [/stats](https://sampul.sasateguh.com/stats). Pada 12 Disember 2026 jam 10:35 UTC (blok 70749426), `/api/stats`
    membaca 0 pengirim, 0 penerima dan 0 sampul daripada orang di luar projek. 3 sampul demo milik projek ditolak dari semua kiraan
    ([bacaan bertarikh](evidence/traction-20261212.md)).
 

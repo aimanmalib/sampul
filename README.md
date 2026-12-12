@@ -22,7 +22,7 @@ stock gift today is a transfer that lands whenever it lands, to one person, and 
 1. Open https://sampul.sasateguh.com/buat and connect any wallet on Base Sepolia. No test ETH is needed: the project pays the gas.
 2. Make a packet, sign once, and open its link in a second wallet: you get an equal share and a keepsake NFT.
 3. Check the contract: SampulPacket [`0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5`](https://base-sepolia.blockscout.com/address/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5), source [verified on Sourcify](https://sourcify.dev/#/lookup/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5) (exact match).
-4. Check real use on [/stats](https://sampul.sasateguh.com/stats). On 12 December 2026 at 10:21 UTC (block 70745191), `/api/stats` read 0 senders,
+4. Check real use on [/stats](https://sampul.sasateguh.com/stats). On 12 December 2026 at 10:35 UTC (block 70749426), `/api/stats` read 0 senders,
    0 recipients and 0 packets from people outside the project. The project's own 3 demo packets are left out of every count
    ([dated reading](evidence/traction-20261212.md)).
 

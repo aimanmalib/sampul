@@ -519,3 +519,21 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
   outside users; fixed listed keys keep every run out of the counts by construction.
 - **Way back.** `bash deploy/deploy.sh --rollback`; removing the two entries from `config/project-wallets.json` would make their one
   packet count as outside use, so they stay listed.
+
+## D33 — Form metrics block from config, «Who these are» only when true, Live URL in English (12 Dec 2026)
+
+- **What.** `scripts/traction.mjs` now renders the form's "Core metrics and analytics source" block from `config/form.json`
+  (the reviewed §6-C wording of the round-7 pre-submission review, word for word), writes "Live product URL" as
+  `config/app.json url` + `/?lang=` + `config/form.json liveUrlLang` (`https://sampul.sasateguh.com/?lang=en`, so judges land
+  on English), and gains `--form-block --out <file>`, which writes the block alone to a file outside the repo for the hand lane
+  that fills the form. A path inside the repo is refused before anything is written.
+- **The disclosure line.** "Who these are: I made the first packet myself…" goes in only when BOTH hold: the owner's own-phone
+  packet item (`ownerPacket` in `config/form.json`) is closed on the owner's list, AND `/api/stats` counts at least one opening by a
+  wallet outside the project. Either missing = the line is left out (`shouldDisclose`; `tests/traction.test.ts` covers both
+  branches and goes red when either condition is dropped). A checker that is not installed (CI) counts as not done.
+- **Wording change.** "real wallets" → "wallets outside the project" in the form block (the reviewed text). The demo count stays a
+  live number (`{demoPackets}`; the review text froze it at 2, the chain now shows 3).
+- **Measured.** 10:35 UTC, block 70749426: 0 packets, 0 openings, 0 wallets outside the project, 3 demo packets; owner item open →
+  no disclosure line. `--semak` rc 0. Three style findings in the form notes (em dash in the token field, two upper-case words) fixed
+  so `gilap sumbang --gaya` passes on the whole file.
+- **Way back.** Revert the commit; the block text lives in `config/form.json`, so wording changes need no code.

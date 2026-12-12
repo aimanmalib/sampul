@@ -55,7 +55,7 @@ Meme and Community Economies
 
 Bankr
 
-Sampul ships a read-only Bankr skill in `content/bankr/sampul/` (catalog format: SKILL.md, catalog.json, logo.svg), offered to the
+Sampul ships a read-only Bankr skill in `content/bankr/sampul/` (catalog format: `SKILL.md`, `catalog.json`, `logo.svg`), offered to the
 BankrBot/skills catalog in pull request https://github.com/BankrBot/skills/pull/919. Sampul has no coin, so no other partner applies. Pick "Feel.cash" instead
 only if the owner has launched a Sampul coin there by submission day and its address is recorded.
 
@@ -84,7 +84,7 @@ The form field is "App / Protocol Contract Address(es) on Base".
 
 ## Project token and pool
 
-N/A — no coin launched; Sampul is a gifting app on Base Sepolia.
+N/A. No coin launched; Sampul is a gifting app on Base Sepolia.
 
 ## Token launch date
 
@@ -107,9 +107,9 @@ Optional field. Sampul has no token.
 ## Core metrics and analytics source
 
 ```
-Measured on 12 Dec 2026 at 10:21 UTC from the contract's events, blocks 69,509,807 to 70,745,191, with no database and no third-party analytics:
-- packets sent by real wallets: 0
-- openings by real wallets: 0
+Measured on 12 Dec 2026 at 10:35 UTC from the contract's events, blocks 69,509,807 to 70,749,426, with no database and no third-party analytics:
+- packets sent by wallets outside the project: 0
+- openings by wallets outside the project: 0
 - distinct wallets: 0
 - volume: test tokens only, so there is no volume in money
 Project wallets are left out and listed by address. Their 3 demo packets are shown apart.
@@ -123,14 +123,14 @@ round or estimate a number here.
 
 ## Live product URL
 
-https://sampul.sasateguh.com
+https://sampul.sasateguh.com/?lang=en
 
 ## Github Repo
 
 https://repo.sourcify.dev/84532/0xBE82C5CEE5504d1C4D9BF819cC2f1f9811aA5BA5
 
 The form field is "Github Repo / technical docs link". The repo is private, so this field takes the contract's verified source on
-Sourcify. Put the GitHub repo URL here only if `gh repo view --json visibility` reports PUBLIC when the form is filled;
+Sourcify. Put the GitHub repo URL here only if `gh repo view --json visibility` reports `PUBLIC` when the form is filled;
 `node scripts/semak-borang.mjs` refuses a repo link in this file while the repo is not public.
 
 ## X submission post

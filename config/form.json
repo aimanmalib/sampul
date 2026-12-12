@@ -1,0 +1,24 @@
+{
+  "_note": "Submission form text written by scripts/traction.mjs into docs/hantar/BORANG.md (and, with --form-block --out, into a file outside the repo for the hand lane). Change wording here, not in code. Placeholders in {braces} are filled from the live /api/stats reading and config/app.json.",
+  "liveUrlLang": "en",
+  "coreMetrics": {
+    "lines": [
+      "Measured on {date} at {time} UTC from the contract's events, blocks {deployBlock} to {block}, with no database and no third-party analytics:",
+      "- packets sent by wallets outside the project: {packets}",
+      "- openings by wallets outside the project: {openings}",
+      "- distinct wallets: {wallets}",
+      "- volume: test tokens only, so there is no volume in money",
+      "{whoTheseAre}",
+      "Project wallets are left out and listed by address. Their {demoPackets} demo packets are shown apart.",
+      "Live counts: {statsUrl}",
+      "Chain source: {chainUrl}"
+    ],
+    "whoTheseAre": "Who these are: I made the first packet myself, from my own phone, and sent the link to my family and friends in Malaysia on 12 Dec. I asked each of them to open it once, on their own phone. No opening came from a script or from a project wallet.",
+    "_whoNote": "The «Who these are» line is written only when BOTH are true: the owner's own-phone packet item is closed on the owner's list (ownerPacket below) AND at least one opening by a wallet outside the project is counted. Otherwise the line is left out."
+  },
+  "ownerPacket": {
+    "entry": "2026-stocks-maxxing-season",
+    "item": "k-bf7c2ae2",
+    "checker": "~/ops/autopilot/flag_realiti.py"
+  }
+}
