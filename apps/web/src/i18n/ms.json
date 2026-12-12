@@ -196,7 +196,8 @@
     "role": {
       "relayer": "Relayer Sampul: membayar gas, memasang kontrak dan menghantar sampul demo berlabel",
       "deployer": "Pemasang kontrak",
-      "demo": "Penghantar sampul demo"
+      "demo": "Penghantar sampul demo",
+      "device-test": "Telefon ujian: kunci telefon yang dipakai semakan hidup selepas setiap deploy"
     }
   }
 }

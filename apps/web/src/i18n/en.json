@@ -196,7 +196,8 @@
     "role": {
       "relayer": "Sampul relayer: pays gas, deploys the contract and sends the labelled demo packets",
       "deployer": "Contract deployer",
-      "demo": "Demo packet sender"
+      "demo": "Demo packet sender",
+      "device-test": "Test phone: the phone key used by the live check after each deploy"
     }
   }
 }
