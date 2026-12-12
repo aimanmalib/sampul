@@ -491,3 +491,12 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - **Test.** `e2e/flow.spec.ts` (WebKit iPhone 13, new context, full 108-byte greeting): the button's bottom edge ≤ viewport height
   before any scroll, plus a first-screen screenshot. Red on the old CSS (1108 px > 664 px viewport), green now (~610 px).
 - Way back: drop the `@media (max-width: 600px)` block after «.greeting { font-size: 20px; }» in `apps/web/src/styles.css`.
+
+## D31 — 12 Dec progress post copied into the form and README (12 Dec 2026, S10c2)
+
+- **What.** The 12 Dec Sampul progress post (x.com/aimanmalib_/status/2131660776524177575, sent 08:01 UTC) was recorded in the
+  shared post record; `node scripts/salin-url.mjs` wrote it into README EN/BM, `docs/hantar/posts.json` and the form's Top 3 field
+  (newest first: 12 Dec, 11 Dec, 10 Dec progress posts — the submission post now drops out, per D28). No hand edits.
+- **Numbers.** `node scripts/traction.mjs` read `/api/stats` again (09:55 UTC, block 70,737,257): 0 packets, 0 openings,
+  0 outside wallets, 2 demo packets excluded — unchanged; `traction.mjs --semak` rc 0.
+- Way back: revert this commit; the generated files are rewritten from the record on the next `salin-url.mjs` run.

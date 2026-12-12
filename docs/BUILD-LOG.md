@@ -48,3 +48,4 @@ One dated line per build step (newest last).
 - **12 Dec 2026** — Form numbers read again from the live stats at 07:46 UTC: still 0 packets and 0 openings from people outside the project, 2 demo packets left out. The form's top 3 posts field now lists the newest progress posts first.
 - **12 Dec 2026** — A packet can now be opened or made without a wallet: the phone keeps its own key and signs the same two messages a wallet would. The wallet button stays beside it. A contract test shows why a brand-new smart wallet could not be used instead.
 - **12 Dec 2026** — On a phone, the packet now sits beside its title so the open button is on the first screen without scrolling.
+- **12 Dec 2026** — The 12 Dec progress post is now in the README post list and leads the form's top 3 posts field. Form numbers read again at 09:55 UTC: still 0 packets and 0 openings from people outside the project.

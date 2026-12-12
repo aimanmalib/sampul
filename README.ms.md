@@ -53,6 +53,7 @@ Setiap pos tentang Sampul dari [@aimanmalib_](https://x.com/aimanmalib_), tarikh
 - **10 Dis 2026**: [▶︎ Pos hantar di X dengan video demo 75 saat](https://x.com/aimanmalib_/status/2131083251293040645)
 - **11 Dis 2026**: [Pos kemajuan di X](https://x.com/aimanmalib_/status/2131212002949570881)
 - **11 Dis 2026**: [▶︎ Video demo (75 s)](https://youtu.be/JZS4QBe5d1w)
+- **12 Dis 2026**: [Pos kemajuan di X](https://x.com/aimanmalib_/status/2131660776524177575)
 <!-- posts:end -->
 
 ## Cuba
