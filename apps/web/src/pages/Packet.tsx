@@ -1,9 +1,10 @@
 // /p/:id — one packet. The kampung strip shows one window per share, lit for each opening on chain. While sealed, the
 // countdown runs to the shared second; after it, the holder of the link key opens one share with a wallet signature.
 import { useCallback, useEffect, useState } from "react";
-import type { Address } from "viem";
+import type { Address, Hex } from "viem";
 import { ApiError, api, type PacketView } from "../api.js";
 import { Link, short, useApp } from "../app.js";
+import { deviceAddress, deviceKey, readDeviceKey, signOpenAsDevice } from "../device.js";
 import { linkKeyFromHash, signClaim } from "../sign.js";
 import { Envelope } from "../ui/Envelope.js";
 import { Kampung } from "../ui/Kampung.js";
@@ -18,7 +19,8 @@ export function Packet({ id }: { id: string }) {
   const [missing, setMissing] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [mine, setMine] = useState<{ amount: string; symbol: string } | null>(null);
+  const [mine, setMine] = useState<{ who: Address; device: boolean } | null>(null);
+  const [devKey, setDevKey] = useState(() => readDeviceKey(c.device.storageKey));
   const now = useNow();
   const key = linkKeyFromHash(location.hash);
 
@@ -42,23 +44,27 @@ export function Packet({ id }: { id: string }) {
   const sealed = nowSec < view.sealedUntil;
   const expired = nowSec >= view.expiresAt;
   const full = view.opened >= view.slots;
-  const me = wallet.address?.toLowerCase();
-  const isCreator = me === view.creator.toLowerCase();
-  const opened = !!me && view.opens.some((o) => o.recipient.toLowerCase() === me);
-  const showOpen = !!mine || opened;
+  // Who "you" are on this page: the connected wallet and/or the key this phone keeps for wallet-free use.
+  const devAddr = devKey ? deviceAddress(devKey) : null;
+  const mineAll = [wallet.address, devAddr].filter((a): a is Address => !!a).map((a) => a.toLowerCase());
+  const isCreator = mineAll.includes(view.creator.toLowerCase());
+  const openedBy = view.opens.find((o) => mineAll.includes(o.recipient.toLowerCase()));
+  const showOpen = !!mine || !!openedBy;
+  const albumOf = mine?.who ?? openedBy?.recipient ?? wallet.address ?? devAddr;
+  const onDevice = mine ? mine.device : !!openedBy && openedBy.recipient.toLowerCase() === devAddr?.toLowerCase();
 
-  const open = async () => {
-    if (!wagmi || !wallet.address || !key || !c.packet) return;
+  const openAs = async (who: Address, device: boolean, signRecipient: (pid: bigint, deadline: bigint) => Promise<Hex>) => {
+    if (!key || !c.packet) return;
     setBusy(true);
     setErr(null);
     try {
       const pid = BigInt(view.id);
       const deadline = BigInt(Math.floor(Date.now() / 1000) + Math.max(1, c.limits.signatureDeadlineMinutes - 1) * 60);
-      const recipientSig = await signOpen(wagmi, c, wallet.address, pid, deadline);
-      const linkSig = await signClaim(key, c.chainId, c.packet, pid, wallet.address as Address);
-      await api.relayClaim({ packetId: view.id, recipient: wallet.address, deadline: deadline.toString(), linkSig, recipientSig });
-      setMine({ amount: view.amountPerSlotDisplay, symbol });
-      setView({ ...view, opened: view.opened + 1, opens: [...view.opens, { recipient: wallet.address, keepsakeId: "", tx: "" }] });
+      const recipientSig = await signRecipient(pid, deadline);
+      const linkSig = await signClaim(key, c.chainId, c.packet, pid, who);
+      await api.relayClaim({ packetId: view.id, recipient: who, deadline: deadline.toString(), linkSig, recipientSig });
+      setMine({ who, device });
+      setView({ ...view, opened: view.opened + 1, opens: [...view.opens, { recipient: who, keepsakeId: "", tx: "" }] });
       setTimeout(load, 4000);
     } catch (e) {
       setErr(e instanceof ApiError ? e.code : walletErrorCode(e));
@@ -66,14 +72,26 @@ export function Packet({ id }: { id: string }) {
       setBusy(false);
     }
   };
+  const open = () => {
+    if (!wagmi || !wallet.address) return;
+    const who = wallet.address as Address;
+    return openAs(who, false, (pid, deadline) => signOpen(wagmi, c, who, pid, deadline));
+  };
+  const openHere = () => {
+    if (!c.packet) return;
+    const k = deviceKey(c.device.storageKey);
+    setDevKey(k);
+    const packet = c.packet;
+    return openAs(deviceAddress(k), true, (pid, deadline) => signOpenAsDevice(k, c.chainId, packet, pid, deadline));
+  };
 
   let status;
   if (showOpen) {
     status = (
       <div className="opened-note" role="status">
-        <h2 className="h3">{t("packet.openedTitle", { amount: view.amountPerSlotDisplay, symbol })}</h2>
+        <h2 className="h3">{t(onDevice ? "packet.openedTitleDevice" : "packet.openedTitle", { amount: view.amountPerSlotDisplay, symbol })}</h2>
         <p>{t("packet.openedLede")}</p>
-        <Link to={`/w/${wallet.address}`} className="btn alt">
+        <Link to={`/w/${albumOf}`} className="btn alt">
           {t("packet.seeAlbum")}
         </Link>
       </div>
@@ -104,7 +122,13 @@ export function Packet({ id }: { id: string }) {
             <WalletChip />
           </>
         ) : (
-          <ConnectButton />
+          <>
+            <button type="button" className="btn main big" onClick={() => void openHere()} disabled={busy}>
+              {busy ? t("packet.opening") : t("packet.openHere")}
+            </button>
+            <ConnectButton alt label={t("common.useWallet")} />
+            <p className="hint device-note">{t("common.deviceNote")}</p>
+          </>
         )}
         {err && (
           <p className="err" role="alert">

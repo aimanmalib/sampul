@@ -2,8 +2,10 @@
 // Create terms; the server relays them (gas paid by Sampul). The link key is made here and only leaves inside the link.
 import { useMemo, useState, type FormEvent } from "react";
 import { formatUnits, parseUnits, type Address } from "viem";
+import type { CreateTerms } from "../../../api/src/eip712.js";
 import { ApiError, api } from "../api.js";
 import { Link, useApp } from "../app.js";
+import { deviceAddress, deviceKey, signCreateAsDevice } from "../device.js";
 import { buildTerms, byteLength, createBody, newLinkKey, randomNonce, shareLink } from "../sign.js";
 import { Envelope } from "../ui/Envelope.js";
 import { ShareActions } from "../ui/Share.js";
@@ -63,16 +65,22 @@ export function Create() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!wagmi || !wallet.address || !valid || !stock?.address) return;
+    if (!valid || !stock?.address) return;
     setErr(null);
-    if (!c.relay) return setErr(c.packet ? "relay_off" : "not_live");
+    if (!c.relay || !c.packet) return setErr(c.packet ? "relay_off" : "not_live");
+    // A connected wallet signs; without one, this phone's own key does (device.ts).
+    const packet = c.packet;
+    const dk = wallet.address ? null : deviceKey(c.device.storageKey);
+    const creator = (dk ? deviceAddress(dk) : wallet.address) as Address;
+    const signWith = dk ? (t2: CreateTerms) => signCreateAsDevice(dk, c.chainId, packet, t2) : wagmi ? (t2: CreateTerms) => signCreate(wagmi, c, t2) : null;
+    if (!signWith) return;
     const link = newLinkKey();
     const now = Math.floor(Date.now() / 1000);
     const form = { share: stock.address, amount, slots, design, sealedUntil: sealed ? sealSec : 0, expiryDays, message };
-    const terms = buildTerms(form, wallet.address as Address, link.address, c.decimals, now, L.signatureDeadlineMinutes, randomNonce());
+    const terms = buildTerms(form, creator, link.address, c.decimals, now, L.signatureDeadlineMinutes, randomNonce());
     try {
       setPhase({ k: "signing" });
-      const sig = await signCreate(wagmi, c, terms);
+      const sig = await signWith(terms);
       setPhase({ k: "sending" });
       const r = await api.relayCreate(createBody(terms, message, sig));
       setPhase({ k: "done", id: r.packetId, link: shareLink(location.origin, r.packetId, link.key), tx: r.txHash });
@@ -207,7 +215,13 @@ export function Create() {
                 <WalletChip />
               </>
             ) : (
-              <ConnectButton />
+              <>
+                <button className="btn main" type="submit" disabled={!valid || busy}>
+                  {phase.k === "signing" ? t("create.signing") : phase.k === "sending" ? t("create.sending") : t("create.makeHere")}
+                </button>
+                <ConnectButton alt label={t("common.useWallet")} />
+                <p className="hint device-note">{t("common.deviceNote")}</p>
+              </>
             )}
             {errKey && (
               <p className="err" role="alert">

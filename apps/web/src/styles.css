@@ -105,6 +105,7 @@ img, svg, canvas { max-width: 100%; }
 .countdown small { color: var(--mute); font-size: 14px; }
 .act { margin-top: calc(var(--u) * 4); display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .act .err { flex-basis: 100%; }
+.act .device-note, .submit .device-note { flex-basis: 100%; max-width: 46ch; margin-top: 0; }
 .opened-note { margin-top: calc(var(--u) * 4); padding: 20px; border-radius: var(--radius); background: var(--soft); max-width: 46ch; }
 .opened-note p { margin: 6px 0 16px; }
 .openers { margin-top: calc(var(--u) * 6); padding-top: calc(var(--u) * 3); border-top: 1px solid var(--line); }

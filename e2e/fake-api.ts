@@ -31,6 +31,7 @@ export const config = {
   deployBlock: 100,
   home: app.home,
   relay: true,
+  device: app.device,
   stocks: stocksFile.stocks.map((s: object, i: number) => ({ ...s, address: addr(0x1000 + i) })),
   designs: designsFile.designs,
 };
@@ -234,6 +235,13 @@ export async function attach(context: BrowserContext, chain: FakeChain, key: Hex
     };
   });
   return account.address;
+}
+
+/** Wallet-free browser: only the fake API, no window.ethereum; the phone's own key is seeded into localStorage. */
+export async function attachDevice(context: BrowserContext, chain: FakeChain, key: Hex) {
+  await context.route("**/api/**", (r) => chain.handle(r));
+  await context.addInitScript(([name, k]) => localStorage.setItem(name!, k!), [app.device.storageKey as string, key]);
+  return privateKeyToAccount(key).address;
 }
 
 /** No horizontal overflow on the page (WebKit phone and 320 px are the ones that bite). */

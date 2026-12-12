@@ -1,10 +1,12 @@
 // Make a packet -> open it from another wallet with the shared link -> the keepsake shows in the album.
 // Every signature is checked by the fake API (e2e/fake-api.ts). Screens are captured for review on every project.
 import { expect, test, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
-import { attach, FakeChain, noOverflow } from "./fake-api.js";
+import { attach, attachDevice, FakeChain, noOverflow } from "./fake-api.js";
 
 const CREATOR = `0x${"11".repeat(32)}` as const;
 const OPENER = `0x${"22".repeat(32)}` as const;
+const PHONE_A = `0x${"33".repeat(32)}` as const;
+const PHONE_B = `0x${"44".repeat(32)}` as const;
 const shotDir = process.env.AUTOPILOT_BUKTI_DIR ?? "test-results/shots";
 
 async function shot(page: Page, name: string) {
@@ -17,7 +19,7 @@ const newContext = (browser: Browser, baseURL: string | undefined) =>
   browser.newContext({ ...(test.info().project.use as BrowserContextOptions), baseURL: baseURL ?? "" });
 
 async function connect(page: Page) {
-  await page.getByRole("button", { name: /Sambung dompet|Connect wallet/ }).click();
+  await page.getByRole("button", { name: /Sambung dompet|Connect wallet|Guna dompet saya|Use my wallet/ }).click();
   const list = page.locator(".wallets button");
   if (await list.count()) await list.first().click();
 }
@@ -66,6 +68,49 @@ test("make, open with the link, see the keepsake", async ({ browser, baseURL }) 
   await expect(p2.locator(".keeps li")).toHaveCount(1);
   expect(await noOverflow(p2)).toBe(true);
   await shot(p2, "album");
+  await a.close();
+  await b.close();
+});
+
+test("without a wallet: make on one phone, open on another, keepsake in that phone's album", async ({ browser, baseURL }) => {
+  const chain = new FakeChain();
+  const a = await newContext(browser, baseURL);
+  const maker = await attachDevice(a, chain, PHONE_A);
+  const page = await a.newPage();
+  await page.goto("/buat");
+  await page.getByLabel("Boleh dibuka segera").check();
+  // The wallet path stays visible beside the wallet-free button.
+  await expect(page.getByRole("button", { name: "Guna dompet saya" })).toBeVisible();
+  await expect(page.getByText("telefon ini menyimpan kunci Sampul sendiri")).toBeVisible();
+  expect(await noOverflow(page)).toBe(true);
+  await shot(page, "buat-telefon");
+  await page.getByRole("button", { name: "Buat di telefon ini" }).click();
+  await expect(page.getByRole("heading", { name: "Sampul #1 sudah dimeterai." })).toBeVisible();
+  expect(chain.errors).toEqual([]);
+  expect(chain.packets.get("1")!.terms.creator).toBe(maker);
+  const link = await page.locator(".linkbox").inputValue();
+
+  const b = await newContext(browser, baseURL);
+  const phoneB = await attachDevice(b, chain, PHONE_B);
+  const p2 = await b.newPage();
+  await p2.goto(new URL(link).pathname + new URL(link).hash);
+  await p2.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await expect(p2.getByRole("button", { name: "Guna dompet saya" })).toBeVisible();
+  expect(await noOverflow(p2)).toBe(true);
+  await shot(p2, "buka-telefon");
+  await p2.getByRole("button", { name: "Buka di telefon ini" }).click();
+  await expect(p2.getByRole("heading", { name: /kini disimpan di telefon ini/ })).toBeVisible();
+  expect(chain.errors).toEqual([]);
+  expect(chain.packets.get("1")!.opens.map((o) => o.recipient)).toEqual([phoneB]);
+
+  // The key survives a reload: the page still knows this phone opened it.
+  await p2.reload();
+  await expect(p2.getByRole("heading", { name: /kini disimpan di telefon ini/ })).toBeVisible();
+  await p2.getByRole("link", { name: "Lihat album anda" }).click();
+  await expect(p2.getByRole("heading", { name: "Album anda" })).toBeVisible();
+  await expect(p2.locator(".keeps li")).toHaveCount(1);
+  expect(await noOverflow(p2)).toBe(true);
+  await shot(p2, "album-telefon");
   await a.close();
   await b.close();
 });

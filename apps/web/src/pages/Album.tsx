@@ -6,17 +6,22 @@ import { ApiError, api, type Album as AlbumData } from "../api.js";
 import { Link, short, useApp } from "../app.js";
 import { Envelope } from "../ui/Envelope.js";
 import { formatWhen } from "../ui/time.js";
+import { deviceAddress, readDeviceKey } from "../device.js";
 import { ConnectButton } from "../ui/Wallet.js";
 
 export function Album({ address }: { address: string | null }) {
-  const { t, lang, wallet, design, go } = useApp();
+  const { t, lang, wallet, design, go, cfg } = useApp();
+  const devKey = cfg ? readDeviceKey(cfg.device.storageKey) : null;
+  const devAddr = devKey ? deviceAddress(devKey) : null;
   const [data, setData] = useState<AlbumData | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const valid = address !== null && isAddress(address, { strict: false });
 
   useEffect(() => {
-    if (!address && wallet.address) go(`/w/${wallet.address}`);
-  }, [address, wallet.address, go]);
+    // The wallet's album first; without one, the album of the key this phone keeps (wallet-free opens).
+    const mine = wallet.address ?? devAddr;
+    if (!address && mine) go(`/w/${mine}`);
+  }, [address, wallet.address, devAddr, go]);
 
   useEffect(() => {
     if (!valid) return;
@@ -35,7 +40,7 @@ export function Album({ address }: { address: string | null }) {
   if (err) return <p className="state wrap">{t(`error.${err}`)}</p>;
   if (!data) return <p className="state wrap">{t("common.loading")}</p>;
 
-  const own = wallet.address?.toLowerCase() === data.address.toLowerCase();
+  const own = [wallet.address, devAddr].some((a) => a?.toLowerCase() === data.address.toLowerCase());
   return (
     <section className="wrap page album">
       <h1 className="h2">{own ? t("album.yours") : t("album.title")}</h1>

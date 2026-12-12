@@ -3,7 +3,8 @@ import { useState } from "react";
 import { short, useApp } from "../app.js";
 import { connectWith, disconnectWallet, walletErrorCode } from "../wallet.js";
 
-export function ConnectButton({ label }: { label?: string }) {
+/** `alt`: drawn as the second (outlined) button when a wallet-free action is the main one beside it. */
+export function ConnectButton({ label, alt }: { label?: string; alt?: boolean }) {
   const { t, wagmi, cfg, connectors } = useApp();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -25,7 +26,7 @@ export function ConnectButton({ label }: { label?: string }) {
   };
   return (
     <div className="connect">
-      <button type="button" className="btn main" aria-expanded={open} onClick={() => (connectors.length === 1 ? void choose(0) : setOpen(!open))} disabled={busy}>
+      <button type="button" className={alt ? "btn alt" : "btn main"} aria-expanded={open} onClick={() => (connectors.length === 1 ? void choose(0) : setOpen(!open))} disabled={busy}>
         {busy ? t("common.connecting") : (label ?? t("common.connectWallet"))}
       </button>
       {open && (

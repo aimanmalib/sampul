@@ -28,7 +28,9 @@
     "from": "from {who}",
     "you": "you",
     "testnet": "Base Sepolia · testnet",
-    "tryAgain": "Try again"
+    "tryAgain": "Try again",
+    "useWallet": "Use my wallet",
+    "deviceNote": "No wallet needed: this phone keeps its own Sampul key. Test shares only, with no money value."
   },
   "packet": {
     "sealedUntil": "Sealed until {time}",
@@ -54,7 +56,9 @@
     "windows": "{opened} of {slots} windows lit",
     "notFound": "There is no packet with this number.",
     "expires": "Expires {time}",
-    "d": "d"
+    "d": "d",
+    "openHere": "Open on this phone",
+    "openedTitleDevice": "{amount} {symbol} is now kept on this phone."
   },
   "disclaimer": {
     "short": "Testnet (Base Sepolia). Test stock tokens with no value.",
@@ -146,7 +150,8 @@
     "another": "Make another",
     "shareText": "A packet for you: {url}",
     "notLive": "Sampul is not deployed on chain yet. Try again shortly.",
-    "relayOff": "Gas-free sending is switched off right now. Try again shortly."
+    "relayOff": "Gas-free sending is switched off right now. Try again shortly.",
+    "makeHere": "Make one on this phone"
   },
   "album": {
     "title": "Album",

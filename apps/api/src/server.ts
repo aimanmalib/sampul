@@ -51,6 +51,7 @@ export function publicConfig(deps: AppDeps) {
     deployBlock: d ? Number(d.deployBlock) : null,
     home: deps.config.app.home,
     relay: deps.chain?.relayer != null,
+    device: app.device,
     stocks: stocks.stocks.map((s) => ({ ...s, address: d?.shares[s.ticker] ?? null })),
     designs,
   };

@@ -26,6 +26,7 @@ const app = {
     signatureDeadlineMinutes: 20,
   },
   relay: { perIpPerHour: 5, perWalletPerHour: 2 },
+  device: { storageKey: "sampul.device" },
   chain: { getLogsChunkBlocks: 10000, packetCacheSeconds: 15, statsCacheSeconds: 60 },
   gate: { contractLineCoverageMinPct: 95 },
   home: { wallSize: 12, showcasePacketId: "1" },

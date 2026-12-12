@@ -15,6 +15,7 @@ import { builderSuffix } from "../src/builder.js";
 import { loadConfig } from "../src/config.js";
 import { claimTypes, createTypes, domain, openTypes } from "../src/eip712.js";
 import { start } from "../src/main.js";
+import { deviceAddress, deviceKey, signCreateAsDevice, signOpenAsDevice } from "../../web/src/device.js";
 
 const repo = resolve(import.meta.dirname, "../../..");
 const config = loadConfig(join(repo, "config"));
@@ -207,5 +208,38 @@ describe("relay on anvil", () => {
     expect((stats.excludedWallets as { address: string }[])[0]!.address).toBe(relayer.address);
     const demoView = (await (await fetch(`${base}/api/packet/${demo.res.body.packetId}`)).json()) as { demo: boolean };
     expect(demoView.demo).toBe(true);
+  });
+
+  it("a phone key (wallet-free, device.ts) makes and opens through the same relay checks; one changed field is refused", async () => {
+    const store = () => {
+      const m = new Map<string, string>();
+      return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) };
+    };
+    const maker = deviceKey(config.app.device.storageKey, store());
+    const opener = deviceKey(config.app.device.storageKey, store());
+    const now = BigInt(Math.floor(Date.now() / 1000));
+    const link = privateKeyToAccount(generatePrivateKey());
+    const terms = {
+      creator: deviceAddress(maker), share, amountPerSlot: unit, slots: 1, design: config.designs[0]!.index, sealedUntil: 0n,
+      expiresAt: now + 7n * 86_400n, claimSigner: link.address, messageHash: keccak256(toBytes("Dari telefon")), nonce: ++nonce, deadline: now + 600n,
+    };
+    const signature = await signCreateAsDevice(maker, config.app.chainId, packet, terms);
+    const wire = (t: typeof terms) => ({ ...t, amountPerSlot: s(t.amountPerSlot), sealedUntil: s(t.sealedUntil), expiresAt: s(t.expiresAt), nonce: s(t.nonce), deadline: s(t.deadline) });
+    // Sabotage: the same signature over terms with one field changed must not pass the relay.
+    expect((await post("/api/relay/create", { terms: wire({ ...terms, slots: 2 }), message: "Dari telefon", signature })).body.error).toBe("bad_signature");
+    const made = await post("/api/relay/create", { terms: wire(terms), message: "Dari telefon", signature });
+    expect(made.status).toBe(200);
+    const pid = made.body.packetId!;
+
+    const who = deviceAddress(opener);
+    const deadline = now + 600n;
+    const linkSig = await link.signTypedData({ domain: domain(config.app.chainId, packet), types: claimTypes, primaryType: "Claim", message: { packetId: BigInt(pid), recipient: who } });
+    const recipientSig = await signOpenAsDevice(opener, config.app.chainId, packet, BigInt(pid), deadline);
+    const bad = await post("/api/relay/claim", { packetId: pid, recipient: who, deadline: s(deadline + 1n), linkSig, recipientSig });
+    expect(bad.body.error).toBe("bad_signature");
+    const opened = await post("/api/relay/claim", { packetId: pid, recipient: who, deadline: s(deadline), linkSig, recipientSig });
+    expect(opened.status).toBe(200);
+    const album = (await (await fetch(`${base}/api/wallet/${who}`)).json()) as { kept: { packetId: string }[] };
+    expect(album.kept.map((k) => k.packetId)).toContain(pid);
   });
 });

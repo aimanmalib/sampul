@@ -28,7 +28,9 @@
     "from": "dari {who}",
     "you": "anda",
     "testnet": "Base Sepolia · testnet",
-    "tryAgain": "Cuba lagi"
+    "tryAgain": "Cuba lagi",
+    "useWallet": "Guna dompet saya",
+    "deviceNote": "Tiada dompet diperlukan: telefon ini menyimpan kunci Sampul sendiri. Saham ujian sahaja, tiada nilai wang."
   },
   "packet": {
     "sealedUntil": "Dimeterai hingga {time}",
@@ -54,7 +56,9 @@
     "windows": "{opened} daripada {slots} tingkap menyala",
     "notFound": "Tiada sampul dengan nombor ini.",
     "expires": "Tamat tempoh {time}",
-    "d": "h"
+    "d": "h",
+    "openHere": "Buka di telefon ini",
+    "openedTitleDevice": "{amount} {symbol} kini disimpan di telefon ini."
   },
   "disclaimer": {
     "short": "Testnet (Base Sepolia). Token saham ujian tanpa nilai.",
@@ -146,7 +150,8 @@
     "another": "Buat satu lagi",
     "shareText": "Sampul untuk anda: {url}",
     "notLive": "Sampul belum dipasang di rantaian. Cuba sebentar lagi.",
-    "relayOff": "Penghantaran tanpa gas sedang ditutup. Cuba sebentar lagi."
+    "relayOff": "Penghantaran tanpa gas sedang ditutup. Cuba sebentar lagi.",
+    "makeHere": "Buat di telefon ini"
   },
   "album": {
     "title": "Album",

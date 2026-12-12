@@ -450,3 +450,30 @@ Menindih: D14 (bullets "outside `skop.txt`" and "repo left registered").
 - Final Partner stays Bankr with Token N/A: neither coin record on the owner's list is closed with an address (checked 07:47 UTC).
 - The reviewed texts of rounds 5 and 6 rewrite no Sampul form field, so One liner, Project Details and Support needed stay as
   checked in S9a (unchanged since `27dfbb0`).
+
+## D29 — Open and make a packet without a wallet: a key kept by the phone (12 Dec 2026, S11a)
+
+- **Why not a passkey smart wallet.** A first-time smart wallet has no code yet and signs with an ERC-6492 wrapper (factory,
+  deploy call, inner signature, magic suffix `0x6492…6492`). `contracts/test/Erc6492.t.sol` shows the deployed contract refuses
+  it in `claimFor` with `BadSignature` (OpenZeppelin `SignatureChecker.isValidSignatureNow` neither unwraps nor deploys), and that
+  the same wallet opens once deployed. The relay's `verifyTypedData` would accept the wrapper, so the refusal would only show up
+  on chain. The contract is not changed during the event (`contracts/src` untouched), so this path stays closed.
+- **What we do instead.** `apps/web/src/device.ts`: the browser makes one private key (viem `generatePrivateKey`) on first use and
+  keeps it in `localStorage` under `config/app.json` `device.storageKey`. Storage that throws (`SecurityError`,
+  `QuotaExceededError`) or is missing falls back to memory for that visit. The key signs the same EIP-712 `Open` / `Create` as a
+  wallet and goes through the same relay routes; the phone's address is the recipient or creator on chain. Nothing about the
+  contract, the relay or the wallet path changed: the wallet button stays beside the new one ("Use my wallet").
+- **Buttons.** Without a connected wallet the main button is "Open on this phone" / "Make one on this phone", the wallet button is
+  the second, outlined one, and one sentence under them says the phone keeps its own key and the shares are test shares with no
+  money value. The album at `/w` opens the phone's own album when no wallet is connected.
+- **Limit.** `relay.perIpPerHour` 30 → 120 in `config/app.json`: a family on one home network opening the same packet must not hit
+  the limit. Per-wallet limit unchanged.
+- **Tests.** `tests/device.test.ts` (kept across a reload, memory fallback for both errors and no storage, signatures recover to
+  the phone's address, one changed field fails); the anvil relay test makes and opens a packet with phone keys through the real
+  server and contract, and the same signature over one changed field is refused with `bad_signature`; `e2e/flow.spec.ts` makes on
+  phone A and opens on phone B in WebKit iPhone 13, WebKit 320 px and Chromium 1440, reloads, and finds the keepsake in phone B's
+  album with no overflow.
+- **Risk stated plainly.** Clearing the browser's storage loses the key, and the keepsake with it stays at that address. These are
+  test shares with no value, so a lost key costs nothing; a mainnet version would need a passkey wallet and an ERC-6492-aware
+  contract.
+- Way back: set `device.storageKey` aside and remove the two buttons (one commit revert); the wallet path never depended on them.

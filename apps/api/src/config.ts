@@ -26,6 +26,8 @@ export interface AppConfig {
     signatureDeadlineMinutes: number;
   };
   relay: { perIpPerHour: number; perWalletPerHour: number };
+  /** Wallet-free use: localStorage name of the key the browser keeps for itself. */
+  device: { storageKey: string };
   chain: { getLogsChunkBlocks: number; packetCacheSeconds: number; statsCacheSeconds: number };
   gate: { contractLineCoverageMinPct: number };
   /** Home page: how many recent openings the wall shows, and the packet shown live in the phone frame (null = none). */
@@ -144,6 +146,7 @@ export function parseApp(raw: unknown, file = "app.json"): AppConfig {
   const r = obj(o.relay, file, "relay");
   const c = obj(o.chain, file, "chain");
   const g = obj(o.gate, file, "gate");
+  const dv = obj(o.device, file, "device");
   const h = obj(o.home, file, "home");
   const csp: Record<string, string[]> = {};
   for (const [k, v] of Object.entries(obj(o.csp, file, "csp"))) {
@@ -166,6 +169,7 @@ export function parseApp(raw: unknown, file = "app.json"): AppConfig {
       perIpPerHour: int(r.perIpPerHour, file, "relay.perIpPerHour", 1),
       perWalletPerHour: int(r.perWalletPerHour, file, "relay.perWalletPerHour", 1),
     },
+    device: { storageKey: str(dv.storageKey, file, "device.storageKey", /^[a-z][a-z0-9._-]{2,63}$/) },
     chain: {
       getLogsChunkBlocks: int(c.getLogsChunkBlocks, file, "chain.getLogsChunkBlocks", 1, 10000),
       packetCacheSeconds: int(c.packetCacheSeconds, file, "chain.packetCacheSeconds", 0),

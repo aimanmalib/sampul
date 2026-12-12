@@ -24,8 +24,12 @@
     "signatureDeadlineMinutes": 20
   },
   "relay": {
-    "perIpPerHour": 30,
+    "perIpPerHour": 120,
     "perWalletPerHour": 10
+  },
+  "device": {
+    "_note": "Open or make a packet without a wallet: the browser keeps its own key under this localStorage name (falls back to memory for the visit when storage is blocked).",
+    "storageKey": "sampul.device"
   },
   "chain": {
     "getLogsChunkBlocks": 10000,
